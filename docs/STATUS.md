@@ -57,7 +57,10 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
     linkcheck clean.
   - `.github/workflows/deploy.yml`: on push to main, build and upload dist/ by FTPS (SamKirkland/FTP-Deploy-Action
     v4.3.5, changed files only). Does nothing until the repo secrets FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
-    (optional FTP_SERVER_DIR, default `public_html/`) are set by the user.
+    (optional FTP_SERVER_DIR, default `mavro.tech/`) are set by the user.
+  - The Namecheap plan (Stellar Plus) belongs to another site, **niofl.in**, whose files are `public_html`; never
+    upload there. mavro.tech is added in cPanel as an extra domain with its own folder `mavro.tech/`. The plan is
+    near its file-count limit (about 296,000 of 300,000 files on 2026-12-04); the site is about 780 files.
   - **Waiting on the user:** point the domain at the hosting (Namecheap: remove the parking CNAME and the URL
     redirect record; set nameservers to Namecheap Web Hosting DNS, or A record @ to the hosting IP and CNAME www to
     mavro.tech), first upload (zip into public_html, or the FTP secrets), free SSL (cPanel SSL/TLS Status, AutoSSL).

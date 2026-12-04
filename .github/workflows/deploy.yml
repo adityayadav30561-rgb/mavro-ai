@@ -9,8 +9,9 @@
 #   FTP_USERNAME    the FTP account's user name
 #   FTP_PASSWORD    its password
 #   FTP_SERVER_DIR  optional: the folder to upload into, relative to the FTP account's root, ending in /.
-#                   Default public_html/ (the cPanel main account). For an FTP account whose root is already
-#                   public_html, set it to ./
+#                   Default mavro.tech/: the hosting plan's main site is another domain (niofl.in, in public_html),
+#                   and mavro.tech is an extra domain in cPanel with its own folder, /home/<cpanel user>/mavro.tech.
+#                   Never public_html/, which is the other site. For an FTP account rooted in that folder, set ./
 name: Deploy to Namecheap
 
 on:
@@ -56,4 +57,4 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./dist/
-          server-dir: ${{ secrets.FTP_SERVER_DIR || 'public_html/' }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR || 'mavro.tech/' }}
