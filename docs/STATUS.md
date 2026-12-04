@@ -66,6 +66,10 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
     serves all 105 sitemap URLs with 200, www and trailing-slash 301s correct, 404 page for unknown paths and empty
     folders. **Open:** mavro.tech's SSL certificate (cPanel started the free StandardSSL install; until then the
     server shows its generic *.web-hosting.com certificate), then a browser check and Search Console.
+  - SSL: Namecheap's free certificate had not arrived; the user's other sites (saisatwik.com) get theirs from
+    **Cloudflare**, so mavro.tech moves to Cloudflare too (nameservers to Cloudflare, A @ and CNAME www proxied to the
+    hosting IP 198.54.121.233, SSL mode Full). `.htaccess` now treats `X-Forwarded-Proto: https` as https (no loop in
+    Flexible mode), and www and trailing-slash redirects go straight to `https://mavro.tech` (one hop).
   - (Earlier plan) point the domain at the hosting (Namecheap: remove the parking CNAME and the URL
     redirect record; set nameservers to Namecheap Web Hosting DNS, or A record @ to the hosting IP and CNAME www to
     mavro.tech), first upload (zip into public_html, or the FTP secrets), free SSL (cPanel SSL/TLS Status, AutoSSL).
