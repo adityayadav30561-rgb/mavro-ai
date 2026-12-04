@@ -61,7 +61,12 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
   - The Namecheap plan (Stellar Plus) belongs to another site, **niofl.in**, whose files are `public_html`; never
     upload there. mavro.tech is added in cPanel as an extra domain with its own folder `mavro.tech/`. The plan is
     near its file-count limit (about 296,000 of 300,000 files on 2026-12-04); the site is about 780 files.
-  - **Waiting on the user:** point the domain at the hosting (Namecheap: remove the parking CNAME and the URL
+  - **Live (2026-12-04):** nameservers set to Namecheap Web Hosting DNS; mavro.tech added in cPanel as its own
+    domain (document root `/home/niofquti/mavro.tech`); the build zip extracted there. Checked from outside: LiteSpeed
+    serves all 105 sitemap URLs with 200, www and trailing-slash 301s correct, 404 page for unknown paths and empty
+    folders. **Open:** mavro.tech's SSL certificate (cPanel started the free StandardSSL install; until then the
+    server shows its generic *.web-hosting.com certificate), then a browser check and Search Console.
+  - (Earlier plan) point the domain at the hosting (Namecheap: remove the parking CNAME and the URL
     redirect record; set nameservers to Namecheap Web Hosting DNS, or A record @ to the hosting IP and CNAME www to
     mavro.tech), first upload (zip into public_html, or the FTP secrets), free SSL (cPanel SSL/TLS Status, AutoSSL).
     Then Search Console and Bing (launch checklist rows 1 and 6).
