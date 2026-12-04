@@ -70,6 +70,12 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
     **Cloudflare**, so mavro.tech moves to Cloudflare too (nameservers to Cloudflare, A @ and CNAME www proxied to the
     hosting IP 198.54.121.233, SSL mode Full). `.htaccess` now treats `X-Forwarded-Proto: https` as https (no loop in
     Flexible mode), and www and trailing-slash redirects go straight to `https://mavro.tech` (one hop).
+  - **HTTPS live (2026-12-04, 14:57 UTC):** Cloudflare zone active (nameservers jerome/reza.ns.cloudflare.com);
+    mavro.tech and www.mavro.tech serve Cloudflare's certificate (Let's Encrypt, CN=mavro.tech, to 2027-03-04);
+    www 301s to https://mavro.tech/; all 105 sitemap URLs 200; /, /contact, a module page and a blog post render in
+    Chromium. Some resolvers still had the old direct address cached at that time (about 1 request in 4 via
+    Cloudflare); it clears within hours. Cloudflare injects its Web Analytics beacon (static.cloudflareinsights.com).
+    **Next:** Google Search Console and Bing (verify, submit /sitemap.xml), launch checklist row 6.
   - (Earlier plan) point the domain at the hosting (Namecheap: remove the parking CNAME and the URL
     redirect record; set nameservers to Namecheap Web Hosting DNS, or A record @ to the hosting IP and CNAME www to
     mavro.tech), first upload (zip into public_html, or the FTP secrets), free SSL (cPanel SSL/TLS Status, AutoSSL).
@@ -1186,7 +1192,7 @@ items when context is heavy.
 
 | # | Item | State | Needs |
 |---|---|---|---|
-| 1 | Production domain | **set**: `https://mavro.tech` (2026-12-04); hosting on Namecheap, `.htaccess` and deploy workflow ready | DNS pointed at the hosting, first upload, SSL |
+| 1 | Production domain | **done**: `https://mavro.tech` live on Namecheap behind Cloudflare, HTTPS working (2026-12-04) | FTP secrets for automatic deploys (optional) |
 | 2 | Eight draft industry pages + their cards | noindex, out of sitemap and llms.txt | real material for each, or sign-off to launch them as noindex drafts (or to hide them) |
 | 3 | `sameAs` profiles and Company (About) text | none | the links and the text (user: at launch) |
 | 4 | Demo form endpoint | `site.demoEndpoint` is null: the form opens a pre-filled email | a form service URL, or sign-off to launch with email |
