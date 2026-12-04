@@ -74,7 +74,8 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
     mavro.tech and www.mavro.tech serve Cloudflare's certificate (Let's Encrypt, CN=mavro.tech, to 2027-03-04);
     www 301s to https://mavro.tech/; all 105 sitemap URLs 200; /, /contact, a module page and a blog post render in
     Chromium. Some resolvers still had the old direct address cached at that time (about 1 request in 4 via
-    Cloudflare); it clears within hours. Cloudflare injects its Web Analytics beacon (static.cloudflareinsights.com).
+    Cloudflare); **by 18:01 UTC all 105 sitemap URLs answered 200 through Cloudflare with a valid certificate
+    (propagation complete).** Cloudflare injects its Web Analytics beacon (static.cloudflareinsights.com).
     **Next:** Google Search Console and Bing (verify, submit /sitemap.xml), launch checklist row 6.
   - (Earlier plan) point the domain at the hosting (Namecheap: remove the parking CNAME and the URL
     redirect record; set nameservers to Namecheap Web Hosting DNS, or A record @ to the hosting IP and CNAME www to
