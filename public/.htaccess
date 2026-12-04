@@ -1,0 +1,63 @@
+# MAVRO website on Namecheap hosting (Apache or LiteSpeed, both read this file).
+#
+# Every page is built as a folder with an index.html (dist/contact/index.html), while the canonical URLs have no
+# trailing slash (https://mavro.tech/contact). So: no automatic slash, /contact serves contact/index.html, and
+# /contact/ redirects to /contact. Plus: one address (https, no www), the site's own 404 page, caching and compression.
+# The domain is also set in src/data/site.ts (`url`); change both together.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+DirectorySlash Off
+ErrorDocument 404 /404.html
+AddType application/manifest+json .webmanifest
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # One address: https://mavro.tech. Certificate checks (/.well-known/) stay reachable over plain http.
+  # (REDIRECT_STATUS is set while the server shows the 404 page: that is not redirected.)
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://mavro.tech%{REQUEST_URI} [R=301,L]
+
+  # /contact/ -> /contact (the home page keeps its /)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # A folder with no page of its own (/modules, /assets) is a 404, not "403 Forbidden"
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html !-f
+  RewriteRule ^. - [R=404,L]
+
+  # /contact -> serves contact/index.html
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+)$ /$1/index.html [L]
+</IfModule>
+
+# Scripts and styles have a content hash in their names, so they can be cached for a year; pages are always checked.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/avif "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

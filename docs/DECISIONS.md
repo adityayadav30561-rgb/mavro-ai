@@ -320,3 +320,11 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   Portal (`portals`), Amazon MTR Portal (`amazon-mtr`), Staffing CRM (`staffing_crm`), filled from their repos.
 - SaiSatwik Website is a tracked project (user, 2026-11-13): its blog posts from October and November 2026 are in
   Blog posts, so blog counts split by project (MAVRO Website vs SaiSatwik Website).
+
+## Hosting (user, 2026-12-04)
+
+- Domain **mavro.tech**, domain and hosting both on Namecheap. The site's address is `https://mavro.tech` without
+  www (my default; the user did not choose): www and http redirect to it. Pages are served as folders with
+  index.html under canonical URLs without a trailing slash (public/.htaccess).
+- Updates: an FTP deploy from GitHub on push to main, active once the user adds the FTP secrets; until then, upload
+  a zip of dist/ in cPanel.

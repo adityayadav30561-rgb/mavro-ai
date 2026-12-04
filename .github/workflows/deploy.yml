@@ -1,0 +1,59 @@
+# Deploy the MAVRO site to Namecheap hosting (https://mavro.tech) by FTP.
+#
+# Runs on every push to main, or by hand (Actions tab > Deploy to Namecheap > Run workflow). It builds the site
+# (npm run build: typecheck, bundle, prerender) and uploads dist/ (with .htaccess) to the hosting. Only changed files
+# are sent: the action keeps a small state file, .ftp-deploy-sync-state.json, on the server.
+#
+# It does nothing until these repository secrets exist (GitHub repo > Settings > Secrets and variables > Actions):
+#   FTP_SERVER      the FTP host from cPanel > FTP Accounts (for example ftp.mavro.tech or the server name)
+#   FTP_USERNAME    the FTP account's user name
+#   FTP_PASSWORD    its password
+#   FTP_SERVER_DIR  optional: the folder to upload into, relative to the FTP account's root, ending in /.
+#                   Default public_html/ (the cPanel main account). For an FTP account whose root is already
+#                   public_html, set it to ./
+name: Deploy to Namecheap
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - name: Skip until the FTP secrets are set
+        if: env.FTP_SERVER == ''
+        run: echo "::notice::FTP_SERVER is not set, so nothing was deployed. See the top of .github/workflows/deploy.yml."
+
+      - uses: actions/checkout@v4
+        if: env.FTP_SERVER != ''
+
+      - uses: actions/setup-node@v4
+        if: env.FTP_SERVER != ''
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build
+        if: env.FTP_SERVER != ''
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Upload to Namecheap
+        if: env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_SERVER_DIR || 'public_html/' }}

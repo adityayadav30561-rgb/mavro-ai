@@ -1,8 +1,8 @@
 /*
  * Site-wide facts, navigation and calls to action.
  *
- * `url` is a PLACEHOLDER until the production domain is decided; canonical, Open Graph, structured data, sitemap
- * and robots all read it from here.
+ * `url` is the production domain (user, 2026-12-04: mavro.tech on Namecheap, without www); canonical, Open Graph,
+ * structured data, sitemap and robots all read it from here. public/.htaccess redirects www and http to it.
  *
  * Demo requests: the form at #demo posts JSON to `demoEndpoint` (a form service such as Formspree, Basin or a
  * HubSpot form, or MAVRO's own API). Until one is set it is null, and the form instead opens a pre-filled email
@@ -14,7 +14,7 @@
 export const site = {
   name: 'MAVRO',
   company: 'SaiSatwik Technologies',
-  url: 'https://mavro.example',
+  url: 'https://mavro.tech',
   demoEndpoint: null as string | null,
   contactEmail: 'contact@saisatwik.com',
   contactPhone: '+91 92114 29011',

@@ -1,6 +1,6 @@
 # Status
 
-_Last updated: 2026-11-13. Update this file at the end of every task and before clearing context._
+_Last updated: 2026-12-04. Update this file at the end of every task and before clearing context._
 
 ## Where we are
 
@@ -45,6 +45,23 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-04, **Hosting on Namecheap prepared** (user: "host my mavro site... the domain and hosting both are on
+  namecheap"; domain **mavro.tech**, from their Namecheap screenshots). On `main`.
+  - `site.url` = `https://mavro.tech` (no www): canonical, sitemap, robots, og:image and JSON-LD follow.
+  - `public/.htaccess` (copied into dist/): https and no-www in one 301; `DirectorySlash Off` so `/contact` serves
+    `contact/index.html` and `/contact/` 301s to `/contact` (canonical form); folders without a page are 404, not
+    403; `ErrorDocument 404 /404.html`; `/.well-known/` stays on http for certificate checks; year-long cache for
+    hashed JS/CSS, html always revalidated; gzip; nosniff and referrer headers.
+  - Tested on Apache 2.4 in the container with https: every redirect, all 105 sitemap URLs 200, unknown URLs 404 with
+    the site's page; Chromium loads /, /contact, a module page and a blog post with no console errors. seocheck and
+    linkcheck clean.
+  - `.github/workflows/deploy.yml`: on push to main, build and upload dist/ by FTPS (SamKirkland/FTP-Deploy-Action
+    v4.3.5, changed files only). Does nothing until the repo secrets FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+    (optional FTP_SERVER_DIR, default `public_html/`) are set by the user.
+  - **Waiting on the user:** point the domain at the hosting (Namecheap: remove the parking CNAME and the URL
+    redirect record; set nameservers to Namecheap Web Hosting DNS, or A record @ to the hosting IP and CNAME www to
+    mavro.tech), first upload (zip into public_html, or the FTP secrets), free SSL (cPanel SSL/TLS Status, AutoSSL).
+    Then Search Console and Bing (launch checklist rows 1 and 6).
 - 2026-11-13, **Tracker: SaiSatwik Website added** (user: "add the blogs we added in October and November on the
   SaiSatwik website"). 32 posts from 13 Oct to 10 Nov read from the site's WordPress API
   (saisatwik.com/wp-json/wp/v2/posts): 22 in SAP (SAP PS guides, then Gulf SAP PS/EPPM posts), 10 in App Development
@@ -1157,7 +1174,7 @@ items when context is heavy.
 
 | # | Item | State | Needs |
 |---|---|---|---|
-| 1 | Production domain | `site.url` is `https://mavro.example` | the domain; then canonical, sitemap, robots, og:image and JSON-LD follow by themselves |
+| 1 | Production domain | **set**: `https://mavro.tech` (2026-12-04); hosting on Namecheap, `.htaccess` and deploy workflow ready | DNS pointed at the hosting, first upload, SSL |
 | 2 | Eight draft industry pages + their cards | noindex, out of sitemap and llms.txt | real material for each, or sign-off to launch them as noindex drafts (or to hide them) |
 | 3 | `sameAs` profiles and Company (About) text | none | the links and the text (user: at launch) |
 | 4 | Demo form endpoint | `site.demoEndpoint` is null: the form opens a pre-filled email | a form service URL, or sign-off to launch with email |
