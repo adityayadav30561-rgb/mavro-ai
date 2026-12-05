@@ -383,3 +383,10 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   cards with the selected step's details in a side panel 46; **the user chose cards + side panel**, so it stays.
   Hover, focus or click a card to show its text and modules in the panel (below the snake under 1024px).
 - The explorer page starts below the fixed header (its heading had sat against the menu bar).
+- **Whole process or a part** (user, 2026-12-05: "before this, a question should come, do you want the entire process
+  to be fixed or a part of the process... in both cases you will show the entire process... in fix a specific part
+  only those modules will be highlighted... if entire process, then the entire modules"). A fourth question, "Do you
+  want MAVRO for your whole process, or a part of it?". Whole: "What should MAVRO fix first?" is skipped (4
+  questions); the process shows every step with none flagged and the modules screen lists them all alike under "Your
+  whole process". Part: the "fix first" question follows (5 questions); its steps are flagged and their modules
+  highlighted first. The question is common to every industry (`explorerPage.scope`).

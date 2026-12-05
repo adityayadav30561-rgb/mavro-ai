@@ -8,16 +8,30 @@ import { Process } from './Process';
 import { Working } from './Working';
 import './explorer.css';
 
-type Phase = 'industry' | 'make' | 'sell' | 'fix' | 'working' | 'process' | 'modules';
-const QUESTIONS = 4;
+type Phase = 'industry' | 'make' | 'sell' | 'scope' | 'fix' | 'working' | 'process' | 'modules';
 const empty: Answers = { make: [], sell: [], fix: [] };
+
+/**
+ * The screens in order (user, 2026-12-05): "do you want the entire process to be fixed or a part of the
+ * process"; the whole process skips "What should MAVRO fix first?", a part asks it.
+ */
+const sequence = (scope: string | undefined): Phase[] => [
+  'industry',
+  'make',
+  'sell',
+  'scope',
+  ...(scope === 'whole' ? [] : (['fix'] as Phase[])),
+  'working',
+  'process',
+  'modules',
+];
 
 /** How long the "working on it" moment lasts; much shorter for people who asked for less motion. */
 const workingMs = () =>
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 900 : 3600;
 
 /**
- * Explore the modules (/explore, src/data/explorer.ts): four questions, a short build, then the visitor's process
+ * Explore the modules (/explore, src/data/explorer.ts): four or five questions, a short build, then the visitor's process
  * from order to payment and the modules that run it. Every phase change moves focus to the new heading, so
  * keyboard and screen-reader users follow along, and the page scrolls back to the top of the explorer.
  *
@@ -28,12 +42,15 @@ export function Explorer() {
   const [phase, setPhase] = useState<Phase>('industry');
   const [industry, setIndustry] = useState<string[]>([]);
   const [answers, setAnswers] = useState<Answers>(empty);
+  const [scope, setScope] = useState<string[]>([]);
   const heading = useRef<HTMLHeadingElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const started = useRef(false);
 
   const flow = industry[0] ? flows[industry[0]] : undefined;
-  const result = useMemo(() => (flow ? resolve(flow, answers) : null), [flow, answers]);
+  const whole = scope[0] === 'whole';
+  // The whole process has no "fix first": nothing is singled out, every module is in scope.
+  const result = useMemo(() => (flow ? resolve(flow, whole ? { ...answers, fix: [] } : answers) : null), [flow, answers, whole]);
 
   useEffect(() => {
     // Not on first render: only after the visitor moves on.
@@ -49,25 +66,20 @@ export function Explorer() {
   const finishWorking = useCallback(() => setPhase('process'), []);
 
   const steps = flow?.steps ?? [];
-  const questionIndex = phase === 'industry' ? 0 : steps.findIndex((s) => s.id === phase) + 1;
-  const asking = phase === 'industry' || steps.some((s) => s.id === phase);
+  const order = sequence(scope[0]);
+  const questions = order.slice(0, order.indexOf('working'));
+  const questionIndex = questions.indexOf(phase);
+  const asking = questionIndex >= 0;
   const step = steps.find((s) => s.id === phase);
 
-  const canNext = phase === 'industry' ? !!flow : step ? answers[step.id].length >= step.min : false;
-  const goNext = () => {
-    if (phase === 'industry') return setPhase('make');
-    const i = steps.findIndex((s) => s.id === phase);
-    setPhase(i < steps.length - 1 ? steps[i + 1].id : 'working');
-  };
-  const goBack = () => {
-    const i = steps.findIndex((s) => s.id === phase);
-    if (phase === 'make') return setPhase('industry');
-    if (i > 0) return setPhase(steps[i - 1].id);
-    if (phase === 'modules') return setPhase('process');
-    if (phase === 'process') return setPhase('fix');
-  };
+  const canNext =
+    phase === 'industry' ? !!flow : phase === 'scope' ? scope.length > 0 : step ? answers[step.id].length >= step.min : false;
+  const goNext = () => setPhase(order[order.indexOf(phase) + 1]);
+  // Back from the process skips the build: to the last question.
+  const goBack = () => setPhase(phase === 'process' ? questions[questions.length - 1] : order[order.indexOf(phase) - 1]);
   const restart = () => {
     setAnswers(empty);
+    setScope([]);
     setIndustry([]);
     setPhase('industry');
   };
@@ -75,35 +87,41 @@ export function Explorer() {
   const title =
     phase === 'industry'
       ? copy.intro.title
-      : step
-        ? step.title
-        : phase === 'process'
+      : phase === 'scope'
+        ? copy.scope.title
+        : step
+          ? step.title
+          : phase === 'process'
           ? copy.process.title
-          : phase === 'modules'
-            ? copy.modules.title
-            : copy.working[0];
+            : phase === 'modules'
+              ? copy.modules.title
+              : copy.working[0];
   const hint =
     phase === 'industry'
       ? copy.intro.hint
-      : step
-        ? step.hint
-        : phase === 'process' && flow
-          ? copy.process.lead(flow.who)
-          : phase === 'modules' && result
-            ? copy.modules.lead(result.modules.length)
-            : null;
+      : phase === 'scope'
+        ? copy.scope.hint
+        : step
+          ? step.hint
+          : phase === 'process' && flow
+            ? whole
+              ? copy.process.leadWhole(flow.who)
+              : copy.process.lead(flow.who)
+            : phase === 'modules' && result
+              ? copy.modules.lead(result.modules.length)
+              : null;
 
   return (
     <div className={`xx xx--${phase}`} ref={root}>
       {asking && (
         <div className="xx__progress">
           <div className="xx__bars" aria-hidden="true">
-            {Array.from({ length: QUESTIONS }, (_, i) => (
+            {questions.map((_, i) => (
               <span key={i} className={i < questionIndex ? 'is-done' : i === questionIndex ? 'is-now' : ''} />
             ))}
           </div>
           <p className="xx__count">
-            Question {questionIndex + 1} of {QUESTIONS}
+            Question {questionIndex + 1} of {questions.length}
           </p>
         </div>
       )}
@@ -135,6 +153,10 @@ export function Explorer() {
           />
         )}
 
+        {phase === 'scope' && (
+          <Choices name="scope" legend={copy.scope.title} single items={copy.scope.choices} selected={scope} onChange={setScope} />
+        )}
+
         {step && (
           <Choices
             name={step.id}
@@ -164,7 +186,8 @@ export function Explorer() {
         {phase === 'modules' && result && (
           <Modules
             modules={result.modules}
-            labels={{ priority: copy.modules.priority, runs: copy.modules.runs, underneath: copy.modules.underneath }}
+            whole={whole}
+            labels={{ priority: copy.modules.priority, runs: copy.modules.runs, underneath: copy.modules.underneath, whole: copy.modules.whole }}
           />
         )}
       </div>
@@ -178,7 +201,7 @@ export function Explorer() {
           )}
           {asking && (
             <button type="button" className="btn btn--primary" disabled={!canNext} onClick={goNext}>
-              {phase === 'fix' ? copy.show : copy.next}
+              {questionIndex === questions.length - 1 ? copy.show : copy.next}
               <Icon name="arrow" size={16} className="btn__arrow" />
             </button>
           )}

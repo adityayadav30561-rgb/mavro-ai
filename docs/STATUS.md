@@ -45,6 +45,10 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-05, **Explorer: whole process or a part** (DECISIONS.md). On `main`, deployed. Explorer.tsx now runs on
+  one ordered `sequence(scope)` of screens (Back and Next follow it; the progress bar counts 4 or 5 questions);
+  Modules.tsx has a `whole` layout. Checked both paths at 1366 and 390 (counts, flags, module groups, Back), axe,
+  sweep, seocheck, linkcheck.
 - 2026-12-05, **Explorer process as a snake, no scrolling** (DECISIONS.md). On `main`, deployed. Process.tsx: cards
   placed by `cell()` (rows alternate direction), the line measured from the cards (`snakePath`, ResizeObserver), the
   side panel for the selected stage; phones (<768px) keep the timeline. Checked both industries at 1024, 1366, 1440,

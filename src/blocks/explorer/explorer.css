@@ -16,7 +16,8 @@
 .xx__progress { display: flex; align-items: center; gap: var(--s-4); flex-wrap: wrap; }
 .xx__bars {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr); /* 4 or 5 questions, by the "whole or part" answer */
   gap: var(--s-2);
   width: min(100%, 20rem);
 }

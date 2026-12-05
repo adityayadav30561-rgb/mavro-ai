@@ -478,6 +478,15 @@ export const explorerPage = {
     hint: 'Four quick questions, then your process from order to payment and the modules that run it.',
   },
   soon: 'Coming soon',
+  /** Asked before "What should MAVRO fix first?"; the whole process skips that question (user, 2026-12-05). */
+  scope: {
+    title: 'Do you want MAVRO for your whole process, or a part of it?',
+    hint: 'Either way, we will show you the whole process.',
+    choices: [
+      { id: 'whole', label: 'The whole process', note: 'From enquiry to payment, every step on one system', icon: 'workflow' as IconName },
+      { id: 'part', label: 'A part of it', note: 'Start with what slows you down most, and add the rest later', icon: 'search' as IconName },
+    ],
+  },
   back: 'Back',
   next: 'Next',
   show: 'Show my process',
@@ -485,6 +494,7 @@ export const explorerPage = {
   process: {
     title: 'Your process, from order to payment',
     lead: (who: string) => `This is how an order usually runs in ${who}. Steps marked “Your priority” solve what you ticked.`,
+    leadWhole: (who: string) => `This is how an order usually runs in ${who}, and MAVRO runs every step of it.`,
     next: 'Next: see the modules',
   },
   modules: {
@@ -493,6 +503,7 @@ export const explorerPage = {
     priority: 'Your priority',
     runs: 'Runs',
     underneath: 'Underneath every step',
+    whole: 'Your whole process',
     demo: 'Get a demo of this setup',
     restart: 'Start again',
     processLink: 'Back to the process',
