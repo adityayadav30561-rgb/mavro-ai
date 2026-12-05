@@ -45,6 +45,13 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-05, **Explorer: agriculture and plantations; big screens no longer scale up** (DECISIONS.md). On `main`.
+  - Second industry in /explore (src/data/explorer.ts `agriculture`): plantations, agri-processors and forest-product
+    exporters; the export due-diligence stage shows only for buyers abroad. Live industries are listed first.
+  - base.css root size capped at 16px (was up to 26px); hero heights capped (60rem homepage, 54rem inner pages).
+  - Checked: both flows in Chromium at 1366 and 390 (stages, flags, modules, no errors); 2560 and 1920 screenshots;
+    full sweep, seocheck, linkcheck, axe on the explorer.
+  - Eyebrow-style labels removed from the explorer (they had crept in against DECISIONS.md "No eyebrow labels").
 - 2026-12-05, **Explore the modules (/explore)** (DECISIONS.md "Explore the modules"). On `main`, deployed.
   - Header, mobile menu and hero main button -> /explore (`cta.explore` in site.ts); hero second button is now
     Request a demo. Content: `src/data/explorer.ts` (industries, steps, the 11 printing and packaging stages from

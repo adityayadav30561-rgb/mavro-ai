@@ -8,8 +8,8 @@ import type { ModuleSlug } from './modules/slugs';
  * order to final delivery and payment, and the MAVRO modules that run each step (user, 2026-12-05).
  *
  * Flow: industry -> three tick-box steps -> a short "working on it" moment -> the process -> Next -> the modules.
- * Version 1 has one industry, printing and packaging; the others show as coming soon. A new industry is one more
- * entry in `flows` (its own steps, stages and modules) and drops `soon` from its card.
+ * Live: printing and packaging (2026-12-05), agriculture and plantations (2026-12-05); the others show as coming
+ * soon. A new industry is one more entry in `flows` (its own steps, stages, words and modules).
  *
  * Facts: each stage names only what its modules do on their own pages (data/modules/content); the process is the
  * usual order-to-payment run of a printer or packaging converter, as on the printing and packaging industry page.
@@ -46,13 +46,15 @@ export interface Stage {
   title: string;
   /** Who does it. */
   team: string;
-  /** What happens, in one or two short sentences; `{finishing}` and `{tooling}` are filled from "What you make". */
+  /** What happens, in one or two short sentences; a `{word}` is filled from the flow's `words` ("What you make"). */
   text: string;
   modules: ModuleSlug[];
   /** "What to fix first" answers this stage solves. */
   fixes: string[];
-  /** Only when this "How you sell" answer is ticked (the stage, or the extra line). */
+  /** An extra line (and its modules) only when this "How you sell" answer is ticked. */
   extra?: { when: string; text: string; modules: ModuleSlug[] }[];
+  /** The whole stage only when this "How you sell" answer is ticked (export paperwork, for instance). */
+  when?: string;
 }
 
 export interface Flow {
@@ -63,9 +65,12 @@ export interface Flow {
   stages: Stage[];
   /** Modules under every stage: the books, the people, the reports. */
   underneath: ModuleSlug[];
-  /** Words that change with what is made. */
-  finishing: Record<string, string>;
-  tooling: Record<string, string>;
+  /**
+   * Words that change with what is made: `{key}` in a stage's title or text becomes the phrases of every ticked
+   * "What you make" answer, joined ("plates and dies", "lamination, die-cutting and slitting"). A placeholder at the
+   * start of a text is capitalised.
+   */
+  words: Record<string, Record<string, string>>;
 }
 
 const printing: Flow = {
@@ -205,16 +210,180 @@ const printing: Flow = {
     },
   ],
   underneath: ['accounting', 'hrms-and-payroll', 'data-analytics'],
-  finishing: {
-    commercial: 'Folding, binding and trimming',
-    cartons: 'Lamination, die-cutting, folding and gluing',
-    labels: 'Die-cutting, slitting and rewinding',
-    flexible: 'Lamination, slitting and pouch making',
+  words: {
+    finishing: {
+      commercial: 'Folding, binding and trimming',
+      cartons: 'Lamination, die-cutting, folding and gluing',
+      labels: 'Die-cutting, slitting and rewinding',
+      flexible: 'Lamination, slitting and pouch making',
+    },
+    tooling: { commercial: 'plates', cartons: 'plates and dies', labels: 'plates and dies', flexible: 'cylinders' },
   },
-  tooling: { commercial: 'plates', cartons: 'plates and dies', labels: 'plates and dies', flexible: 'cylinders' },
 };
 
-export const flows: Record<string, Flow> = { 'printing-packaging': printing };
+/*
+ * Agriculture and plantations (user, 2026-12-05): estates, agri-processors and forest-product exporters. Facts: the
+ * FSC Portal's plot registry (GPS polygons checked against the deforestation cut-off), offline harvest logs, chain of
+ * custody from plot to container and due-diligence packages per shipment; Roster Ledger's rest and overtime checks;
+ * Contract Labour Purchase's attendance-reconciled contractor bills; HRMS attendance and payroll with PF and ESI.
+ */
+const agriculture: Flow = {
+  industry: 'Agriculture and plantations',
+  who: 'a plantation or agri business',
+  steps: [
+    {
+      id: 'make',
+      title: 'What do you grow or process?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'estate', label: 'Tea, coffee or spices', note: 'Plantation estates and their factories', icon: 'leaf' },
+        { id: 'forest', label: 'Rubber, timber or forest produce', note: 'Latex, wood and other forest products', icon: 'layers' },
+        { id: 'fresh', label: 'Fruit, vegetables or flowers', note: 'Fresh produce, graded and packed', icon: 'cart' },
+        { id: 'grains', label: 'Grains, pulses or oilseeds', note: 'Cleaned, milled or pressed', icon: 'warehouse' },
+      ],
+    },
+    {
+      id: 'sell',
+      title: 'Who buys from you?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'domestic', label: 'Processors, traders and brands in India', note: 'Contracts and orders billed in rupees', icon: 'orders' },
+        { id: 'channel', label: 'Distributors or dealers', note: 'For your own packed products', icon: 'distribution' },
+        { id: 'export', label: 'Buyers abroad', note: 'Billed in other currencies, with traceability asked for', icon: 'route' },
+      ],
+    },
+    {
+      id: 'fix',
+      title: 'What should MAVRO fix first?',
+      hint: 'Pick what slows you down most. We will mark it in your process.',
+      min: 1,
+      choices: [
+        { id: 'trace', label: 'Plot records and traceability', note: 'From each plot to every lot and buyer', icon: 'pin' },
+        { id: 'workers', label: 'Seasonal workers and wages', note: 'Rosters, attendance and pay on time', icon: 'people' },
+        { id: 'inputs', label: 'Fertiliser, chemicals and other inputs', note: 'Bought on time, stock always known', icon: 'procurement' },
+        { id: 'lots', label: 'Processing and lots', note: 'Output by lot, lots never mixed', icon: 'production' },
+        { id: 'dispatch', label: 'Dispatch and delivery', note: 'E-way bills, vehicles and proof of delivery', icon: 'transport' },
+        { id: 'payments', label: 'Billing and collections', note: 'Invoices out on time, payments followed up', icon: 'finance' },
+      ],
+    },
+  ],
+  stages: [
+    {
+      id: 'enquiry',
+      title: 'Enquiry and contract',
+      team: 'Sales',
+      text: 'A buyer asks for a quantity, grade and delivery period. You send a quotation and agree the terms.',
+      modules: ['crm', 'order-to-cash'],
+      fixes: [],
+    },
+    {
+      id: 'order',
+      title: 'Sales order',
+      team: 'Sales',
+      text: 'The won quotation becomes a sales order, checked against the buyer’s credit limit.',
+      modules: ['order-to-cash'],
+      fixes: [],
+      extra: [
+        { when: 'channel', text: 'Distributors and dealers place orders for your packed products on their own portal, checked for stock and credit before they reach you.', modules: ['distributor-portal', 'dealer-portal'] },
+      ],
+    },
+    {
+      id: 'workers',
+      title: 'Workers for the season',
+      team: 'Estate office',
+      text: 'Seasonal and contract workers are rostered by estate and shift, with weekly offs, rest gaps and overtime limits checked before the roster goes out. Contractors are billed only for the shifts worked, and wages are paid through payroll with PF and ESI worked out.',
+      modules: ['roster-ledger', 'contract-labour-purchase', 'hrms-and-payroll'],
+      fixes: ['workers'],
+    },
+    {
+      id: 'inputs',
+      title: 'Fertiliser, chemicals and packing',
+      team: 'Purchase and stores',
+      text: 'Inputs are checked against stock. What is short becomes a purchase order; the delivery is checked at the gate and the supplier’s bill is matched to the order and receipt before payment.',
+      modules: ['inventory-management', 'procure-to-pay', 'gate-entry', 'vendor-invoice-management', 'vendor-portal'],
+      fixes: ['inputs'],
+    },
+    {
+      id: 'plots',
+      title: 'Plots on the map',
+      team: 'Field',
+      text: 'Every plot is mapped as a GPS polygon in one registry and checked against the deforestation cut-off; a plot that fails is kept out of every lot.',
+      modules: ['fsc-portal'],
+      fixes: ['trace'],
+    },
+    {
+      id: 'harvest',
+      title: 'Harvest logged at the plot',
+      team: 'Field',
+      text: 'Field teams log each harvest on a phone at the plot, even without signal, and workers’ attendance is marked as the day runs.',
+      modules: ['fsc-portal', 'hrms-and-payroll'],
+      fixes: ['trace'],
+    },
+    {
+      id: 'processing',
+      title: 'Processing',
+      team: 'Factory',
+      text: '{processing}, with the output recorded against its harvest lot.',
+      modules: ['production-management', 'inventory-management'],
+      fixes: ['lots'],
+    },
+    {
+      id: 'lots',
+      title: 'Quality check and lots',
+      team: 'Quality and stores',
+      text: 'The product is checked and released, then stored by lot with the plots behind each lot on record, so lots are never mixed.',
+      modules: ['production-management', 'inventory-management', 'fsc-portal'],
+      fixes: ['lots'],
+    },
+    {
+      id: 'diligence',
+      title: 'Chain of custody and due diligence',
+      team: 'Exports',
+      text: 'For each export shipment, the chain from plot to harvest to lot to container is checked, and the due-diligence package (such as the EU’s deforestation rules ask for) is assembled from the records before the container ships.',
+      modules: ['fsc-portal', 'document-management'],
+      fixes: ['trace'],
+      when: 'export',
+    },
+    {
+      id: 'dispatch',
+      title: 'Dispatch',
+      team: 'Stores and logistics',
+      text: 'The lot leaves with its e-way bill on a vehicle cleared at the gate, and the shipment is followed to the buyer.',
+      modules: ['transportation-management', 'gate-entry', 'inventory-management'],
+      fixes: ['dispatch'],
+    },
+    {
+      id: 'invoice',
+      title: 'GST invoice',
+      team: 'Accounts',
+      text: 'The invoice is raised from what was dispatched, with GST worked out from the transaction.',
+      modules: ['order-to-cash', 'accounting'],
+      fixes: ['payments'],
+      extra: [{ when: 'export', text: 'Export orders are invoiced in the buyer’s currency.', modules: [] }],
+    },
+    {
+      id: 'payment',
+      title: 'Payment received',
+      team: 'Accounts',
+      text: 'Payment is matched to the invoice and overdue amounts are followed up, and the season’s sales and costs are in the books.',
+      modules: ['order-to-cash', 'accounting'],
+      fixes: ['payments'],
+    },
+  ],
+  underneath: ['accounting', 'hrms-and-payroll', 'data-analytics'],
+  words: {
+    processing: {
+      estate: 'Drying, sorting and grading',
+      forest: 'Processing, drying and grading',
+      fresh: 'Washing, sorting, grading and packing',
+      grains: 'Cleaning, milling, pressing and packing',
+    },
+  },
+};
+
+export const flows: Record<string, Flow> = { 'printing-packaging': printing, 'agriculture-plantation': agriculture };
 
 /** A catalogue entry's icon: a module's own; portals (which have none) by who uses them. */
 export const entryIcon = (entry: CatalogueEntry): IconName =>
@@ -257,12 +426,14 @@ function phrase(map: Record<string, string>, picked: string[], order: string[]) 
 export function resolve(flow: Flow, answers: Answers) {
   const makeOrder = flow.steps.find((s) => s.id === 'make')!.choices.map((c) => c.id);
   const made = answers.make.length ? answers.make : makeOrder;
-  const tooling = phrase(flow.tooling, made, makeOrder);
-  const finishing = phrase(flow.finishing, made, makeOrder);
-  const fill = (s: string) =>
-    s.replace('{tooling}', tooling).replace('{finishing}', finishing.charAt(0).toUpperCase() + finishing.slice(1));
+  const words = Object.fromEntries(Object.entries(flow.words).map(([key, map]) => [key, phrase(map, made, makeOrder)]));
+  const fill = (s: string) => {
+    const filled = s.replace(/\{(\w+)\}/g, (_, key: string) => words[key] ?? key);
+    return filled.charAt(0).toUpperCase() + filled.slice(1);
+  };
 
-  const stages: ResultStage[] = flow.stages.map((stage, i) => {
+  const shown = flow.stages.filter((stage) => !stage.when || answers.sell.includes(stage.when));
+  const stages: ResultStage[] = shown.map((stage, i) => {
     const extras = (stage.extra ?? []).filter((e) => answers.sell.includes(e.when));
     const slugs = [...new Set([...stage.modules, ...extras.flatMap((e) => e.modules)])];
     return {
@@ -299,7 +470,7 @@ export const explorerPage = {
   seo: {
     title: 'Explore the modules for your business | MAVRO',
     description:
-      'Answer four quick questions and see your process from order to payment, step by step, with the MAVRO modules that run each step. Starting with printing and packaging.',
+      'Four quick questions, then your process from order to payment and the MAVRO modules for each step. For printing and packaging, and agriculture and plantations.',
   },
   eyebrow: 'Explore the modules',
   intro: {

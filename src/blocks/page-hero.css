@@ -61,7 +61,7 @@ body:has(.ph.section--night) .nav {
   .ph:not([data-simple]) {
     display: flex;
     align-items: center;
-    min-height: 88vh;
+    min-height: min(88vh, 54rem); /* capped so a tall monitor does not get an empty band (user, 2026-12-05) */
     padding-bottom: clamp(2rem, 6vh, 4rem);
   }
 

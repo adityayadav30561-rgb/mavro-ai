@@ -12,15 +12,16 @@ html {
 }
 
 /*
- * Every length on the site is in rem, so this one value scales the whole layout.
+ * Every length on the site is in rem, so this one value sizes the whole layout.
  *
- * Desktops and laptops: the page is drawn for a 1440 x 900 window and scales with the window by whichever of
- * its width or height is tighter. A 1366 x 768 laptop sees the same composition, smaller; a 2560 x 1440
- * monitor sees it larger, instead of a small page floating in empty space. Phones and tablets keep 16px.
+ * Desktops and laptops: the page is drawn for a 1440 x 900 window. Smaller laptops (1366 x 768) scale it down a
+ * little, by whichever of width or height is tighter, so a section still fits the screen. Larger screens do not
+ * scale it up (user, 2026-12-05: on a 32-inch monitor everything grew and the big screen was wasted): the type and
+ * sections stay at their normal size and the page sits centred at its maximum width. Phones and tablets keep 16px.
  */
 @media (min-width: 1024px) {
   html {
-    font-size: clamp(14px, min(1.1111vw, 1.7778vh), 26px);
+    font-size: clamp(14px, min(1.1111vw, 1.7778vh), 16px);
   }
 }
 

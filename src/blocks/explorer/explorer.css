@@ -13,20 +13,21 @@
 
 /* ---------- Progress, head, actions ---------- */
 
-.xx__progress {
+.xx__progress { display: flex; align-items: center; gap: var(--s-4); flex-wrap: wrap; }
+.xx__bars {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--s-2);
-  max-width: 28rem;
+  width: min(100%, 20rem);
 }
-.xx__progress span {
+.xx__bars span {
   height: .3rem;
   border-radius: var(--r-pill);
   background: var(--paper-2);
   overflow: hidden;
   position: relative;
 }
-.xx__progress span::after {
+.xx__bars span::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -35,11 +36,11 @@
   transform-origin: left;
   transition: transform var(--d-2) var(--ease);
 }
-.xx__progress .is-done::after { transform: scaleX(1); }
-.xx__progress .is-now::after { transform: scaleX(.5); }
+.xx__bars .is-done::after { transform: scaleX(1); }
+.xx__bars .is-now::after { transform: scaleX(.5); }
 
 .xx__head { display: grid; gap: var(--s-2); max-width: 46rem; animation: x-rise var(--x-in) var(--ease) both; }
-.xx__count { margin: 0; font-size: var(--t-label); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--primary); }
+.xx__count { margin: 0; font-size: var(--t-small); font-weight: 600; color: var(--fg-3); }
 .xx__title { margin: 0; font-size: var(--t-h2); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; outline: none; }
 .xx__hint { margin: 0; color: var(--fg-2); font-size: var(--t-lead); line-height: 1.55; }
 
@@ -190,8 +191,8 @@
 .is-priority > .xp__num, .xp__card.is-priority .xp__num { background: var(--primary); color: var(--white); }
 .xp__card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-3); padding: var(--s-4) var(--s-5); min-width: 0; }
 .is-priority > .xp__card, .xp__card.is-priority { border-color: var(--blue-200); box-shadow: 0 0 0 1px var(--blue-200), var(--shadow-2); }
-.xp__meta { margin: 0 0 var(--s-1); display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
-.xp__team { font-size: var(--t-label); font-weight: 700; color: var(--fg-3); text-transform: uppercase; letter-spacing: .05em; }
+.xp__meta { margin: var(--s-1) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+.xp__team { font-size: var(--t-small); font-weight: 600; color: var(--fg-3); }
 .xp__flag {
   display: inline-flex;
   align-items: center;
@@ -238,7 +239,7 @@
 /* ---------- Modules (xm) ---------- */
 
 .xm { display: grid; gap: var(--s-6); }
-.xm__group { margin: 0 0 var(--s-3); font-size: var(--t-small); text-transform: uppercase; letter-spacing: .06em; color: var(--fg-3); display: flex; gap: var(--s-2); align-items: center; }
+.xm__group { margin: 0 0 var(--s-3); font-size: var(--t-h3); font-weight: 700; color: var(--fg); display: flex; gap: var(--s-2); align-items: center; }
 .xm__count { display: inline-grid; place-items: center; min-width: 1.4rem; height: 1.4rem; border-radius: var(--r-pill); background: var(--paper-2); color: var(--fg-2); font-size: .72rem; }
 .xm__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: var(--s-3); }
 .xm__grid--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); }
@@ -293,16 +294,4 @@
 
 /* ---------- The /explore page around it ---------- */
 
-.explore-page { padding-top: clamp(2rem, 6vh, 4rem); min-height: calc(100vh - var(--nav-h)); background: radial-gradient(60rem 30rem at 90% -10%, var(--blue-50), transparent 70%), var(--bg); }
-.explore-page__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-2);
-  margin: 0 0 var(--s-5);
-  font-size: var(--t-label);
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--fg-3);
-}
-.explore-page__eyebrow::before { content: ''; width: .55rem; height: .55rem; border-radius: 50%; background: var(--grad-brand); }
+.explore-page { padding-top: clamp(2rem, 6vh, 4rem); /* no eyebrow label above the question (DECISIONS.md) */ min-height: calc(100vh - var(--nav-h)); background: radial-gradient(60rem 30rem at 90% -10%, var(--blue-50), transparent 70%), var(--bg); }

@@ -9,7 +9,8 @@ export function Page() {
   return (
     <section className="section explore-page">
       <div className="page">
-        <h1 className="eyebrow explore-page__eyebrow">{copy.eyebrow}</h1>
+        {/* The page name for search and screen readers; the question on screen is the visible heading (no eyebrow labels: DECISIONS.md). */}
+        <h1 className="sr-only">{copy.eyebrow}</h1>
         <Explorer />
       </div>
     </section>

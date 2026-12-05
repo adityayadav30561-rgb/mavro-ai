@@ -356,3 +356,22 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
 - Facts: each stage names only what its modules do on their own pages; the process is the usual run of a printer
   or packaging converter. First draft flagged 8 of 11 stages as "Your priority"; tightened so each "fix first"
   answer marks one or two stages.
+- Agriculture and plantations added (user, 2026-12-05: "do for agriculture and plantation next"). Questions: what
+  you grow or process (tea/coffee/spices, rubber/timber/forest produce, fruit/vegetables/flowers,
+  grains/pulses/oilseeds), who buys (domestic processors and traders, distributors or dealers, buyers abroad), what to
+  fix first (plot records and traceability, seasonal workers and wages, inputs, processing and lots, dispatch,
+  billing). 11 stages from enquiry to payment, plus "Chain of custody and due diligence" only for buyers abroad;
+  facts from the FSC Portal, Roster Ledger, Contract Labour Purchase and HRMS pages. `Flow.words` replaces the
+  printing-only `finishing`/`tooling`; `Stage.when` shows a stage only for one "How you sell" answer.
+
+## Screen size (user, 2026-12-05)
+
+- "Remove it... when the screen is too big, the website sections become too big, eliminating the usecase of big
+  screens." The root font size no longer grows past 16px on large screens (it was up to 26px, scaling the whole
+  page to the window); small laptops (1366 x 768) still shrink to 14px so a section fits. The homepage hero is one
+  screen tall only up to 60rem, and inner-page heroes up to 54rem, so tall monitors show the next section instead
+  of an empty band. The content stays centred at its maximum width (77.5rem).
+- The explorer had picked up eyebrow-style labels (a small uppercase page label, "1 OF 4", team names above step
+  titles, uppercase group labels), against "No eyebrow labels" above; removed 2026-12-05: the page name is a
+  screen-reader-only H1, "Question 1 of 4" sits beside the progress bar, team names follow the step title, and the
+  module groups are normal headings.

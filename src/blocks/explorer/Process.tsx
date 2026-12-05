@@ -23,6 +23,7 @@ function ModuleChips({ stage }: { stage: ResultStage }) {
 function StageBody({ stage, priorityLabel }: { stage: ResultStage; priorityLabel: string }) {
   return (
     <>
+      <h3 className="xp__title">{stage.title}</h3>
       <p className="xp__meta">
         <span className="xp__team">{stage.team}</span>
         {stage.priority && (
@@ -32,7 +33,6 @@ function StageBody({ stage, priorityLabel }: { stage: ResultStage; priorityLabel
           </span>
         )}
       </p>
-      <h3 className="xp__title">{stage.title}</h3>
       {stage.text.map((line) => (
         <p key={line} className="xp__text">
           {line}

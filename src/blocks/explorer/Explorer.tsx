@@ -96,19 +96,19 @@ export function Explorer() {
   return (
     <div className={`xx xx--${phase}`} ref={root}>
       {asking && (
-        <div className="xx__progress" aria-hidden="true">
-          {Array.from({ length: QUESTIONS }, (_, i) => (
-            <span key={i} className={i < questionIndex ? 'is-done' : i === questionIndex ? 'is-now' : ''} />
-          ))}
+        <div className="xx__progress">
+          <div className="xx__bars" aria-hidden="true">
+            {Array.from({ length: QUESTIONS }, (_, i) => (
+              <span key={i} className={i < questionIndex ? 'is-done' : i === questionIndex ? 'is-now' : ''} />
+            ))}
+          </div>
+          <p className="xx__count">
+            Question {questionIndex + 1} of {QUESTIONS}
+          </p>
         </div>
       )}
 
       <div className="xx__head" key={`head-${phase}`}>
-        {asking && (
-          <p className="xx__count">
-            {questionIndex + 1} of {QUESTIONS}
-          </p>
-        )}
         {phase !== 'working' && (
           <h2 className="xx__title" ref={heading} tabIndex={-1}>
             {title}

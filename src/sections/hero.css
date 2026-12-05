@@ -5,12 +5,13 @@
   overflow: clip;
 }
 
-/* Desktops: the hero is one screen tall; the copy and scene centre in it and the module band sits at its foot. */
+/* Desktops: the hero is one screen tall, up to a cap, so a tall monitor shows the next section instead of empty
+   space (user, 2026-12-05); the copy and scene centre in it and the module band sits at its foot. */
 @media (min-width: 1024px) {
   .hero {
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
+    min-height: min(100vh, 60rem);
     padding-top: calc(var(--nav-h) + 1rem);
   }
 
