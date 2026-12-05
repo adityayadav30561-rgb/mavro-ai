@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Icon } from '../../components/Icon';
 import type { ResultStage } from '../../data/explorer';
 import { modulePage } from '../../data/modules';
+import { usePhone } from './usePhone';
 import { vars } from './vars';
 
 interface ProcessProps {
@@ -19,16 +20,6 @@ const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayout
  */
 const tapHint = 'Tap a step to see its details and modules';
 
-function usePhone() {
-  const pick = () => typeof window !== 'undefined' && window.innerWidth < 768;
-  const [phone, setPhone] = useState(pick);
-  useEffect(() => {
-    const update = () => setPhone(pick());
-    window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
-  }, []);
-  return phone;
-}
 
 function useColumns() {
   const pick = () => (typeof window === 'undefined' || window.innerWidth >= 1024 ? 4 : 3);

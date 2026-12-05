@@ -206,6 +206,7 @@ export function Explorer() {
             modules={result.modules}
             soon={result.soon}
             whole={whole}
+            onRestart={restart}
             labels={{
               priority: copy.modules.priority,
               runs: copy.modules.runs,
@@ -213,6 +214,7 @@ export function Explorer() {
               whole: copy.modules.whole,
               soon: copy.modules.soon,
               soonLead: copy.modules.soonLead,
+              restart: copy.modules.restart,
             }}
           />
         )}
@@ -220,11 +222,18 @@ export function Explorer() {
 
       {phase !== 'working' && (
         <div className="xx__actions">
-          {phase !== 'industry' && (
-            <button type="button" className="btn btn--ghost" onClick={goBack}>
-              {phase === 'modules' ? copy.modules.processLink : copy.back}
-            </button>
-          )}
+          {phase !== 'industry' &&
+            (phase === 'modules' ? (
+              // Phones: an arrow only, so the demo button keeps the row (the words stay for screen readers).
+              <button type="button" className="btn btn--ghost xx__back" onClick={goBack} aria-label={copy.modules.processLink}>
+                <Icon name="arrow" size={16} className="xx__back-icon" />
+                <span className="xx__back-text">{copy.modules.processLink}</span>
+              </button>
+            ) : (
+              <button type="button" className="btn btn--ghost" onClick={goBack}>
+                {copy.back}
+              </button>
+            ))}
           {asking && (
             <button type="button" className="btn btn--primary" disabled={!canNext} onClick={goNext}>
               {questionIndex === questions.length - 1 ? copy.show : copy.next}
@@ -239,7 +248,7 @@ export function Explorer() {
           )}
           {phase === 'modules' && result && flow && (
             <>
-              <button type="button" className="btn btn--ghost" onClick={restart}>
+              <button type="button" className="btn btn--ghost xx__restart" onClick={restart}>
                 {copy.modules.restart}
               </button>
               <DemoLink

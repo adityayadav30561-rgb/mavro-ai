@@ -428,6 +428,13 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   **Then (user, 2026-12-05): "keep the ladder as it is, the 3 in one row, but when clicked on each, the detail should
   come from bottom"**: tapping a station slides its details up in a sheet over a dimmed page (closed by the cross,
   a tap outside or Escape; focus goes to the cross and back to the station). No panel under the ladder on phones.
+- **The modules screen on phones** (user, 2026-12-05: "optimise the modules that run it screen as well for phone").
+  It was about four screens of full-width cards plus a two-row button bar. Three designs scored: **two-column tiles,
+  icon and name 45 (kept)**, compact rows with a one-line summary 45, folding groups 42 (hides the coming-soon list a
+  demo should show). Tiles and rows tied; tiles won on length (about 1.7 screens, against 3) and the user's wish for a
+  less bulky site. Group headings carry a count; "Your priority" flags and "Runs:" lines are dropped on phones (the
+  group says it); coming soon shows as dashed name chips. The bar is one row: an arrow back to the process and the
+  demo button; "Start again" sits after the list. Tablets and desktops unchanged.
 
 ## Plan changes (user, 2026-12-05)
 

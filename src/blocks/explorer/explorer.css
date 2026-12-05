@@ -473,3 +473,30 @@ button.xs__card:focus-visible { outline: 2px solid var(--focus); outline-offset:
 .xs__sheet-close:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @keyframes x-sheet { from { transform: translateY(100%); } }
 @keyframes x-fade { from { opacity: 0; } }
+
+/* ---------- Phones: the modules screen as two-column tiles (icon and name), coming soon as chips (user, 2026-12-05:
+   "optimise the modules that run it screen as well for phone"; three designs scored, docs/DECISIONS.md) ---------- */
+
+.xm--phone { gap: var(--s-5); }
+.xm--phone .xm__group { font-size: 1.15rem; margin-bottom: var(--s-2); }
+.xm--phone .xm__runs, .xm--phone .xm__flag, .xm--phone .xm__summary, .xm--phone .xm__arrow { display: none; }
+.xm--phone .xm__grid, .xm--phone .xm__grid--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
+.xm--phone .xm__link, .xm--phone .xm__card.is-compact .xm__link { flex-direction: column; align-items: flex-start; gap: var(--s-2); padding: var(--s-3); height: 100%; }
+.xm--phone .xm__icon, .xm--phone .xm__card.is-compact .xm__icon { width: 2rem; height: 2rem; }
+.xm--phone .xm__name { font-size: .9rem; line-height: 1.25; }
+.xm--phone .xm__soon-lead { margin-top: 0; }
+.xm--phone .xm__soon-grid { display: flex; flex-wrap: wrap; gap: var(--s-2); border: 0; padding: 0; }
+.xm--phone .xm__soon-item { padding: .3rem .75rem; border: 1px dashed var(--border-2); border-radius: var(--r-pill); }
+.xm--phone .xm__soon-item + .xm__soon-item { border-top: 1px dashed var(--border-2); }
+.xm--phone .xm__soon-text, .xm--phone .xm__soon-stages { display: none; }
+.xm--phone .xm__soon-name { font-size: var(--t-small); font-weight: 600; color: var(--fg-2); }
+
+/* The modules screen's bar: on phones an arrow back and the demo button in one row; "Start again" after the list */
+.xx__back-icon { display: none; transform: rotate(180deg); }
+.xm__restart { justify-self: start; }
+@media (max-width: 47.99rem) {
+  .xx--modules .xx__actions { flex-wrap: nowrap; }
+  .xx--modules .xx__back { flex: none; width: 3rem; padding-inline: 0; }
+  .xx--modules .xx__back-icon { display: block; }
+  .xx--modules .xx__back-text, .xx--modules .xx__restart { display: none; }
+}
