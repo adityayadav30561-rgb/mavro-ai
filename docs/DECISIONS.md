@@ -412,3 +412,11 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   dashed cards 42 (look too much like modules), **one dashed panel of rows 44 (kept)**, name chips only 37 (lose
   what each one does). The "+ n coming soon" count on snake cards was dropped: it pushed the 12-stage process past
   one laptop screen.
+
+## Plan changes (user, 2026-12-05)
+
+- **MAVRO AI section: dropped** ("remove this"). It had been parked since 2026-10-22; do not build it or raise it again
+  unless the user does.
+- **Redesign pass next:** "we will plan on making our current website much better design wise, and look less bulky,
+  because currently there is a lot of redundancy, and the website is too content heavy, and also at a lot of places
+  things feel ai like". Plan first, then build.

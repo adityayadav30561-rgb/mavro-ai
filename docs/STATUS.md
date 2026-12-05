@@ -45,6 +45,7 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-05, **To-do updates** (user): the MAVRO AI section is dropped from the plan; a redesign pass (less bulky, less redundant, less AI-like) is next. The share image already exists (`public/og.png`, made by `scripts/og.mjs` in D2, live at https://mavro.tech/og.png); the open item saying "none" was stale and is removed.
 - 2026-12-05, **Explorer: copper and metals, with "Coming soon"; sugarcane in agriculture** (DECISIONS.md). On `main`.
   explorer.ts: `copper` flow (explorer-only industry via `explorerOnly`), `Stage.soon`, `resolve()` returns `soon`;
   Process.tsx shows coming-soon chips in the panel and timeline; Modules.tsx ends with a "Coming soon" panel. Checked
@@ -1210,19 +1211,23 @@ items when context is heavy.
 | 4 | **Condense the three module sections into one "Explore the platform"** | Tabs Base / Portals / Premium, the strongest modules of each with full treatment; the complete catalogue stays in the mega-menu and later on module pages (Stage B). Supersedes "every module gets its own space" on the homepage (user approved 2026-10-22). | **Done 2026-10-22** |
 | 5 | **ERP Connect as a dark focus section; clickable platform diagram** | The tiers in the platform diagram link to their packages. | **Done 2026-10-22** |
 | 6 | **Industries rebuilt from the deck's audiences** | Manufacturing/OEM, Distribution/FMCG (schemes, portals), Pharma, Exporters; each links to its relevant modules. | **Done 2026-10-22** |
-| 7 | **MAVRO AI section** | From deck slides 13–18 (predict, extract, recommend, detect; data stays yours; human in the loop; on by module). Ask the user which AI capabilities are live before publishing. | **Parked** (user, 2026-10-22: "park ai capabilities for later"); skip until the user raises it |
+| 7 | ~~MAVRO AI section~~ | Removed from the plan (user, 2026-12-05: "remove this"). | **Dropped** |
 | 8 | **Visual refinements** | Two hero panels instead of three; remove packet animations in Workflow (the Portals section is gone); vary the "dark + grey second line" headline pattern. (The carousel was removed in item 4.) | **Done 2026-10-23** |
 | 9 | **FAQ** | Migration from Tally/SAP, hosting, data ownership, implementation, pricing model. Needs the user's answers. | **Done 2026-10-23** (written from the decks for SEO/AEO/GEO at the user's request; pricing left out) |
 | 10 | **Customer stories** | Deck slide 23 has three anonymised implementations (FSC/EUDR portal, multi-plant TMS on SAP S/4HANA, procurement VIM); confirm with the user before using. | **Done 2026-10-23** (user: use them, \"in a way it suits on the site, not as it is\") |
 
 ## Next steps
 
-1. **Copper demo:** confirm the copper explorer's Coming soon list and "What you make" options with the user (Open items).
-2. **D1 is done** (2026-11-09). Before launch, the eight draft industry pages need real material (Open items).
-3. **D2 is done** (2026-11-09). Waiting on the user: the domain, `sameAs` profile links and the About text (at launch).
-4. **Phase 28: Launch QA** (recommended here, before the growth work): includes removing `/pipeline-check` and
+1. **Redesign pass (next, after the copper demo checks; user, 2026-12-05):** make the current site better designed and
+   less bulky: "there is a lot of redundancy, and the website is too content heavy, and also at a lot of places
+   things feel ai like". Plan it first (audit every page for repeated sections and copy, cut length, replace
+   AI-sounding text and generic patterns), then agree the plan with the user before building. Tracker DES-19.
+2. **Copper demo:** confirm the copper explorer's Coming soon list and "What you make" options with the user (Open items).
+3. **D1 is done** (2026-11-09). Before launch, the eight draft industry pages need real material (Open items).
+4. **D2 is done** (2026-11-09). Waiting on the user: the domain, `sameAs` profile links and the About text (at launch).
+5. **Phase 28: Launch QA** (recommended here, before the growth work): includes removing `/pipeline-check` and
    rerunning `npm run linkcheck`.
-5. **D3, D4 and D5 are done.** Next: the launch checklist (Phase 28) and the Open items that need the user. After
+6. **D3, D4 and D5 are done.** Next: the launch checklist (Phase 28) and the Open items that need the user. After
    launch: re-check the query → page table against Search Console, and add guides where searches show demand.
 
 ## Launch checklist (Phase 28): what needs the user
@@ -1267,7 +1272,6 @@ the site itself:
 | **Draft industry pages** | `src/data/industries-draft.ts` (`draft` on each) | **eight drafts**: printing and packaging, retail and ecommerce, logistics, textiles and apparel, food and beverage, chemicals, construction and real estate, agriculture and plantations. Noindex and out of the sitemap; `npm run build` lists them. Their cards in home.ts `industries.list` (headline, who, points, flow labels) are drafts too and show on the indexed homepage tabs (printing) and `/industries` hub. Before launch: replace the invented framing, gaps, hero facts and FAQ, and those cards, with real material, ideally give each its own industry screen (they reuse module screens, e.g. a machining schedule on the printing page), then delete `draft`. Phase 28 needs none left |
 | Industry list | `industries` in `src/data/home.ts` | twelve (user, 2026-11-09: "all other major industries which use erp or the erp modules we have made"); five featured. Confirm before launch |
 | Testimonials / case studies | `proof` in `src/data/home.ts` | three anonymised stories from deck slide 23 (approved 2026-10-23). Named stories, quotes or logos per story only with the client's approval |
-| Social share image | `src/seo/head.ts` | none |
 | FAQ: pricing and hosting | `site.facts` in site.ts | **answered (user, 2026-11-09)**: no fixed pricing (depends on need), cloud and on-premise, client owns its data; in the homepage, platform and security FAQs. A real price list or plans only if the user gives one |
 | Official profiles (`sameAs`) and About text | `src/seo/head.ts` Organization; `companyText` in company.ts | **at launch (user)**. Never guess profile URLs |
 | **Company (About), Privacy policy, Terms of use** | `companyText`, `privacyText`, `termsText` in `src/data/company.ts` (`TextContent`: SEO, title, lead, updated, sections) | **waiting for the user's text.** Template ready (`src/pages/TextPage.tsx`); the route, the menu/footer link and the sitemap entry appear once the text is filled in. Never fill with invented copy |
