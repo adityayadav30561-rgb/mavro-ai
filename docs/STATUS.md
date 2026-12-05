@@ -45,6 +45,7 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-05, **Explorer phone ladder: details slide up from the bottom** (user's choice; DECISIONS.md). Process.tsx sheet (dialog, Escape, backdrop, focus return, page scroll locked while open). Checked at 390: tap, Escape, backdrop, axe clean.
 - 2026-12-05, **Explorer process on phones: a ladder of stations** (DECISIONS.md). Process.tsx: 3 columns below 768px (`usePhone`, stations anchored on the number), the old vertical timeline removed. Checked 390 (copper, printing), fit at 1024/1366/1440/1920, axe at 1440 and 390.
 - 2026-12-05, **Copper explorer matched to the client's products** (DECISIONS.md); Coming soon list unchanged; DEV-28 done. Fit checked at 1024/1366/1440/1920 and 390.
 - 2026-12-05, **To-do updates** (user): the MAVRO AI section is dropped from the plan; a redesign pass (less bulky, less redundant, less AI-like) is next. The share image already exists (`public/og.png`, made by `scripts/og.mjs` in D2, live at https://mavro.tech/og.png); the open item saying "none" was stale and is removed.

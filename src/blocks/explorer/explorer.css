@@ -416,7 +416,7 @@ button.xs__card:focus-visible { outline: 2px solid var(--focus); outline-offset:
 }
 
 /* ---------- Phones: a ladder of stations (user, 2026-12-05: the snake on phones too). Each stage's number sits on
-   the line with its title under it; tapping one shows its details under the ladder. Of three phone designs it scored
+   the line with its title under it; tapping one slides its details up from the bottom (user's choice). Of three phone designs it scored
    highest (docs/DECISIONS.md). ---------- */
 
 .xs--phone .xs__board { padding-inline: 1.1rem; }
@@ -433,7 +433,43 @@ button.xs__card:focus-visible { outline: 2px solid var(--focus); outline-offset:
 .xs--phone .xs__item.is-selected .xs__title { color: var(--fg); font-weight: 700; }
 .xs__key { margin: 0; font-size: var(--t-small); color: var(--fg-3); display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
 .xs__key-dot { width: .8rem; height: .8rem; border-radius: 50%; background: var(--primary); }
-.xs--phone .xs__detail { flex-direction: row; gap: var(--s-3); padding: var(--s-3) var(--s-4); scroll-margin-bottom: 6rem; }
+.xs--phone .xs__detail { flex-direction: row; gap: var(--s-3); }
 .xs--phone .xs__detail-num { width: 2rem; height: 2rem; font-size: var(--t-small); }
 .xs--phone .xs__detail .xp__title { font-size: 1.1rem; }
 .xs--phone .xs__detail .xp__text { font-size: var(--t-small); line-height: 1.5; }
+
+/* The details sheet: slides up over a dimmed page; tap outside, the cross or Escape closes it */
+.xs__backdrop { position: fixed; inset: 0; z-index: 60; background: color-mix(in srgb, var(--navy) 35%, transparent); animation: x-fade 200ms var(--ease) both; }
+.xs__sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 61;
+  max-height: 80vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--s-5) var(--gutter) calc(var(--s-5) + env(safe-area-inset-bottom));
+  border-radius: var(--r-3) var(--r-3) 0 0;
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+  animation: x-sheet 280ms var(--ease) both;
+}
+.xs__sheet .xs__detail { position: static; border: 0; background: none; padding: 0 2.75rem 0 0; animation: none; }
+.xs__sheet-close {
+  position: absolute;
+  top: var(--s-3);
+  right: var(--s-3);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper-2);
+  color: var(--fg);
+  cursor: pointer;
+}
+.xs__sheet-close:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@keyframes x-sheet { from { transform: translateY(100%); } }
+@keyframes x-fade { from { opacity: 0; } }

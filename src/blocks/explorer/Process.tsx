@@ -17,7 +17,7 @@ const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayout
  * Stages per row of the snake: 4 on desktops, 3 on tablets, 3 stations on phones. `phone` is true below 768px, where
  * each stage is a station (its number on the line, its title under it) rather than a card.
  */
-const tapHint = 'Tap a step to see its modules';
+const tapHint = 'Tap a step to see its details and modules';
 
 function usePhone() {
   const pick = () => typeof window !== 'undefined' && window.innerWidth < 768;
@@ -151,6 +151,30 @@ export function Process({ stages, priorityLabel, soonLabel }: ProcessProps) {
   const current = stages.find((s) => s.id === selected) ?? first;
   const detailId = 'xs-detail';
   const phone = usePhone();
+  // Phones: a tapped step's details slide up from the bottom (user, 2026-12-05).
+  const [open, setOpen] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const close = () => {
+    setOpen(false);
+    opener.current?.focus();
+  };
+  useEffect(() => {
+    if (!open) return;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    window.addEventListener('keydown', onKey);
+    const html = document.documentElement;
+    const before = html.style.overflow;
+    html.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      html.style.overflow = before;
+    };
+  }, [open]);
+  useEffect(() => {
+    if (!phone) setOpen(false);
+  }, [phone]);
 
   useIsoLayoutEffect(() => {
     const el = board.current;
@@ -188,7 +212,7 @@ export function Process({ stages, priorityLabel, soonLabel }: ProcessProps) {
           {stages.map((stage, i) => {
             const { row, col } = cell(i, cols);
             const style = { ...vars({ '--i': i }), gridRow: row, gridColumn: col };
-            const cls = `xs__item${stage.priority ? ' is-priority' : ''}${stage.id === current.id ? ' is-selected' : ''}`;
+            const cls = `xs__item${stage.priority ? ' is-priority' : ''}${stage.id === current.id && (!phone || open) ? ' is-selected' : ''}`;
             const head = (
               <>
                 <span className="xs__num" aria-hidden="true" data-anchor={phone ? '' : undefined}>
@@ -205,15 +229,18 @@ export function Process({ stages, priorityLabel, soonLabel }: ProcessProps) {
                   type="button"
                   className="xs__card"
                   data-anchor={phone ? undefined : ''}
-                  aria-pressed={stage.id === current.id}
-                  aria-controls={detailId}
-                  onClick={() => {
+                  aria-pressed={phone ? undefined : stage.id === current.id}
+                  aria-haspopup={phone ? 'dialog' : undefined}
+                  aria-controls={phone ? undefined : detailId}
+                  onClick={(e) => {
                     setSelected(stage.id);
-                    // Phones: the details sit under the ladder; bring them into view.
-                    if (phone) document.getElementById(detailId)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    if (phone) {
+                      opener.current = e.currentTarget;
+                      setOpen(true);
+                    }
                   }}
                   onMouseEnter={() => !phone && setSelected(stage.id)}
-                  onFocus={() => setSelected(stage.id)}
+                  onFocus={() => !phone && setSelected(stage.id)}
                 >
                   {head}
                   <span className="xs__count">
@@ -235,7 +262,18 @@ export function Process({ stages, priorityLabel, soonLabel }: ProcessProps) {
           {tapHint}
         </p>
       )}
-      <Detail stage={current} priorityLabel={priorityLabel} soonLabel={soonLabel} id={detailId} />
+      {!phone && <Detail stage={current} priorityLabel={priorityLabel} soonLabel={soonLabel} id={detailId} />}
+      {phone && open && (
+        <>
+          <div className="xs__backdrop" onClick={close} aria-hidden="true" />
+          <div className="xs__sheet" role="dialog" aria-modal="true" aria-label={current.title}>
+            <button type="button" className="xs__sheet-close" ref={closeRef} onClick={close} aria-label="Close">
+              <Icon name="cross" size={18} />
+            </button>
+            <Detail stage={current} priorityLabel={priorityLabel} soonLabel={soonLabel} id={detailId} />
+          </div>
+        </>
+      )}
     </div>
   );
 }

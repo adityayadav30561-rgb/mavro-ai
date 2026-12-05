@@ -425,6 +425,9 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   as a ladder. The vertical timeline it replaces scored 39 (about five screens long). Filled number = your priority
   (a key under the ladder says so); the selected step gets a ring; tapping a step shows its text, modules and coming-
   soon items in the panel under the ladder. Tablets and desktops keep the cards.
+  **Then (user, 2026-12-05): "keep the ladder as it is, the 3 in one row, but when clicked on each, the detail should
+  come from bottom"**: tapping a station slides its details up in a sheet over a dimmed page (closed by the cross,
+  a tap outside or Escape; focus goes to the cross and back to the station). No panel under the ladder on phones.
 
 ## Plan changes (user, 2026-12-05)
 
