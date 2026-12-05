@@ -46,8 +46,13 @@ export const site = {
     'MAVRO is the Super ERP for Indian businesses: core ERP, HR and payroll, vendor and channel portals and specialised modules on one platform, with GST built in.',
 } as const;
 
-/** Calls to action. Labels are temporary copy; destinations are the in-page targets. */
+/**
+ * Calls to action. `explore` is the header's and the hero's main button (user, 2026-12-05: "replace the request a
+ * demo button with explore the modules"); demo requests stay as the hero's second button, on /contact, in the
+ * closing bands and at the end of the explorer.
+ */
 export const cta = {
+  explore: { label: 'Explore the modules', href: '/explore' },
   primary: { label: 'Request a demo', href: '#demo' },
   secondary: { label: 'Explore the platform', href: '#platform' },
 } as const;

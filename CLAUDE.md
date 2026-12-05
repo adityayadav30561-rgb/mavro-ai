@@ -24,6 +24,9 @@ npx tsc --noEmit  # typecheck only
 
 ## Rules that always apply
 
+- **Three designs per section, then a score** (user, 2026-12-05): a new section or block is designed three ways,
+  screenshotted at 1366 and 390 and scored (clarity x3, fits the site x2, phones x2, motion x1, accessibility x1,
+  works for every case x1, out of 50); the winner stays, the others are removed, and the scores go in DECISIONS.md.
 - **Pages are built from the section library** (`src/blocks/`, [docs/LIBRARY.md](docs/LIBRARY.md)); a new kind of
   section becomes a block first.
 - **Content lives in data files, not components.** Copy: `src/data/home.ts`. CTAs, site facts:
@@ -74,7 +77,7 @@ src/pages/               one module per page type (Home.tsx = homepage section o
 src/blocks/              the section library: every reusable block (docs/LIBRARY.md); gallery at /_library (dev)
 src/library/             the dev-only gallery page and its sample data
 src/data/                site.ts, nav.ts, home.ts, modules/, posts/ (blog guides, one file each), platform.ts, packages.ts,
-                         erp-connect.ts, industries.ts (+ industries-draft.ts: draft pages), cities.ts, gcc.ts, query-links.ts,
+                         erp-connect.ts, explorer.ts (/explore: questions, process, modules), industries.ts (+ industries-draft.ts: draft pages), cities.ts, gcc.ts, query-links.ts,
                          implementation.ts, security.ts, company.ts, pages.ts
                          (all content)
 src/sections/            homepage sections, built on the blocks; hero/ = the anidoodle plant (HeroPlant + generated

@@ -10,6 +10,7 @@ import { industriesHub, industryContent } from './data/industries';
 import { securityPage } from './data/security';
 import { contentFor, contentSlugs, entryBySlug, loadContent, modulePage, moduleSlugs, packs, type ModuleSlug } from './data/modules';
 import { notFound } from './data/pages';
+import { explorerPage } from './data/explorer';
 import { packageContent, platformPage } from './data/packages';
 import { site } from './data/site';
 import type { Crumb } from './routing';
@@ -405,6 +406,16 @@ const companyRoutes: Route[] = [
     : []),
 ];
 
+const exploreRoute: Route = {
+  path: '/explore',
+  page: 'Explore',
+  title: explorerPage.seo.title,
+  description: explorerPage.seo.description,
+  crumbs: [{ name: 'Explore the modules', path: '/explore' }],
+  inSitemap: true,
+  priority: 0.8,
+};
+
 const libraryRoute: Route = {
   path: '/_library',
   page: 'Library',
@@ -424,6 +435,7 @@ export const routes: Route[] = [
   ...trustRoutes,
   ...companyRoutes,
   ...moduleRoutes,
+  exploreRoute,
   // Dev only: the section library (src/library/). Absent from production builds, so never prerendered or served.
   ...(import.meta.env.DEV ? [libraryRoute] : []),
   notFoundRoute,

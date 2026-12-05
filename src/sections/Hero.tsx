@@ -20,12 +20,12 @@ export function Hero() {
             {hero.lead}
           </p>
           <div className="hero__actions hero__in" style={vars({ '--i': 3 })}>
-            <a className="btn btn--primary" href={cta.primary.href}>
-              {cta.primary.label}
+            <a className="btn btn--primary" href={cta.explore.href}>
+              {cta.explore.label}
               <Icon name="arrow" size={16} className="btn__arrow" />
             </a>
-            <a className="btn btn--ghost" href={cta.secondary.href}>
-              {cta.secondary.label}
+            <a className="btn btn--ghost" href={cta.primary.href}>
+              {cta.primary.label}
             </a>
           </div>
           <ul className="hero__proof hero__in" style={vars({ '--i': 4 })} aria-label="Why teams choose MAVRO">

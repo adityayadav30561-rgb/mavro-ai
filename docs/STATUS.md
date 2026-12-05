@@ -1,6 +1,6 @@
 # Status
 
-_Last updated: 2026-12-04. Update this file at the end of every task and before clearing context._
+_Last updated: 2026-12-05. Update this file at the end of every task and before clearing context._
 
 ## Where we are
 
@@ -45,6 +45,17 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-05, **Explore the modules (/explore)** (DECISIONS.md "Explore the modules"). On `main`, deployed.
+  - Header, mobile menu and hero main button -> /explore (`cta.explore` in site.ts); hero second button is now
+    Request a demo. Content: `src/data/explorer.ts` (industries, steps, the 11 printing and packaging stages from
+    enquiry to payment with their modules, `resolve(answers)`); blocks `src/blocks/explorer/` (Explorer, Choices,
+    Working, Process, Modules, explorer.css); page `src/pages/Explore.tsx`; route in routes.ts (in the sitemap).
+  - Three designs per section were built in a dev-only lab, screenshotted and scored; the winners stay (cards,
+    process sketch, timeline, priorities first), the lab and the losing designs were removed.
+  - Checked: whole flow in Chromium at 1366 and 390 (dev and production build): Next disabled until an answer,
+    11 stages, 4 flagged for the sample answers, 17 modules, focus moves to each new heading, no overflow, no console
+    errors; axe clean on every phase; sweep (9 sizes), seocheck and linkcheck clean.
+  - **Next:** the other industries' flows (one `flows` entry each), with the user's input on each industry's process.
 - 2026-12-04, **Hosting on Namecheap prepared** (user: "host my mavro site... the domain and hosting both are on
   namecheap"; domain **mavro.tech**, from their Namecheap screenshots). On `main`.
   - `site.url` = `https://mavro.tech` (no www): canonical, sitemap, robots, og:image and JSON-LD follow.

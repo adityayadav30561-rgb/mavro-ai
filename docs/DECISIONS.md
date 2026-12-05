@@ -328,3 +328,31 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   index.html under canonical URLs without a trailing slash (public/.htaccess).
 - Updates: an FTP deploy from GitHub on push to main, active once the user adds the FTP secrets; until then, upload
   a zip of dist/ in cPanel.
+
+## Explore the modules (user, 2026-12-05)
+
+- "Replace the request a demo button with explore the modules": the header (desktop and mobile) and the hero's
+  main button open **/explore**, its own page (user's choice: shareable, back button, search). Demo requests stay:
+  the hero's second button, /contact, the closing bands, the Company menu, and the explorer's last step ("Get a demo
+  of this setup", which carries the industry and its modules to the form).
+- The flow (user): tick-box steps with animation and motion -> a "working on it" animation -> the process followed
+  in that industry, **from receiving the order to final delivery and payment** -> Next -> the modules that process
+  uses. Four questions ("the sweet spot", user): industry, what you make, how orders come in, what to fix first.
+  Answers change the result: what is made changes the tooling and finishing words; distributors add the channel
+  portals; export adds export invoicing; "fix first" marks the one or two stages (and their modules) it solves.
+- Version 1: printing and packaging only (user: P2P, O2C, finance, portals, production and so on); the other
+  eleven industries show as "Coming soon", live industries listed first. A new industry is one more entry in
+  `flows` (src/data/explorer.ts).
+- **Three designs per section, then a score (user's rule, applies to new sections from now on):** build three
+  designs of each section, screenshot them at 1366 and 390, score them, keep the winner and remove the others.
+  Score: clarity x3, fits the site x2, works on phones x2, motion x1, accessibility x1, works for every industry x1
+  (out of 50). The explorer's scores:
+  | Section | A | B | C | Kept |
+  |---|---|---|---|---|
+  | Questions | cards 47 | chips 39 | rows 41 | cards |
+  | Working on it | checklist 43 | process sketch 47 | module tiles 36 | sketch (previews the process next) |
+  | Process | horizontal track 36 | timeline 49 | team lanes 40 | timeline |
+  | Modules | by business area 44 | your priorities first 47 | by package 36 | priorities first |
+- Facts: each stage names only what its modules do on their own pages; the process is the usual run of a printer
+  or packaging converter. First draft flagged 8 of 11 stages as "Your priority"; tightened so each "fix first"
+  answer marks one or two stages.

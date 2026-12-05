@@ -15,7 +15,6 @@ import {
 import type { NavLink as Item } from '../data/nav';
 import { cta } from '../data/site';
 import { shown } from '../links';
-import { useDemoHref } from '../routing';
 import { Icon } from './Icon';
 import { NavLink } from './NavLink';
 
@@ -81,7 +80,6 @@ const searchable = [
  */
 export function Drawer({ id, open, expanded, onToggle, onNavigate }: DrawerProps) {
   const [query, setQuery] = useState('');
-  const demoHref = useDemoHref();
   const q = query.trim().toLowerCase();
   const results = q ? searchable.filter((item) => `${item.name} ${item.summary}`.toLowerCase().includes(q)) : [];
   const is = (key: string) => expanded.has(key);
@@ -230,8 +228,8 @@ export function Drawer({ id, open, expanded, onToggle, onNavigate }: DrawerProps
         )}
 
         <div className="drawer__actions">
-          <a className="btn btn--primary" href={demoHref} onClick={onNavigate}>
-            {cta.primary.label}
+          <a className="btn btn--primary" href={cta.explore.href} onClick={onNavigate}>
+            {cta.explore.label}
           </a>
         </div>
       </nav>
