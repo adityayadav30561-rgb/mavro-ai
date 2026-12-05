@@ -390,3 +390,8 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   questions); the process shows every step with none flagged and the modules screen lists them all alike under "Your
   whole process". Part: the "fix first" question follows (5 questions); its steps are flagged and their modules
   highlighted first. The question is common to every industry (`explorerPage.scope`).
+- Single-answer questions move on by themselves (user, 2026-12-05: "choosing ... on question 1, should automatically
+  move to next question, and same on question 4; on rest i will have to click next"): clicking an industry or
+  whole/part goes to the next screen after a short pause (tick visible). Clicks and taps only: arrow keys select
+  radios as they move, so keyboard users go on with Next, which stays on every question. Intro text: "A few quick
+  questions" (4 or 5 now).

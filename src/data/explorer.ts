@@ -470,12 +470,12 @@ export const explorerPage = {
   seo: {
     title: 'Explore the modules for your business | MAVRO',
     description:
-      'Four quick questions, then your process from order to payment and the MAVRO modules for each step. For printing and packaging, and agriculture and plantations.',
+      'A few quick questions, then your process from order to payment and the MAVRO modules for each step. For printing and packaging, and agriculture and plantations.',
   },
   eyebrow: 'Explore the modules',
   intro: {
     title: 'Which industry are you in?',
-    hint: 'Four quick questions, then your process from order to payment and the modules that run it.',
+    hint: 'A few quick questions, then your process from order to payment and the modules that run it.',
   },
   soon: 'Coming soon',
   /** Asked before "What should MAVRO fix first?"; the whole process skips that question (user, 2026-12-05). */

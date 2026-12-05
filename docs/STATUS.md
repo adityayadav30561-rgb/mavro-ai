@@ -45,6 +45,7 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-05, **Explorer: questions 1 and 4 move on when clicked** (DECISIONS.md; `onPick` in Choices.tsx, pointer only). On `main`, deployed.
 - 2026-12-05, **Explorer: whole process or a part** (DECISIONS.md). On `main`, deployed. Explorer.tsx now runs on
   one ordered `sequence(scope)` of screens (Back and Next follow it; the progress bar counts 4 or 5 questions);
   Modules.tsx has a `whole` layout. Checked both paths at 1366 and 390 (counts, flags, module groups, Back), axe,

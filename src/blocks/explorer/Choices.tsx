@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { Icon, type IconName } from '../../components/Icon';
 import { vars } from './vars';
 
@@ -19,6 +20,12 @@ interface ChoicesProps {
   /** One answer (the industry) instead of several. */
   single?: boolean;
   onChange: (selected: string[]) => void;
+  /**
+   * Single-answer questions only: called when an option is clicked or tapped (also the one already chosen), so the
+   * explorer can move on by itself (user, 2026-12-05). Not for the keyboard: arrow keys select as they move between
+   * options, so keyboard users go on with Next.
+   */
+  onPick?: (id: string) => void;
 }
 
 /**
@@ -26,7 +33,8 @@ interface ChoicesProps {
  * dressed as tiles, so the keyboard, screen readers and the browser's own form behaviour all work. Each tile
  * staggers in; a tick draws itself when chosen.
  */
-export function Choices({ name, legend, items, selected, single, onChange }: ChoicesProps) {
+export function Choices({ name, legend, items, selected, single, onChange, onPick }: ChoicesProps) {
+  const pointer = useRef(false);
   const toggle = (id: string) => {
     if (single) return onChange([id]);
     onChange(selected.includes(id) ? selected.filter((s) => s !== id) : [...selected, id]);
@@ -39,6 +47,7 @@ export function Choices({ name, legend, items, selected, single, onChange }: Cho
         return (
           <label
             key={item.id}
+            onPointerDown={() => (pointer.current = true)}
             className={`xc__item${on ? ' is-on' : ''}${item.disabled ? ' is-off' : ''}`}
             style={vars({ '--i': i })}
           >
@@ -50,6 +59,10 @@ export function Choices({ name, legend, items, selected, single, onChange }: Cho
               checked={on}
               disabled={!!item.disabled}
               onChange={() => toggle(item.id)}
+              onClick={() => {
+                if (single && onPick && pointer.current) onPick(item.id);
+                pointer.current = false;
+              }}
             />
             <span className="xc__icon" aria-hidden="true">
               <Icon name={item.icon} size={22} />

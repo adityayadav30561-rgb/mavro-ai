@@ -46,6 +46,14 @@ export function Explorer() {
   const heading = useRef<HTMLHeadingElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const started = useRef(false);
+  const advance = useRef<number>();
+  useEffect(() => () => window.clearTimeout(advance.current), []);
+  /** After a single answer is clicked: a moment to see the tick, then the next question (shorter for less motion). */
+  const moveOn = (to: Phase) => {
+    window.clearTimeout(advance.current);
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    advance.current = window.setTimeout(() => setPhase(to), reduce ? 120 : 420);
+  };
 
   const flow = industry[0] ? flows[industry[0]] : undefined;
   const whole = scope[0] === 'whole';
@@ -150,11 +158,20 @@ export function Explorer() {
             }))}
             selected={industry}
             onChange={setIndustry}
+            onPick={(id) => flows[id] && moveOn('make')}
           />
         )}
 
         {phase === 'scope' && (
-          <Choices name="scope" legend={copy.scope.title} single items={copy.scope.choices} selected={scope} onChange={setScope} />
+          <Choices
+            name="scope"
+            legend={copy.scope.title}
+            single
+            items={copy.scope.choices}
+            selected={scope}
+            onChange={setScope}
+            onPick={(id) => moveOn(sequence(id)[sequence(id).indexOf('scope') + 1])}
+          />
         )}
 
         {step && (
