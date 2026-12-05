@@ -45,6 +45,7 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-05, **Copper explorer matched to the client's products** (DECISIONS.md); Coming soon list unchanged; DEV-28 done. Fit checked at 1024/1366/1440/1920 and 390.
 - 2026-12-05, **To-do updates** (user): the MAVRO AI section is dropped from the plan; a redesign pass (less bulky, less redundant, less AI-like) is next. The share image already exists (`public/og.png`, made by `scripts/og.mjs` in D2, live at https://mavro.tech/og.png); the open item saying "none" was stale and is removed.
 - 2026-12-05, **Explorer: copper and metals, with "Coming soon"; sugarcane in agriculture** (DECISIONS.md). On `main`.
   explorer.ts: `copper` flow (explorer-only industry via `explorerOnly`), `Stage.soon`, `resolve()` returns `soon`;
@@ -1218,22 +1219,21 @@ items when context is heavy.
 
 ## Next steps
 
-1. **Redesign pass (next, after the copper demo checks; user, 2026-12-05):** make the current site better designed and
+1. **Redesign pass (next; user, 2026-12-05):** make the current site better designed and
    less bulky: "there is a lot of redundancy, and the website is too content heavy, and also at a lot of places
    things feel ai like". Plan it first (audit every page for repeated sections and copy, cut length, replace
    AI-sounding text and generic patterns), then agree the plan with the user before building. Tracker DES-19.
-2. **Copper demo:** confirm the copper explorer's Coming soon list and "What you make" options with the user (Open items).
-3. **D1 is done** (2026-11-09). Before launch, the eight draft industry pages need real material (Open items).
-4. **D2 is done** (2026-11-09). Waiting on the user: the domain, `sameAs` profile links and the About text (at launch).
-5. **Phase 28: Launch QA** (recommended here, before the growth work): includes removing `/pipeline-check` and
+2. **D1 is done** (2026-11-09). Before launch, the eight draft industry pages need real material (Open items).
+3. **D2 is done** (2026-11-09). Waiting on the user: the domain, `sameAs` profile links and the About text (at launch).
+4. **Phase 28: Launch QA** (recommended here, before the growth work): includes removing `/pipeline-check` and
    rerunning `npm run linkcheck`.
-6. **D3, D4 and D5 are done.** Next: the launch checklist (Phase 28) and the Open items that need the user. After
+5. **D3, D4 and D5 are done.** Next: the launch checklist (Phase 28) and the Open items that need the user. After
    launch: re-check the query → page table against Search Console, and add guides where searches show demand.
 
 ## To finish the website (user, 2026-12-05: "whatever you think is necessary for the website to be completely finished")
 
 Tracked in the work tracker (IDs in brackets). In order:
-1. Copper demo checks (DEV-28), then the redesign pass: plan (DES-19), build (DEV-19), remove or redirect dropped pages (DEV-20), QA again (DEV-21).
+1. The redesign pass: plan (DES-19), build (DEV-19), remove or redirect dropped pages (DEV-20), QA again (DEV-21).
 2. Content: framework and page-by-page update (CS-10, CS-11), draft industry pages (CS-22), Company/Privacy/Terms/Careers text (CS-16, DEV-34), profiles (CS-17).
 3. SEO, AEO, GEO on the live site: SEO re-check (CS-18), AEO answers and schema (CS-19), GEO and llms.txt (CS-20), structured data review and Rich Results Test (CS-14, CS-24), keyword research v2 (CS-13).
 4. Location pages: content (CS-12) and the next cities, states and Gulf cities (CS-21).
@@ -1277,7 +1277,6 @@ the site itself:
 | **Arabic: interface or invoices?** | `src/data/gcc.ts` | the user's option read "Arabic interface or bilingual invoices"; the pages say only "Arabic support". Ask which (or both) |
 | **UAE e-invoicing** | `src/data/gcc.ts` | the UAE is phasing in e-invoicing; MAVRO's support is not confirmed, so the pages do not mention it. Ask the user |
 | **Qatar VAT** | `src/data/gcc.ts` header | no VAT in force (checked 2026-11-10); re-check before launch and whenever Qatar announces it |
-| **Copper explorer, before the demo** | `copper` in `src/data/explorer.ts` | check with the user that the "Coming soon" list (metal-linked pricing, customer metal, heats, die life, mill test certificates, metal balance, scrap remelting and sales, final price settlement, margin per kilo) and the "What you make" options match the copper client's needs (tracker DEV-28). Later: move each item into its module once built (DEV-29) |
 | **Explorer: the other industries** | `flows` in `src/data/explorer.ts` | three live (printing and packaging, agriculture, copper and metals); the other eleven show "Coming soon". Add the next when the user names it |
 | Demo form endpoint | `site.demoEndpoint` in `src/data/site.ts` | `null`, so the form opens a pre-filled email to contact@saisatwik.com. Set a form service URL (Formspree, Basin, HubSpot or MAVRO's own API) that accepts a JSON POST to receive requests directly |
 | **Draft industry pages** | `src/data/industries-draft.ts` (`draft` on each) | **eight drafts**: printing and packaging, retail and ecommerce, logistics, textiles and apparel, food and beverage, chemicals, construction and real estate, agriculture and plantations. Noindex and out of the sitemap; `npm run build` lists them. Their cards in home.ts `industries.list` (headline, who, points, flow labels) are drafts too and show on the indexed homepage tabs (printing) and `/industries` hub. Before launch: replace the invented framing, gaps, hero facts and FAQ, and those cards, with real material, ideally give each its own industry screen (they reuse module screens, e.g. a machining schedule on the printing page), then delete `draft`. Phase 28 needs none left |

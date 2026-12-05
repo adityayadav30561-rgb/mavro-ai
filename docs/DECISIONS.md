@@ -412,6 +412,11 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   dashed cards 42 (look too much like modules), **one dashed panel of rows 44 (kept)**, name chips only 37 (lose
   what each one does). The "+ n coming soon" count on snake cards was dropped: it pushed the 12-stage process past
   one laptop screen.
+- **Copper options from the user's notes on the client** (2026-12-05): "What do you make?" is copper and copper-alloy
+  rods and bars (CuCr, CuCrZr, CuNi2Si, CuNi, silver-bearing copper), precision-machined components, contacts and
+  contact assemblies, short-circuit rings and end bars; "Who buys" adds switchgear, motor and power equipment makers
+  and railways, automotive, defence or aerospace. Step 7 is "Forming and machining" (extrusion, drawing, heat
+  treatment, machining, brazing, assembly by product). The Coming soon list stays as it is (user).
 
 ## Plan changes (user, 2026-12-05)
 

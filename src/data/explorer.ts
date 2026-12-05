@@ -19,7 +19,7 @@ export type ExplorerIndustry = { slug: string; name: string; icon: IconName; who
 
 /** Industries only the explorer offers (not on the homepage list, which has no page for them yet). */
 const explorerOnly: Omit<ExplorerIndustry, 'live'>[] = [
-  { slug: 'copper-metals', name: 'Copper and metals', icon: 'production', who: 'Copper rod, wire and strip makers' },
+  { slug: 'copper-metals', name: 'Copper and metals', icon: 'production', who: 'Copper alloy, rod and component makers' },
 ];
 
 /** Every industry from the homepage list plus the explorer's own: those with a flow (which can be picked) first. */
@@ -399,7 +399,8 @@ const agriculture: Flow = {
 };
 
 /*
- * Copper and metals (user, 2026-12-05): cathode in, rods, wire, strips and parts out, for a demo to a copper maker.
+ * Copper and metals (user, 2026-12-05): cathode in; copper alloys, rods, machined parts, contacts, short-circuit rings
+ * and end bars out, for switchgear, motor and power equipment makers (the user's notes on the demo client's products).
  * "We will show them that we have these modules, and if there are some that we don't have, we will mark them coming
  * soon": each stage names what its modules do on their own pages (gate weighbridge checks, price-variance blocks, QC
  * release queue, shift schedules with changeovers, scrap and downtime by work order, credit checks, GST e-invoice on
@@ -408,7 +409,7 @@ const agriculture: Flow = {
  */
 const copper: Flow = {
   industry: 'Copper and metals',
-  who: 'a copper or metals plant',
+  who: 'a copper alloy and components maker',
   steps: [
     {
       id: 'make',
@@ -416,10 +417,10 @@ const copper: Flow = {
       hint: 'Tick all that apply.',
       min: 1,
       choices: [
-        { id: 'rods', label: 'Copper rods and bars', note: 'Cast, rolled and drawn from cathode', icon: 'layers' },
-        { id: 'wire', label: 'Wire and conductors', note: 'Drawn, annealed and bunched', icon: 'link' },
-        { id: 'strips', label: 'Strips, flats and busbars', note: 'Rolled, slit and cut to size', icon: 'bom' },
-        { id: 'parts', label: 'Components and profiles', note: 'Extruded or machined to drawing', icon: 'wrench' },
+        { id: 'alloys', label: 'Copper and copper-alloy rods and bars', note: 'Such as CuCr, CuCrZr, CuNi2Si, CuNi and silver-bearing copper', icon: 'flask' },
+        { id: 'machined', label: 'Precision-machined components', note: 'Made to the customer’s drawing', icon: 'wrench' },
+        { id: 'contacts', label: 'Contacts and contact assemblies', note: 'For switchgear and breakers', icon: 'link' },
+        { id: 'motor', label: 'Short-circuit rings and end bars', note: 'For industrial motors', icon: 'production' },
       ],
     },
     {
@@ -428,9 +429,10 @@ const copper: Flow = {
       hint: 'Tick all that apply.',
       min: 1,
       choices: [
-        { id: 'direct', label: 'Cable, electrical and engineering companies', note: 'Orders and contracts billed in rupees', icon: 'orders' },
+        { id: 'direct', label: 'Switchgear, motor and power equipment makers', note: 'Orders and contracts billed in rupees', icon: 'orders' },
+        { id: 'sectors', label: 'Railways, automotive, defence or aerospace', note: 'Parts made to their drawings and specifications', icon: 'route' },
         { id: 'channel', label: 'Distributors or dealers', note: 'Stock sold on through your channel', icon: 'distribution' },
-        { id: 'export', label: 'Buyers abroad', note: 'Billed in other currencies', icon: 'route' },
+        { id: 'export', label: 'Buyers abroad', note: 'Billed in other currencies', icon: 'transport' },
       ],
     },
     {
@@ -483,7 +485,7 @@ const copper: Flow = {
       id: 'materials',
       title: 'Cathode and other materials',
       team: 'Purchase',
-      text: 'Cathode and consumables are bought on rate contracts or quotes compared on landed cost. A supplier bill above the agreed price is blocked from payment.',
+      text: 'Cathode, alloying metals and consumables are bought on rate contracts or quotes compared on landed cost. A supplier bill above the agreed price is blocked from payment.',
       modules: ['procure-to-pay', 'vendor-invoice-management', 'vendor-portal'],
       fixes: ['buying'],
       soon: [
@@ -510,7 +512,7 @@ const copper: Flow = {
     },
     {
       id: 'forming',
-      title: '{shaping}',
+      title: 'Forming and machining',
       team: 'Plant',
       text: '{forming}: each operation is signed off in sequence, with output, scrap and rework recorded as the shift runs.',
       modules: ['shop-floor-control', 'production-management'],
@@ -568,12 +570,11 @@ const copper: Flow = {
   ],
   underneath: ['accounting', 'hrms-and-payroll', 'asset-management', 'data-analytics'],
   words: {
-    shaping: { rods: 'Rolling', wire: 'Drawing', strips: 'Rolling and slitting', parts: 'Extrusion and machining' },
     forming: {
-      rods: 'Rolling and drawing',
-      wire: 'Drawing, annealing and bunching',
-      strips: 'Rolling, slitting and cutting',
-      parts: 'Extrusion, machining and finishing',
+      alloys: 'Extrusion, drawing and heat treatment',
+      machined: 'Cutting, machining and finishing',
+      contacts: 'Machining, brazing and assembly',
+      motor: 'Forming, machining and brazing',
     },
   },
 };
