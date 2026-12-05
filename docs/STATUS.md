@@ -75,7 +75,11 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
     www 301s to https://mavro.tech/; all 105 sitemap URLs 200; /, /contact, a module page and a blog post render in
     Chromium. Some resolvers still had the old direct address cached at that time (about 1 request in 4 via
     Cloudflare); **by 18:01 UTC all 105 sitemap URLs answered 200 through Cloudflare with a valid certificate
-    (propagation complete).** Cloudflare injects its Web Analytics beacon (static.cloudflareinsights.com).
+    (propagation complete).**
+  - **Automatic deploys on (2026-12-05):** FTP account `deploy@mavro.tech` rooted at `/home/niofquti/mavro.tech`;
+    repo secrets FTP_SERVER `premium68.web-hosting.com`, FTP_USERNAME, FTP_PASSWORD, FTP_SERVER_DIR `./`. First run
+    (manual dispatch) built and uploaded; every push to main now deploys. `.htaccess` hides the deploy's state file
+    (`/.ftp-deploy-sync-state.json` is a 404). Zip uploads are no longer needed. Cloudflare injects its Web Analytics beacon (static.cloudflareinsights.com).
     **Next:** Google Search Console and Bing (verify, submit /sitemap.xml), launch checklist row 6.
   - (Earlier plan) point the domain at the hosting (Namecheap: remove the parking CNAME and the URL
     redirect record; set nameservers to Namecheap Web Hosting DNS, or A record @ to the hosting IP and CNAME www to
@@ -1193,7 +1197,7 @@ items when context is heavy.
 
 | # | Item | State | Needs |
 |---|---|---|---|
-| 1 | Production domain | **done**: `https://mavro.tech` live on Namecheap behind Cloudflare, HTTPS working (2026-12-04) | FTP secrets for automatic deploys (optional) |
+| 1 | Production domain | **done**: `https://mavro.tech` live on Namecheap behind Cloudflare, HTTPS working (2026-12-04) | nothing: automatic deploys on every push to main (2026-12-05) |
 | 2 | Eight draft industry pages + their cards | noindex, out of sitemap and llms.txt | real material for each, or sign-off to launch them as noindex drafts (or to hide them) |
 | 3 | `sameAs` profiles and Company (About) text | none | the links and the text (user: at launch) |
 | 4 | Demo form endpoint | `site.demoEndpoint` is null: the form opens a pre-filled email | a form service URL, or sign-off to launch with email |
