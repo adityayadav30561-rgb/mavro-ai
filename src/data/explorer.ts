@@ -8,7 +8,7 @@ import type { ModuleSlug } from './modules/slugs';
  * order to final delivery and payment, and the MAVRO modules that run each step (user, 2026-12-05).
  *
  * Flow: industry -> three tick-box steps -> a short "working on it" moment -> the process -> Next -> the modules.
- * Live: printing and packaging (2026-12-05), agriculture and plantations (2026-12-05); the others show as coming
+ * Live: printing and packaging, agriculture and plantations, copper and metals (all 2026-12-05); the others show as coming
  * soon. A new industry is one more entry in `flows` (its own steps, stages, words and modules).
  *
  * Facts: each stage names only what its modules do on their own pages (data/modules/content); the process is the
@@ -17,9 +17,14 @@ import type { ModuleSlug } from './modules/slugs';
 
 export type ExplorerIndustry = { slug: string; name: string; icon: IconName; who: string; live: boolean };
 
-/** Every industry from the homepage list: those with a flow (which can be picked) first, the rest in list order. */
+/** Industries only the explorer offers (not on the homepage list, which has no page for them yet). */
+const explorerOnly: Omit<ExplorerIndustry, 'live'>[] = [
+  { slug: 'copper-metals', name: 'Copper and metals', icon: 'production', who: 'Copper rod, wire and strip makers' },
+];
+
+/** Every industry from the homepage list plus the explorer's own: those with a flow (which can be picked) first. */
 export const explorerIndustries = (): ExplorerIndustry[] => {
-  const all = industries.list.map((i) => ({ slug: i.slug, name: i.name, icon: i.icon, who: i.who, live: i.slug in flows }));
+  const all = [...industries.list, ...explorerOnly].map((i) => ({ slug: i.slug, name: i.name, icon: i.icon, who: i.who, live: i.slug in flows }));
   return [...all.filter((i) => i.live), ...all.filter((i) => !i.live)];
 };
 
@@ -55,6 +60,14 @@ export interface Stage {
   extra?: { when: string; text: string; modules: ModuleSlug[] }[];
   /** The whole stage only when this "How you sell" answer is ticked (export paperwork, for instance). */
   when?: string;
+  /** What this step needs that MAVRO does not do yet: shown as "Coming soon", never as a module (user, 2026-12-05). */
+  soon?: Soon[];
+}
+
+/** A capability on the way: a name and one line on what it will do. */
+export interface Soon {
+  name: string;
+  text: string;
 }
 
 export interface Flow {
@@ -241,6 +254,7 @@ const agriculture: Flow = {
         { id: 'forest', label: 'Rubber, timber or forest produce', note: 'Latex, wood and other forest products', icon: 'layers' },
         { id: 'fresh', label: 'Fruit, vegetables or flowers', note: 'Fresh produce, graded and packed', icon: 'cart' },
         { id: 'grains', label: 'Grains, pulses or oilseeds', note: 'Cleaned, milled or pressed', icon: 'warehouse' },
+        { id: 'sugarcane', label: 'Sugarcane', note: 'Grown, harvested and sent for crushing', icon: 'leaf' },
       ],
     },
     {
@@ -379,11 +393,196 @@ const agriculture: Flow = {
       forest: 'Processing, drying and grading',
       fresh: 'Washing, sorting, grading and packing',
       grains: 'Cleaning, milling, pressing and packing',
+      sugarcane: 'Cane weighing, crushing and processing',
     },
   },
 };
 
-export const flows: Record<string, Flow> = { 'printing-packaging': printing, 'agriculture-plantation': agriculture };
+/*
+ * Copper and metals (user, 2026-12-05): cathode in, rods, wire, strips and parts out, for a demo to a copper maker.
+ * "We will show them that we have these modules, and if there are some that we don't have, we will mark them coming
+ * soon": each stage names what its modules do on their own pages (gate weighbridge checks, price-variance blocks, QC
+ * release queue, shift schedules with changeovers, scrap and downtime by work order, credit checks, GST e-invoice on
+ * dispatch); what copper needs beyond that (metal-linked pricing, heats, mill test certificates, metal balance, die
+ * life, customer metal) is `soon`. No client is named on the page.
+ */
+const copper: Flow = {
+  industry: 'Copper and metals',
+  who: 'a copper or metals plant',
+  steps: [
+    {
+      id: 'make',
+      title: 'What do you make?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'rods', label: 'Copper rods and bars', note: 'Cast, rolled and drawn from cathode', icon: 'layers' },
+        { id: 'wire', label: 'Wire and conductors', note: 'Drawn, annealed and bunched', icon: 'link' },
+        { id: 'strips', label: 'Strips, flats and busbars', note: 'Rolled, slit and cut to size', icon: 'bom' },
+        { id: 'parts', label: 'Components and profiles', note: 'Extruded or machined to drawing', icon: 'wrench' },
+      ],
+    },
+    {
+      id: 'sell',
+      title: 'Who buys from you?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'direct', label: 'Cable, electrical and engineering companies', note: 'Orders and contracts billed in rupees', icon: 'orders' },
+        { id: 'channel', label: 'Distributors or dealers', note: 'Stock sold on through your channel', icon: 'distribution' },
+        { id: 'export', label: 'Buyers abroad', note: 'Billed in other currencies', icon: 'route' },
+      ],
+    },
+    {
+      id: 'fix',
+      title: 'What should MAVRO fix first?',
+      hint: 'Pick what slows you down most. We will mark it in your process.',
+      min: 1,
+      choices: [
+        { id: 'quotes', label: 'Quotes and orders', note: 'Quoted fast, credit checked before you commit', icon: 'sales' },
+        { id: 'buying', label: 'Buying cathode and materials', note: 'Agreed prices, bills matched before payment', icon: 'procurement' },
+        { id: 'weight', label: 'Weight at the gate', note: 'Every truck weighed and matched to its papers', icon: 'gate' },
+        { id: 'plant', label: 'Planning and the shop floor', note: 'Shifts, output, scrap and downtime', icon: 'production' },
+        { id: 'quality', label: 'Testing and release', note: 'No lot leaves without its checks', icon: 'quality' },
+        { id: 'scrap', label: 'Scrap and stock by lot', note: 'Where every lot and its scrap went', icon: 'inventory' },
+        { id: 'dispatch', label: 'Dispatch and e-way bills', note: 'Vehicles cleared and followed to the buyer', icon: 'transport' },
+        { id: 'payments', label: 'Billing and collections', note: 'E-invoices on dispatch, overdue followed up', icon: 'finance' },
+      ],
+    },
+  ],
+  stages: [
+    {
+      id: 'enquiry',
+      title: 'Enquiry and quote',
+      team: 'Sales',
+      text: 'A buyer asks for a size, grade, quantity and delivery date. You send a quotation and follow it to an order.',
+      modules: ['crm', 'order-to-cash'],
+      fixes: ['quotes'],
+      soon: [{ name: 'Metal-linked pricing', text: 'Quotes priced on the LME or MCX copper rate plus your premium and conversion charge.' }],
+    },
+    {
+      id: 'order',
+      title: 'Sales order',
+      team: 'Sales',
+      text: 'The won quotation becomes a sales order, checked against the buyer’s credit limit.',
+      modules: ['order-to-cash'],
+      fixes: ['quotes'],
+      extra: [
+        { when: 'channel', text: 'Distributors and dealers place orders on their own portal, checked for stock and credit before they reach you.', modules: ['distributor-portal', 'dealer-portal'] },
+      ],
+    },
+    {
+      id: 'plan',
+      title: 'Production plan',
+      team: 'Planning',
+      text: 'Orders become work orders with their bill of materials and routing, scheduled by shift on each line with changeovers planned.',
+      modules: ['production-management', 'ppds'],
+      fixes: ['plant'],
+    },
+    {
+      id: 'materials',
+      title: 'Cathode and other materials',
+      team: 'Purchase',
+      text: 'Cathode and consumables are bought on rate contracts or quotes compared on landed cost. A supplier bill above the agreed price is blocked from payment.',
+      modules: ['procure-to-pay', 'vendor-invoice-management', 'vendor-portal'],
+      fixes: ['buying'],
+      soon: [
+        { name: 'Metal-linked purchase pricing', text: 'Cathode bought at the exchange rate of the day, with the supplier’s premium kept apart.' },
+        { name: 'Customer-owned metal', text: 'Metal sent by customers for conversion, tracked apart from your own and billed as job work.' },
+      ],
+    },
+    {
+      id: 'gate',
+      title: 'Weighed at the gate',
+      team: 'Security and stores',
+      text: 'Each truck is weighed, and the invoice, e-way bill and weighbridge must agree before unloading; a shortfall goes to the buyer to decide. The material is received into stock by lot.',
+      modules: ['gate-entry', 'inventory-management'],
+      fixes: ['weight'],
+    },
+    {
+      id: 'melting',
+      title: 'Melting and casting',
+      team: 'Plant',
+      text: 'Output, yield, scrap and downtime are recorded against the work order shift by shift. A breakdown is raised as a maintenance order.',
+      modules: ['production-management', 'shop-floor-control', 'asset-management'],
+      fixes: ['plant'],
+      soon: [{ name: 'Heat records', text: 'A heat number for every melt, with its furnace charge, carried to every coil and bundle made from it.' }],
+    },
+    {
+      id: 'forming',
+      title: '{shaping}',
+      team: 'Plant',
+      text: '{forming}: each operation is signed off in sequence, with output, scrap and rework recorded as the shift runs.',
+      modules: ['shop-floor-control', 'production-management'],
+      fixes: ['plant'],
+      soon: [{ name: 'Die and tooling life', text: 'Each die’s use counted against its life, so it is changed before it spoils a run.' }],
+    },
+    {
+      id: 'testing',
+      title: 'Testing and release',
+      team: 'Quality',
+      text: 'Every lot waits for its checks. An out-of-spec result blocks it until QA decides, and no lot reaches finished goods without its certificate.',
+      modules: ['production-management', 'inventory-management'],
+      fixes: ['quality'],
+      soon: [{ name: 'Mill test certificates', text: 'The test certificate for each lot printed for the buyer and sent with the dispatch.' }],
+    },
+    {
+      id: 'scrap',
+      title: 'Scrap and stock by lot',
+      team: 'Stores',
+      text: 'Scrap and rework are recorded by work order, and stock is held by lot as raw material, work in progress and finished goods.',
+      modules: ['inventory-management', 'production-management'],
+      fixes: ['scrap'],
+      soon: [
+        { name: 'Metal balance', text: 'Copper in against copper out, scrap and loss, by heat and by order.' },
+        { name: 'Scrap remelting and sales', text: 'Scrap sent back to the furnace or sold, with its weight and value on record.' },
+      ],
+    },
+    {
+      id: 'dispatch',
+      title: 'Packing and dispatch',
+      team: 'Stores and logistics',
+      text: 'Stock is allocated to the order by batch, and the vehicle is cleared at the gate and leaves with its e-way bill.',
+      modules: ['order-to-cash', 'gate-entry', 'transportation-management'],
+      fixes: ['dispatch'],
+    },
+    {
+      id: 'invoice',
+      title: 'GST invoice',
+      team: 'Accounts',
+      text: 'The GST e-invoice is raised on dispatch.',
+      modules: ['order-to-cash', 'accounting'],
+      fixes: ['payments'],
+      extra: [{ when: 'export', text: 'Export orders are invoiced in the buyer’s currency.', modules: [] }],
+      soon: [{ name: 'Final price settlement', text: 'A provisional invoice on dispatch, settled when the metal price is fixed.' }],
+    },
+    {
+      id: 'payment',
+      title: 'Payment received',
+      team: 'Accounts',
+      text: 'Payment is matched to the invoice, and overdue amounts are followed up by how late they are.',
+      modules: ['order-to-cash', 'accounting'],
+      fixes: ['payments'],
+      soon: [{ name: 'Margin per kilo', text: 'Each order’s margin split into metal cost and conversion cost, per kilo.' }],
+    },
+  ],
+  underneath: ['accounting', 'hrms-and-payroll', 'asset-management', 'data-analytics'],
+  words: {
+    shaping: { rods: 'Rolling', wire: 'Drawing', strips: 'Rolling and slitting', parts: 'Extrusion and machining' },
+    forming: {
+      rods: 'Rolling and drawing',
+      wire: 'Drawing, annealing and bunching',
+      strips: 'Rolling, slitting and cutting',
+      parts: 'Extrusion, machining and finishing',
+    },
+  },
+};
+
+export const flows: Record<string, Flow> = {
+  'printing-packaging': printing,
+  'agriculture-plantation': agriculture,
+  'copper-metals': copper,
+};
 
 /** A catalogue entry's icon: a module's own; portals (which have none) by who uses them. */
 export const entryIcon = (entry: CatalogueEntry): IconName =>
@@ -402,6 +601,12 @@ export interface ResultStage {
   modules: CatalogueEntry[];
   /** Solves something the visitor ticked under "What to fix first". */
   priority: boolean;
+  soon: Soon[];
+}
+
+/** A coming-soon capability with the stages that need it. */
+export interface ResultSoon extends Soon {
+  stages: string[];
 }
 
 export interface ResultModule {
@@ -444,6 +649,7 @@ export function resolve(flow: Flow, answers: Answers) {
       text: [fill(stage.text), ...extras.map((e) => e.text)],
       modules: slugs.map(entryBySlug),
       priority: stage.fixes.some((f) => answers.fix.includes(f)),
+      soon: stage.soon ?? [],
     };
   });
 
@@ -462,7 +668,15 @@ export function resolve(flow: Flow, answers: Answers) {
   // Catalogue order within each group keeps the list stable however the answers change.
   const order = new Map(catalogue.map((entry, i) => [entry.slug, i]));
   const modules = [...bySlug.values()].sort((a, b) => order.get(a.entry.slug)! - order.get(b.entry.slug)!);
-  return { stages, modules };
+  const soon = new Map<string, ResultSoon>();
+  for (const stage of stages) {
+    for (const s of stage.soon) {
+      const item = soon.get(s.name) ?? { ...s, stages: [] };
+      item.stages.push(stage.title);
+      soon.set(s.name, item);
+    }
+  }
+  return { stages, modules, soon: [...soon.values()] };
 }
 
 /** Page copy. */
@@ -470,7 +684,7 @@ export const explorerPage = {
   seo: {
     title: 'Explore the modules for your business | MAVRO',
     description:
-      'A few quick questions, then your process from order to payment and the MAVRO modules for each step. For printing and packaging, and agriculture and plantations.',
+      'A few quick questions, then your process from order to payment and the MAVRO modules for each step: printing and packaging, agriculture, copper and metals.',
   },
   eyebrow: 'Explore the modules',
   intro: {
@@ -504,6 +718,8 @@ export const explorerPage = {
     runs: 'Runs',
     underneath: 'Underneath every step',
     whole: 'Your whole process',
+    soon: 'Coming soon',
+    soonLead: 'Your process needs these too, and they are on the way.',
     demo: 'Get a demo of this setup',
     restart: 'Start again',
     processLink: 'Back to the process',

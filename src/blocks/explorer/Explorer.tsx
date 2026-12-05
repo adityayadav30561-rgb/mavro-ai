@@ -198,13 +198,21 @@ export function Explorer() {
           </>
         )}
 
-        {phase === 'process' && result && <Process stages={result.stages} priorityLabel={copy.modules.priority} />}
+        {phase === 'process' && result && <Process stages={result.stages} priorityLabel={copy.modules.priority} soonLabel={copy.modules.soon} />}
 
         {phase === 'modules' && result && (
           <Modules
             modules={result.modules}
+            soon={result.soon}
             whole={whole}
-            labels={{ priority: copy.modules.priority, runs: copy.modules.runs, underneath: copy.modules.underneath, whole: copy.modules.whole }}
+            labels={{
+              priority: copy.modules.priority,
+              runs: copy.modules.runs,
+              underneath: copy.modules.underneath,
+              whole: copy.modules.whole,
+              soon: copy.modules.soon,
+              soonLead: copy.modules.soonLead,
+            }}
           />
         )}
       </div>

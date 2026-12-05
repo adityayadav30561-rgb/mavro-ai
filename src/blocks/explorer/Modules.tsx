@@ -1,12 +1,40 @@
 import { Icon } from '../../components/Icon';
-import { entryIcon, type ResultModule } from '../../data/explorer';
+import { entryIcon, type ResultModule, type ResultSoon } from '../../data/explorer';
 import { vars } from './vars';
 
 interface ModulesProps {
   modules: ResultModule[];
+  /** What the process needs that MAVRO does not do yet (user, 2026-12-05: "mark them coming soon"). */
+  soon: ResultSoon[];
   /** The whole process: every module in scope, shown alike (no "Your priority" group). */
   whole?: boolean;
-  labels: { priority: string; runs: string; underneath: string; whole: string };
+  labels: { priority: string; runs: string; underneath: string; whole: string; soon: string; soonLead: string };
+}
+
+/**
+ * Coming soon: one dashed panel of rows, not links and not cards that could pass for modules; each row with what it
+ * will do and the steps that need it. Of three designs (dashed cards, this panel, name chips) it scored highest
+ * (docs/DECISIONS.md).
+ */
+function Soon({ soon, labels, start }: { soon: ResultSoon[]; labels: ModulesProps['labels']; start: number }) {
+  if (!soon.length) return null;
+  return (
+    <section aria-label={labels.soon} className="xm__soon">
+      <h3 className="xm__group">{labels.soon}</h3>
+      <p className="xm__soon-lead">{labels.soonLead}</p>
+      <ul className="xm__soon-grid">
+        {soon.map((s, i) => (
+          <li key={s.name} className="xm__soon-item" style={vars({ '--i': start + i })}>
+            <span className="xm__soon-name">{s.name}</span>
+            <span className="xm__soon-text">{s.text}</span>
+            <span className="xm__soon-stages">
+              For: {s.stages.join(', ')}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }
 
 function Card({ m, i, labels, compact }: { m: ResultModule; i: number; labels: ModulesProps['labels']; compact?: boolean }) {
@@ -38,7 +66,7 @@ function Card({ m, i, labels, compact }: { m: ResultModule; i: number; labels: M
  * The modules the process uses (design B, "priority", chosen by score): what solves the visitor's "fix first"
  * answers on top, then the rest of the process, then what runs underneath every step. Each opens its module page.
  */
-export function Modules({ modules, whole, labels }: ModulesProps) {
+export function Modules({ modules, soon, whole, labels }: ModulesProps) {
   if (whole) {
     const main = modules.filter((m) => !m.underneath);
     const under = modules.filter((m) => m.underneath);
@@ -54,6 +82,7 @@ export function Modules({ modules, whole, labels }: ModulesProps) {
             <ul className="xm__grid">{under.map((m, i) => <Card key={m.entry.slug} m={m} i={i + main.length} labels={labels} />)}</ul>
           </section>
         )}
+        <Soon soon={soon} labels={labels} start={modules.length} />
       </div>
     );
   }
@@ -79,6 +108,7 @@ export function Modules({ modules, whole, labels }: ModulesProps) {
           <ul className="xm__grid">{under.map((m, i) => <Card key={m.entry.slug} m={m} i={i + first.length + rest.length} labels={labels} compact />)}</ul>
         </section>
       )}
+      <Soon soon={soon} labels={labels} start={modules.length} />
     </div>
   );
 }

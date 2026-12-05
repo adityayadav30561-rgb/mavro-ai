@@ -221,6 +221,18 @@
   transition: background var(--d-1), color var(--d-1);
 }
 .xp__chips a:hover { background: var(--primary); color: var(--white); }
+/* Coming soon in a step: dashed and grey, plainly not a module you can open */
+.xp__soon { margin-top: var(--s-3); }
+.xp__soon-label { margin: 0 0 var(--s-1); font-size: var(--t-label); font-weight: 700; color: var(--fg-3); }
+.xp__soon-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.xp__soon-list li {
+  padding: .2rem .6rem;
+  border: 1px dashed var(--border-2);
+  border-radius: var(--r-pill);
+  color: var(--fg-2);
+  font-size: var(--t-label);
+  font-weight: 600;
+}
 
 /* Timeline: a vertical line that draws itself, cards on the right */
 .xp--timeline { display: grid; gap: var(--s-4); position: relative; max-width: 52rem; }
@@ -238,6 +250,30 @@
 .xp--timeline .xp__step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-4); align-items: start; }
 
 /* ---------- Modules (xm) ---------- */
+
+/* Coming soon: muted, dashed, no links */
+.xm__soon-lead { margin: calc(var(--s-2) * -1) 0 var(--s-3); color: var(--fg-2); font-size: var(--t-small); }
+.xm__soon-grid { list-style: none; margin: 0; padding: var(--s-2) var(--s-5); display: grid; grid-template-columns: minmax(0, 1fr); border: 1px dashed var(--border-2); border-radius: var(--r-3); }
+.xm__soon-item {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  column-gap: var(--s-5);
+  row-gap: .2rem;
+  padding: var(--s-3) 0;
+  min-width: 0;
+  animation: x-rise var(--x-in) var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 45ms + 80ms);
+}
+.xm__soon-item + .xm__soon-item { border-top: 1px solid var(--border); }
+.xm__soon-name { font-weight: 700; color: var(--fg); }
+.xm__soon-text { font-size: var(--t-small); color: var(--fg-2); }
+.xm__soon-stages { grid-column: 2; font-size: .78rem; color: var(--fg-3); line-height: 1.45; }
+@media (max-width: 47.99em) {
+  .xm__soon-grid { padding: var(--s-1) var(--s-4); }
+  .xm__soon-item { grid-template-columns: minmax(0, 1fr); }
+  .xm__soon-stages { grid-column: auto; }
+}
+
 
 .xm { display: grid; gap: var(--s-6); }
 .xm__group { margin: 0 0 var(--s-3); font-size: var(--t-h3); font-weight: 700; color: var(--fg); display: flex; gap: var(--s-2); align-items: center; }

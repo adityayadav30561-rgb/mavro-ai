@@ -45,6 +45,10 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-05, **Explorer: copper and metals, with "Coming soon"; sugarcane in agriculture** (DECISIONS.md). On `main`.
+  explorer.ts: `copper` flow (explorer-only industry via `explorerOnly`), `Stage.soon`, `resolve()` returns `soon`;
+  Process.tsx shows coming-soon chips in the panel and timeline; Modules.tsx ends with a "Coming soon" panel. Checked
+  the fit at 1024/1366/1440/1920 and 390, axe, sweep, seocheck, linkcheck.
 - 2026-12-05, **Explorer: questions 1 and 4 move on when clicked** (DECISIONS.md; `onPick` in Choices.tsx, pointer only). On `main`, deployed.
 - 2026-12-05, **Explorer: whole process or a part** (DECISIONS.md). On `main`, deployed. Explorer.tsx now runs on
   one ordered `sequence(scope)` of screens (Back and Next follow it; the progress bar counts 4 or 5 questions);

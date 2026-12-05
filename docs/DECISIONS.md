@@ -395,3 +395,20 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   whole/part goes to the next screen after a short pause (tick visible). Clicks and taps only: arrow keys select
   radios as they move, so keyboard users go on with Next, which stays on every question. Intro text: "A few quick
   questions" (4 or 5 now).
+- **Sugarcane** added to agriculture's "What do you grow or process?" (user, 2026-12-05); its processing words are
+  "cane weighing, crushing and processing".
+- **Copper and metals** (user, 2026-12-05: "i want one for copper manufacturing ... we have our demo for [a copper
+  maker] only, so it should be covered a little well"; "we will show them that we have these modules, and if there
+  are some that we dont have, we will mark them coming soon"). Explorer-only industry (not on the homepage list, no
+  industry page yet); the client is never named on the page. Questions: rods and bars / wire and conductors /
+  strips, flats and busbars / components and profiles; cable, electrical and engineering buyers / distributors or
+  dealers / buyers abroad; eight "fix first" answers. 12 stages from enquiry to payment (cathode buying, weighed at
+  the gate, melting and casting, rolling/drawing, testing and release, scrap and stock by lot ...), each naming only
+  what its modules' pages say. What copper needs beyond the decks is **Coming soon** (`Stage.soon`): metal-linked
+  sales and purchase pricing (LME/MCX), customer-owned metal (job work), heat records, die and tooling life, mill
+  test certificates, metal balance, scrap remelting and sales, final price settlement, margin per kilo. It shows as
+  dashed grey chips in the step's panel (never links) and as a "Coming soon" group after the modules.
+  "Coming soon" group, three designs scored (clarity x3, fits x2, phones x2, motion, accessibility, every case):
+  dashed cards 42 (look too much like modules), **one dashed panel of rows 44 (kept)**, name chips only 37 (lose
+  what each one does). The "+ n coming soon" count on snake cards was dropped: it pushed the 12-stage process past
+  one laptop screen.

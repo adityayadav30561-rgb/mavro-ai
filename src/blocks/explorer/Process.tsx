@@ -7,6 +7,7 @@ import { vars } from './vars';
 interface ProcessProps {
   stages: ResultStage[];
   priorityLabel: string;
+  soonLabel: string;
 }
 
 /* useLayoutEffect warns during the server render; the process only renders in the browser, but stay quiet. */
@@ -67,6 +68,23 @@ function ModuleChips({ stage }: { stage: ResultStage }) {
   );
 }
 
+/** What this step needs that MAVRO does not do yet: muted chips, never links (user, 2026-12-05). */
+function SoonChips({ stage, label }: { stage: ResultStage; label: string }) {
+  if (!stage.soon.length) return null;
+  return (
+    <div className="xp__soon">
+      <p className="xp__soon-label">{label}</p>
+      <ul className="xp__soon-list">
+        {stage.soon.map((s) => (
+          <li key={s.name} title={s.text}>
+            {s.name}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function Flag({ label }: { label: string }) {
   return (
     <span className="xp__flag">
@@ -76,7 +94,7 @@ function Flag({ label }: { label: string }) {
   );
 }
 
-function Detail({ stage, priorityLabel, id }: { stage: ResultStage; priorityLabel: string; id: string }) {
+function Detail({ stage, priorityLabel, soonLabel, id }: { stage: ResultStage; priorityLabel: string; soonLabel: string; id: string }) {
   return (
     <div className="xs__detail" id={id} aria-live="polite" key={stage.id}>
       <p className="xs__detail-num" aria-hidden="true">
@@ -94,13 +112,14 @@ function Detail({ stage, priorityLabel, id }: { stage: ResultStage; priorityLabe
           </p>
         ))}
         <ModuleChips stage={stage} />
+        <SoonChips stage={stage} label={soonLabel} />
       </div>
     </div>
   );
 }
 
 /** Phones: the stages as a vertical timeline, every detail shown (a snake does not fit a phone's width). */
-function Timeline({ stages, priorityLabel }: ProcessProps) {
+function Timeline({ stages, priorityLabel, soonLabel }: ProcessProps) {
   return (
     <ol className="xp xp--timeline" style={vars({ '--n': stages.length })}>
       {stages.map((stage, i) => (
@@ -120,6 +139,7 @@ function Timeline({ stages, priorityLabel }: ProcessProps) {
               </p>
             ))}
             <ModuleChips stage={stage} />
+            <SoonChips stage={stage} label={soonLabel} />
           </div>
         </li>
       ))}
@@ -134,7 +154,7 @@ function Timeline({ stages, priorityLabel }: ProcessProps) {
  * text and modules in the panel beside the snake (below it on narrower screens). Of three designs, the user chose
  * this one (docs/DECISIONS.md). Stages that solve a "fix first" answer carry a flag.
  */
-export function Process({ stages, priorityLabel }: ProcessProps) {
+export function Process({ stages, priorityLabel, soonLabel }: ProcessProps) {
   const cols = useColumns();
   const board = useRef<HTMLDivElement>(null);
   const [path, setPath] = useState('');
@@ -169,7 +189,7 @@ export function Process({ stages, priorityLabel }: ProcessProps) {
     return () => ro.disconnect();
   }, [cols, stages]);
 
-  if (cols === 1) return <Timeline stages={stages} priorityLabel={priorityLabel} />;
+  if (cols === 1) return <Timeline stages={stages} priorityLabel={priorityLabel} soonLabel={soonLabel} />;
 
   return (
     <div className="xs" style={vars({ '--n': stages.length })}>
@@ -207,15 +227,15 @@ export function Process({ stages, priorityLabel }: ProcessProps) {
                 >
                   {head}
                   <span className="xs__count">
-                  {stage.modules.length} {stage.modules.length === 1 ? 'module' : 'modules'}
-                </span>
+                    {stage.modules.length} {stage.modules.length === 1 ? 'module' : 'modules'}
+                  </span>
                 </button>
               </li>
             );
           })}
         </ol>
       </div>
-      <Detail stage={current} priorityLabel={priorityLabel} id={detailId} />
+      <Detail stage={current} priorityLabel={priorityLabel} soonLabel={soonLabel} id={detailId} />
     </div>
   );
 }
