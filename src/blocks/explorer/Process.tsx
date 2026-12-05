@@ -13,9 +13,25 @@ interface ProcessProps {
 /* useLayoutEffect warns during the server render; the process only renders in the browser, but stay quiet. */
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
-/** Stages per row of the snake: 4 on desktops, 3 on tablets, 1 (a plain list) on phones. */
+/**
+ * Stages per row of the snake: 4 on desktops, 3 on tablets, 3 stations on phones. `phone` is true below 768px, where
+ * each stage is a station (its number on the line, its title under it) rather than a card.
+ */
+const tapHint = 'Tap a step to see its modules';
+
+function usePhone() {
+  const pick = () => typeof window !== 'undefined' && window.innerWidth < 768;
+  const [phone, setPhone] = useState(pick);
+  useEffect(() => {
+    const update = () => setPhone(pick());
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+  return phone;
+}
+
 function useColumns() {
-  const pick = () => (typeof window === 'undefined' ? 4 : window.innerWidth >= 1024 ? 4 : window.innerWidth >= 768 ? 3 : 1);
+  const pick = () => (typeof window === 'undefined' || window.innerWidth >= 1024 ? 4 : 3);
   const [cols, setCols] = useState(pick);
   useEffect(() => {
     const update = () => setCols(pick());
@@ -118,35 +134,6 @@ function Detail({ stage, priorityLabel, soonLabel, id }: { stage: ResultStage; p
   );
 }
 
-/** Phones: the stages as a vertical timeline, every detail shown (a snake does not fit a phone's width). */
-function Timeline({ stages, priorityLabel, soonLabel }: ProcessProps) {
-  return (
-    <ol className="xp xp--timeline" style={vars({ '--n': stages.length })}>
-      {stages.map((stage, i) => (
-        <li key={stage.id} className={`xp__step${stage.priority ? ' is-priority' : ''}`} style={vars({ '--i': i })}>
-          <span className="xp__num" aria-hidden="true">
-            {stage.number}
-          </span>
-          <div className="xp__card">
-            <h3 className="xp__title">{stage.title}</h3>
-            <p className="xp__meta">
-              <span className="xp__team">{stage.team}</span>
-              {stage.priority && <Flag label={priorityLabel} />}
-            </p>
-            {stage.text.map((line) => (
-              <p key={line} className="xp__text">
-                {line}
-              </p>
-            ))}
-            <ModuleChips stage={stage} />
-            <SoonChips stage={stage} label={soonLabel} />
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 /**
  * The visitor's process from order to payment as a snake (user, 2026-12-05: "a horizontal row moves from left to
  * right, and then bends back, and then moves back in the next row"), so the whole process fits one screen. Compact
@@ -163,10 +150,11 @@ export function Process({ stages, priorityLabel, soonLabel }: ProcessProps) {
   const [selected, setSelected] = useState(first.id);
   const current = stages.find((s) => s.id === selected) ?? first;
   const detailId = 'xs-detail';
+  const phone = usePhone();
 
   useIsoLayoutEffect(() => {
     const el = board.current;
-    if (!el || cols === 1) return;
+    if (!el) return;
     const measure = () => {
       const box = el.getBoundingClientRect();
       const anchors = [...el.querySelectorAll<HTMLElement>('[data-anchor]')];
@@ -189,10 +177,8 @@ export function Process({ stages, priorityLabel, soonLabel }: ProcessProps) {
     return () => ro.disconnect();
   }, [cols, stages]);
 
-  if (cols === 1) return <Timeline stages={stages} priorityLabel={priorityLabel} soonLabel={soonLabel} />;
-
   return (
-    <div className="xs" style={vars({ '--n': stages.length })}>
+    <div className={`xs${phone ? ' xs--phone' : ''}`} style={vars({ '--n': stages.length })}>
       <div className="xs__board" ref={board} style={vars({ '--cols': cols })}>
         <svg className="xs__line" width={size.w} height={size.h} viewBox={`0 0 ${size.w || 1} ${size.h || 1}`} aria-hidden="true">
           <path className="xs__track" d={path} />
@@ -205,7 +191,7 @@ export function Process({ stages, priorityLabel, soonLabel }: ProcessProps) {
             const cls = `xs__item${stage.priority ? ' is-priority' : ''}${stage.id === current.id ? ' is-selected' : ''}`;
             const head = (
               <>
-                <span className="xs__num" aria-hidden="true">
+                <span className="xs__num" aria-hidden="true" data-anchor={phone ? '' : undefined}>
                   {stage.number}
                 </span>
                 <span className="xs__title">{stage.title}</span>
@@ -218,11 +204,15 @@ export function Process({ stages, priorityLabel, soonLabel }: ProcessProps) {
                 <button
                   type="button"
                   className="xs__card"
-                  data-anchor=""
+                  data-anchor={phone ? undefined : ''}
                   aria-pressed={stage.id === current.id}
                   aria-controls={detailId}
-                  onClick={() => setSelected(stage.id)}
-                  onMouseEnter={() => setSelected(stage.id)}
+                  onClick={() => {
+                    setSelected(stage.id);
+                    // Phones: the details sit under the ladder; bring them into view.
+                    if (phone) document.getElementById(detailId)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                  }}
+                  onMouseEnter={() => !phone && setSelected(stage.id)}
                   onFocus={() => setSelected(stage.id)}
                 >
                   {head}
@@ -235,6 +225,16 @@ export function Process({ stages, priorityLabel, soonLabel }: ProcessProps) {
           })}
         </ol>
       </div>
+      {phone && (
+        <p className="xs__key">
+          {stages.some((s) => s.priority) && (
+            <>
+              <span className="xs__key-dot" aria-hidden="true" /> {priorityLabel} ·{' '}
+            </>
+          )}
+          {tapHint}
+        </p>
+      )}
       <Detail stage={current} priorityLabel={priorityLabel} soonLabel={soonLabel} id={detailId} />
     </div>
   );

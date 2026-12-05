@@ -36,7 +36,8 @@ const workingMs = () =>
  * keyboard and screen-reader users follow along, and the page scrolls back to the top of the explorer.
  *
  * Each section's design was picked from three by a weighted score (docs/DECISIONS.md, "Explore the modules"):
- * cards for the questions, the process sketching itself while it works, a timeline, then priorities first.
+ * cards for the questions, the process sketching itself while it works, a snake of the process (a ladder of
+ * stations on phones), then priorities first.
  */
 export function Explorer() {
   const [phase, setPhase] = useState<Phase>('industry');

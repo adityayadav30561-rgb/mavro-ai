@@ -417,6 +417,14 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   contact assemblies, short-circuit rings and end bars; "Who buys" adds switchgear, motor and power equipment makers
   and railways, automotive, defence or aerospace. Step 7 is "Forming and machining" (extrusion, drawing, heat
   treatment, machining, brazing, assembly by product). The Coming soon list stays as it is (user).
+- **The process on phones is a ladder too** (user, 2026-12-05: "is the your process from order to payment not yet
+  optimised in the new ladder design on the phone ... yes build it, 3 designs for phone"). Three phone designs scored
+  (clarity x3, fits x2, phones x2, motion, accessibility, every case): two-column cards with a bottom sheet 43 (about
+  1.5 screens), two-column cards with the details below 37 (the details end up far below the tapped card), **three
+  stations per row 48 (kept)**: the number sits on the line and the title under it, so 12 steps fit one phone screen
+  as a ladder. The vertical timeline it replaces scored 39 (about five screens long). Filled number = your priority
+  (a key under the ladder says so); the selected step gets a ring; tapping a step shows its text, modules and coming-
+  soon items in the panel under the ladder. Tablets and desktops keep the cards.
 
 ## Plan changes (user, 2026-12-05)
 

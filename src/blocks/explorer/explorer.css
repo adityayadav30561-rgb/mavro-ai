@@ -170,28 +170,8 @@
 .xw__node { width: 1rem; height: 1rem; border-radius: 50%; background: var(--surface); border: 3px solid var(--primary); }
 .xw__name { font-size: .75rem; line-height: 1.25; text-align: center; color: var(--fg-2); padding-inline: .15rem; }
 
-/* ---------- Process (xp) ---------- */
+/* ---------- Process details (xp): the text, flags and chips of a stage ---------- */
 
-.xp { list-style: none; margin: 0; padding: 0; }
-.xp__step { animation: x-rise var(--x-in) var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms + 100ms); }
-.xp__num {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  background: var(--surface);
-  border: 2px solid var(--primary);
-  color: var(--primary);
-  font-weight: 800;
-  font-size: var(--t-small);
-  position: relative;
-  z-index: 1;
-}
-.is-priority > .xp__num, .xp__card.is-priority .xp__num { background: var(--primary); color: var(--white); }
-.xp__card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-3); padding: var(--s-4) var(--s-5); min-width: 0; }
-.is-priority > .xp__card, .xp__card.is-priority { border-color: var(--blue-200); box-shadow: 0 0 0 1px var(--blue-200), var(--shadow-2); }
 .xp__meta { margin: var(--s-1) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
 .xp__team { font-size: var(--t-small); font-weight: 600; color: var(--fg-3); }
 .xp__flag {
@@ -234,20 +214,6 @@
   font-weight: 600;
 }
 
-/* Timeline: a vertical line that draws itself, cards on the right */
-.xp--timeline { display: grid; gap: var(--s-4); position: relative; max-width: 52rem; }
-.xp--timeline::before {
-  content: '';
-  position: absolute;
-  left: 1.05rem;
-  top: 1rem;
-  bottom: 1rem;
-  width: 2px;
-  background: linear-gradient(var(--violet), var(--blue), var(--cyan));
-  transform-origin: top;
-  animation: x-grow-y calc(var(--n) * 90ms + 500ms) var(--ease) both;
-}
-.xp--timeline .xp__step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-4); align-items: start; }
 
 /* ---------- Modules (xm) ---------- */
 
@@ -448,3 +414,26 @@ button.xs__card:focus-visible { outline: 2px solid var(--focus); outline-offset:
 @media (prefers-reduced-motion: reduce) {
   .xs__draw { stroke-dashoffset: 0; }
 }
+
+/* ---------- Phones: a ladder of stations (user, 2026-12-05: the snake on phones too). Each stage's number sits on
+   the line with its title under it; tapping one shows its details under the ladder. Of three phone designs it scored
+   highest (docs/DECISIONS.md). ---------- */
+
+.xs--phone .xs__board { padding-inline: 1.1rem; }
+.xs--phone .xs__grid { column-gap: var(--s-3); row-gap: var(--s-4); }
+.xs--phone .xs__card { border: 0; background: none; box-shadow: none; padding: 0; gap: .35rem; justify-items: center; text-align: center; }
+.xs--phone .xs__card:hover { transform: none; }
+.xs--phone .is-priority .xs__card, .xs--phone .xs__item.is-selected .xs__card { background: none; box-shadow: none; }
+.xs--phone .xs__team, .xs--phone .xs__count, .xs--phone .xs__card .xp__flag { display: none; }
+.xs--phone .xs__num { width: 2.1rem; height: 2.1rem; position: relative; z-index: 1; }
+/* Filled = your priority; the selected stage gets a ring (not a fill, so the two never look alike). */
+.xs--phone .xs__item.is-selected .xs__num { box-shadow: 0 0 0 4px var(--blue-200); }
+.xs--phone .xs__item.is-selected:not(.is-priority) .xs__num { background: var(--surface); color: var(--primary); }
+.xs--phone .xs__title { font-size: .8rem; font-weight: 600; color: var(--fg-2); }
+.xs--phone .xs__item.is-selected .xs__title { color: var(--fg); font-weight: 700; }
+.xs__key { margin: 0; font-size: var(--t-small); color: var(--fg-3); display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.xs__key-dot { width: .8rem; height: .8rem; border-radius: 50%; background: var(--primary); }
+.xs--phone .xs__detail { flex-direction: row; gap: var(--s-3); padding: var(--s-3) var(--s-4); scroll-margin-bottom: 6rem; }
+.xs--phone .xs__detail-num { width: 2rem; height: 2rem; font-size: var(--t-small); }
+.xs--phone .xs__detail .xp__title { font-size: 1.1rem; }
+.xs--phone .xs__detail .xp__text { font-size: var(--t-small); line-height: 1.5; }
