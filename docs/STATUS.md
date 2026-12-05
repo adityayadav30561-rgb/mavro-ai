@@ -1230,6 +1230,17 @@ items when context is heavy.
 6. **D3, D4 and D5 are done.** Next: the launch checklist (Phase 28) and the Open items that need the user. After
    launch: re-check the query → page table against Search Console, and add guides where searches show demand.
 
+## To finish the website (user, 2026-12-05: "whatever you think is necessary for the website to be completely finished")
+
+Tracked in the work tracker (IDs in brackets). In order:
+1. Copper demo checks (DEV-28), then the redesign pass: plan (DES-19), build (DEV-19), remove or redirect dropped pages (DEV-20), QA again (DEV-21).
+2. Content: framework and page-by-page update (CS-10, CS-11), draft industry pages (CS-22), Company/Privacy/Terms/Careers text (CS-16, DEV-34), profiles (CS-17).
+3. SEO, AEO, GEO on the live site: SEO re-check (CS-18), AEO answers and schema (CS-19), GEO and llms.txt (CS-20), structured data review and Rich Results Test (CS-14, CS-24), keyword research v2 (CS-13).
+4. Location pages: content (CS-12) and the next cities, states and Gulf cities (CS-21).
+5. Tags and tools: Google Tag Manager (DEV-14), GA4 (DEV-15), Search Console (DEV-16), Bing Webmaster and IndexNow (CS-23), cookie consent (DEV-17), Clarity/LinkedIn/Meta through GTM (DEV-30).
+6. Demo form straight to the team plus a GA4 conversion (DEV-31); speed pass (DEV-32); Cloudflare headers, caching and uptime alert (DEV-33); business email on mavro.tech (PM-06).
+7. Launch sign-off (PM-05). After launch: Google Business Profile (CS-25), directory listings (CS-26), monthly posts (CS-27), monthly report (PM-07), Search Console monitoring (CS-15), more explorer industries (DEV-23).
+
 ## Launch checklist (Phase 28): what needs the user
 
 | # | Item | State | Needs |
