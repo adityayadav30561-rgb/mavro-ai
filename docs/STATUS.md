@@ -45,6 +45,10 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-05, **Explorer process as a snake, no scrolling** (DECISIONS.md). On `main`, deployed. Process.tsx: cards
+  placed by `cell()` (rows alternate direction), the line measured from the cards (`snakePath`, ResizeObserver), the
+  side panel for the selected stage; phones (<768px) keep the timeline. Checked both industries at 1024, 1366, 1440,
+  1920 (fits, no scroll) and 390; axe on every phase; sweep, seocheck, linkcheck clean.
 - 2026-12-05, **Explorer: agriculture and plantations; big screens no longer scale up** (DECISIONS.md). On `main`.
   - Second industry in /explore (src/data/explorer.ts `agriculture`): plantations, agri-processors and forest-product
     exporters; the export due-diligence stage shows only for buyers abroad. Live industries are listed first.

@@ -375,3 +375,11 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   titles, uppercase group labels), against "No eyebrow labels" above; removed 2026-12-05: the page name is a
   screen-reader-only H1, "Question 1 of 4" sits beside the progress bar, team names follow the step title, and the
   module groups are normal headings.
+- **Process as a snake** (user, 2026-12-05: "i dont want to scroll down, the process should be listing in that
+  horizontal way where a horizontal row moves from left to right, and then bends back, and then moves back in the
+  next row"). Rows of 4 alternate direction, joined by a line that draws itself and bends outside each row's end;
+  the whole process fits one screen at 1024x768, 1366x768, 1440x900 and 1920x1080. Phones keep the vertical
+  timeline. Three designs, scored: full cards 40 (never fits a laptop screen), stations on the line 48, compact
+  cards with the selected step's details in a side panel 46; **the user chose cards + side panel**, so it stays.
+  Hover, focus or click a card to show its text and modules in the panel (below the snake under 1024px).
+- The explorer page starts below the fixed header (its heading had sat against the menu bar).
