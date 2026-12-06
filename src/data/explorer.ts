@@ -8,7 +8,7 @@ import type { ModuleSlug } from './modules/slugs';
  * order to final delivery and payment, and the MAVRO modules that run each step (user, 2026-12-05).
  *
  * Flow: industry -> three tick-box steps -> a short "working on it" moment -> the process -> Next -> the modules.
- * Live: printing and packaging, agriculture and plantations, copper and metals (all 2026-12-05); the others show as coming
+ * Live: printing and packaging, agriculture and plantations, copper and metals (2026-12-05), manufacturing (2026-12-06); the others show as coming
  * soon. A new industry is one more entry in `flows` (its own steps, stages, words and modules).
  *
  * Facts: each stage names only what its modules do on their own pages (data/modules/content); the process is the
@@ -579,7 +579,179 @@ const copper: Flow = {
   },
 };
 
+/*
+ * Manufacturing (user, 2026-12-06: "continue adding other industries, one by one"): OEM suppliers and multi-line
+ * plants. Facts from the module pages: BOM and routing, operations signed off in sequence, the QC release queue for
+ * incoming, in-process and final lots (Production Management); the line Gantt with changeovers and the MRP run that
+ * turns shortages into purchase proposals (PPDS); the live work-centre board, downtime and rework approved before the
+ * shift closes (Shop Floor Control); breakdowns turned into maintenance orders, preventive maintenance and calibration
+ * (Asset Management); weighbridge and documents matched at the gate (Gate Entry); price-variance blocks (P2P).
+ */
+const manufacturing: Flow = {
+  industry: 'Manufacturing',
+  who: 'a manufacturing plant',
+  steps: [
+    {
+      id: 'make',
+      title: 'What do you make?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'parts', label: 'Machined and fabricated parts', note: 'Made to drawing for OEMs', icon: 'wrench' },
+        { id: 'assemblies', label: 'Assemblies and equipment', note: 'Built from many parts and sub-assemblies', icon: 'bom' },
+        { id: 'castings', label: 'Castings, forgings or moulded parts', note: 'Made in batches from raw material', icon: 'production' },
+        { id: 'products', label: 'Products made to stock', note: 'Sold under your own brand', icon: 'layers' },
+      ],
+    },
+    {
+      id: 'sell',
+      title: 'Who buys from you?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'oem', label: 'OEMs and industrial buyers', note: 'Orders and schedules billed in rupees', icon: 'orders' },
+        { id: 'channel', label: 'Distributors or dealers', note: 'Stock sold on through your channel', icon: 'distribution' },
+        { id: 'export', label: 'Buyers abroad', note: 'Billed in other currencies', icon: 'transport' },
+      ],
+    },
+    {
+      id: 'fix',
+      title: 'What should MAVRO fix first?',
+      hint: 'Pick what slows you down most. We will mark it in your process.',
+      min: 1,
+      choices: [
+        { id: 'quotes', label: 'Quotes and orders', note: 'Quoted fast, credit checked before you commit', icon: 'sales' },
+        { id: 'planning', label: 'Planning and scheduling', note: 'Lines, changeovers and material in one plan', icon: 'calendar' },
+        { id: 'buying', label: 'Buying and suppliers', note: 'Agreed prices, bills matched before payment', icon: 'procurement' },
+        { id: 'floor', label: 'The shop floor', note: 'Output, downtime and rework by shift', icon: 'production' },
+        { id: 'machines', label: 'Machines and maintenance', note: 'Breakdowns fixed, servicing on time', icon: 'wrench' },
+        { id: 'quality', label: 'Quality and release', note: 'No lot moves on without its checks', icon: 'quality' },
+        { id: 'dispatch', label: 'Dispatch and e-way bills', note: 'Vehicles cleared and followed to the buyer', icon: 'transport' },
+        { id: 'payments', label: 'Billing and collections', note: 'Invoices out on time, overdue followed up', icon: 'finance' },
+      ],
+    },
+  ],
+  stages: [
+    {
+      id: 'enquiry',
+      title: 'Enquiry and quote',
+      team: 'Sales',
+      text: 'A buyer sends a drawing or a part number with quantities and dates. You send a quotation and follow it to an order.',
+      modules: ['crm', 'order-to-cash'],
+      fixes: ['quotes'],
+    },
+    {
+      id: 'order',
+      title: 'Sales order',
+      team: 'Sales',
+      text: 'The won quotation becomes a sales order, checked against the buyer’s credit limit.',
+      modules: ['order-to-cash'],
+      fixes: ['quotes'],
+      extra: [
+        { when: 'channel', text: 'Distributors and dealers place orders on their own portal, checked for stock and credit before they reach you.', modules: ['distributor-portal', 'dealer-portal'] },
+      ],
+    },
+    {
+      id: 'plan',
+      title: 'Production plan',
+      team: 'Planning',
+      text: 'Orders become work orders with their bill of materials and routing, sequenced on each line with changeovers taken into account. The material run turns shortages into purchase proposals.',
+      modules: ['production-management', 'ppds'],
+      fixes: ['planning'],
+    },
+    {
+      id: 'buying',
+      title: 'Materials and suppliers',
+      team: 'Purchase',
+      text: 'Quotes for {bought} are compared on landed cost and delivery, and the purchase order goes out. A supplier bill above the agreed price is blocked from payment; suppliers keep their documents and see their orders on their own portal.',
+      modules: ['procure-to-pay', 'vendor-invoice-management', 'vendor-portal'],
+      fixes: ['buying'],
+    },
+    {
+      id: 'gate',
+      title: 'Received and inspected',
+      team: 'Stores and quality',
+      text: 'The truck is weighed and its invoice and e-way bill checked against the order at the gate. Each incoming lot waits for its quality check before it goes into stock.',
+      modules: ['gate-entry', 'inventory-management', 'production-management'],
+      fixes: ['buying'],
+    },
+    {
+      id: 'floor',
+      title: 'Production on the shop floor',
+      team: 'Shop floor',
+      text: '{process} run on a live work-centre board: operations are signed off in sequence, and output, downtime and rework are recorded and approved before the shift is closed.',
+      modules: ['shop-floor-control', 'production-management'],
+      fixes: ['floor'],
+    },
+    {
+      id: 'machines',
+      title: 'Machines and maintenance',
+      team: 'Maintenance',
+      text: 'A breakdown becomes a maintenance order, and preventive maintenance and calibration are planned, so a machine that is due cannot be used.',
+      modules: ['asset-management', 'shop-floor-control'],
+      fixes: ['machines'],
+    },
+    {
+      id: 'quality',
+      title: 'Quality check and release',
+      team: 'Quality',
+      text: 'In-process and final lots wait in the release queue. An out-of-spec result blocks the lot until QA decides, and nothing reaches finished goods without its certificate.',
+      modules: ['production-management', 'inventory-management'],
+      fixes: ['quality'],
+    },
+    {
+      id: 'stock',
+      title: 'Finished goods',
+      team: 'Stores',
+      text: 'Finished goods are held by batch, lot or serial in each store, with cycle counts and every adjustment approved.',
+      modules: ['inventory-management'],
+      fixes: [],
+    },
+    {
+      id: 'dispatch',
+      title: 'Dispatch',
+      team: 'Stores and logistics',
+      text: 'Stock is allocated to the order by batch, loads are built, and the vehicle is cleared at the gate with its e-way bill and followed to delivery.',
+      modules: ['order-to-cash', 'gate-entry', 'transportation-management'],
+      fixes: ['dispatch'],
+    },
+    {
+      id: 'invoice',
+      title: 'GST invoice',
+      team: 'Accounts',
+      text: 'The GST invoice is raised from what was dispatched.',
+      modules: ['order-to-cash', 'accounting'],
+      fixes: ['payments'],
+      extra: [{ when: 'export', text: 'Export orders are invoiced in the buyer’s currency.', modules: [] }],
+    },
+    {
+      id: 'payment',
+      title: 'Payment received',
+      team: 'Accounts',
+      text: 'Payment is matched to the invoice, and overdue amounts are followed up by how late they are.',
+      modules: ['order-to-cash', 'accounting'],
+      fixes: ['payments'],
+    },
+  ],
+  underneath: ['accounting', 'hrms-and-payroll', 'data-analytics'],
+  words: {
+    bought: {
+      parts: 'Raw material and tooling',
+      assemblies: 'Bought-out parts',
+      castings: 'Raw material',
+      products: 'Raw material and packing',
+    },
+    process: {
+      parts: 'Machining and fabrication',
+      assemblies: 'Assembly and testing',
+      castings: 'Casting, forging and moulding',
+      products: 'Production and packing',
+    },
+  },
+};
+
 export const flows: Record<string, Flow> = {
+  manufacturing,
   'printing-packaging': printing,
   'agriculture-plantation': agriculture,
   'copper-metals': copper,
@@ -685,7 +857,7 @@ export const explorerPage = {
   seo: {
     title: 'Explore the modules for your business | MAVRO',
     description:
-      'A few quick questions, then your process from order to payment and the MAVRO modules for each step: printing and packaging, agriculture, copper and metals.',
+      'A few quick questions about your business, then your process from order to payment and the MAVRO modules that run each step.',
   },
   eyebrow: 'Explore the modules',
   intro: {

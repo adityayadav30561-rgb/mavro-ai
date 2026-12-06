@@ -45,6 +45,7 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-06, **Explorer: Manufacturing live** (DECISIONS.md). Checker: scratchpad `ind.cjs "<Industry>"` (all answers ticked, fit at 1366/1024/390, step texts, modules).
 - 2026-12-05, **Explorer modules screen on phones: two-column tiles** (DECISIONS.md). Modules.tsx groups as data with a `Group` (count on phones), `usePhone.ts` shared with Process.tsx; one-row bar (arrow back + demo), Start again after the list. Checked part and whole at 390 and 1366, axe clean.
 - 2026-12-05, **Explorer phone ladder: details slide up from the bottom** (user's choice; DECISIONS.md). Process.tsx sheet (dialog, Escape, backdrop, focus return, page scroll locked while open). Checked at 390: tap, Escape, backdrop, axe clean.
 - 2026-12-05, **Explorer process on phones: a ladder of stations** (DECISIONS.md). Process.tsx: 3 columns below 768px (`usePhone`, stations anchored on the number), the old vertical timeline removed. Checked 390 (copper, printing), fit at 1024/1366/1440/1920, axe at 1440 and 390.

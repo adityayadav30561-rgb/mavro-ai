@@ -435,6 +435,12 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   less bulky site. Group headings carry a count; "Your priority" flags and "Runs:" lines are dropped on phones (the
   group says it); coming soon shows as dashed name chips. The bar is one row: an arrow back to the process and the
   demo button; "Start again" sits after the list. Tablets and desktops unchanged.
+- **More industries, one by one** (user, 2026-12-06: "continue adding other industries explore the modules sections, one
+  by one"). Each flow names only what its modules' pages say; titles stay short (a `{word}` goes in the text, not
+  the title, when several answers would make the title long), so 12 steps still fit one screen.
+  - **Manufacturing** (2026-12-06): parts, assemblies, castings/forgings/moulded, products made to stock; OEMs,
+    distributors, buyers abroad; 8 "fix first" answers; 12 steps including inspection on receipt, the shop floor and
+    machines and maintenance.
 
 ## Plan changes (user, 2026-12-05)
 
