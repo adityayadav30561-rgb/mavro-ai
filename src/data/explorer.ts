@@ -58,7 +58,10 @@ export interface Stage {
   fixes: string[];
   /** An extra line (and its modules) only when this "How you sell" answer is ticked. */
   extra?: { when: string; text: string; modules: ModuleSlug[] }[];
-  /** The whole stage only when this "How you sell" answer (or one of these) is ticked (export paperwork, for instance). */
+  /**
+   * The whole stage only when this answer (or one of these) is ticked under "How you sell" or "What you make": export
+   * paperwork, for instance. Answer ids are unique across the two questions of a flow.
+   */
   when?: string | string[];
   /** What this step needs that MAVRO does not do yet: shown as "Coming soon", never as a module (user, 2026-12-05). */
   soon?: Soon[];
@@ -1079,10 +1082,166 @@ const pharma: Flow = {
   },
 };
 
+/*
+ * IT and professional services (2026-12-06): software, IT services and consulting firms. Facts from the module pages:
+ * lead qualification and territory assignment (CRM); contracts with one effective version and expiry alerts (Document
+ * Management); milestone plans against a baseline, slippage with its cause and owner, change requests with their cost
+ * and time impact routed by delegation (Project Management); onboarding from offer to day one and payroll with PF,
+ * ESI, PT and TDS (HRMS); training by role (Learning Management); trips checked against entitlements and claims
+ * settled in payroll (Travel and Expense); renewals priced from plan, tier and usage, and dunning for failed payments
+ * (Subscription Management); budgets, reforecasts and variance alerts (Cost Forecasting).
+ */
+const itServices: Flow = {
+  industry: 'IT and professional services',
+  who: 'an IT or professional services firm',
+  steps: [
+    {
+      id: 'make',
+      title: 'What do you deliver?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'projects', label: 'Software projects', note: 'Built and delivered to a plan', icon: 'workflow' },
+        { id: 'managed', label: 'Managed services and support', note: 'Run for clients month after month', icon: 'headset' },
+        { id: 'saas', label: 'A software product or SaaS', note: 'Sold on plans and renewals', icon: 'rocket' },
+        { id: 'consulting', label: 'Consulting and advisory', note: 'Engagements billed by the work done', icon: 'people' },
+      ],
+    },
+    {
+      id: 'sell',
+      title: 'Where are your clients?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'india', label: 'In India', note: 'Billed in rupees with GST', icon: 'pin' },
+        { id: 'abroad', label: 'Abroad', note: 'Billed in other currencies', icon: 'route' },
+      ],
+    },
+    {
+      id: 'fix',
+      title: 'What should MAVRO fix first?',
+      hint: 'Pick what slows you down most. We will mark it in your process.',
+      min: 1,
+      choices: [
+        { id: 'pipeline', label: 'Leads and proposals', note: 'Every lead followed, every contract on file', icon: 'sales' },
+        { id: 'delivery', label: 'Projects on time and budget', note: 'Slippage and changes seen early', icon: 'workflow' },
+        { id: 'people', label: 'Hiring, attendance and payroll', note: 'Onboarded fast, paid right', icon: 'people' },
+        { id: 'expenses', label: 'Travel and expenses', note: 'Within policy, settled on time', icon: 'travel' },
+        { id: 'billing', label: 'Billing and renewals', note: 'Invoices and renewals out on time', icon: 'receipt' },
+        { id: 'cash', label: 'Collections', note: 'Overdue followed up', icon: 'finance' },
+        { id: 'budget', label: 'Costs and budgets', note: 'Spend against plan, every month', icon: 'calendar' },
+      ],
+    },
+  ],
+  stages: [
+    {
+      id: 'leads',
+      title: 'Leads and pipeline',
+      team: 'Sales',
+      text: 'Leads are de-duplicated, qualified and assigned to an owner, with a first-response deadline.',
+      modules: ['crm'],
+      fixes: ['pipeline'],
+    },
+    {
+      id: 'contract',
+      title: 'Proposal and contract',
+      team: 'Sales and legal',
+      text: 'The signed contract and its statement of work are kept with one effective version, and the owner is alerted before it expires.',
+      modules: ['crm', 'document-management'],
+      fixes: ['pipeline'],
+    },
+    {
+      id: 'setup',
+      title: 'Project set up',
+      team: 'Delivery',
+      text: 'The engagement gets a milestone plan with owners, dependencies and a budget, approved as the baseline.',
+      modules: ['project-management'],
+      fixes: ['delivery'],
+    },
+    {
+      id: 'team',
+      title: 'Team and onboarding',
+      team: 'HR',
+      text: 'New joiners are onboarded from offer to day one, and their training follows a plan for their role.',
+      modules: ['hrms-and-payroll', 'learning-management'],
+      fixes: ['people'],
+    },
+    {
+      id: 'delivery',
+      title: 'Delivery',
+      team: 'Delivery',
+      text: 'Each milestone shows its forecast beside the baseline, and slippage is shown in days with the dependency that caused it and its owner.',
+      modules: ['project-management'],
+      fixes: ['delivery'],
+    },
+    {
+      id: 'changes',
+      title: 'Change requests',
+      team: 'Delivery and finance',
+      text: 'A change request states its cost and time impact and goes to whoever can approve it, up to the steering committee.',
+      modules: ['project-management'],
+      fixes: ['delivery'],
+    },
+    {
+      id: 'travel',
+      title: 'Travel and expenses',
+      team: 'Everyone',
+      text: 'Trips are checked against grade entitlements before anyone books, and receipt-backed claims are flagged against policy.',
+      modules: ['travel-and-expense'],
+      fixes: ['expenses'],
+    },
+    {
+      id: 'renewals',
+      title: 'Plans and renewals',
+      team: 'Accounts',
+      text: 'Renewals are priced from the plan, tier and usage, discounts outside the contract are flagged, and failed payments are chased before an account is suspended.',
+      modules: ['subscription-management'],
+      fixes: ['billing'],
+      when: ['saas', 'managed'],
+    },
+    {
+      id: 'invoice',
+      title: 'Invoicing',
+      team: 'Accounts',
+      text: 'Invoices are raised with GST worked out from the transaction.',
+      modules: ['order-to-cash', 'accounting'],
+      fixes: ['billing'],
+      extra: [{ when: 'abroad', text: 'Clients abroad are invoiced in their currency.', modules: [] }],
+    },
+    {
+      id: 'collections',
+      title: 'Collections',
+      team: 'Accounts',
+      text: 'Payments are matched to invoices, and overdue amounts are followed up by how late they are.',
+      modules: ['order-to-cash', 'accounting'],
+      fixes: ['cash'],
+    },
+    {
+      id: 'payroll',
+      title: 'Payroll',
+      team: 'HR and accounts',
+      text: 'Payroll runs from attendance with PF, ESI, professional tax and TDS worked out, and approved expense claims are paid in the same run.',
+      modules: ['hrms-and-payroll', 'travel-and-expense'],
+      fixes: ['people', 'expenses'],
+    },
+    {
+      id: 'budget',
+      title: 'Costs and budgets',
+      team: 'Finance',
+      text: 'Budgets by cost centre are compared with actuals and commitments, reforecast as things change, and a variance opens a review with its owner.',
+      modules: ['cost-forecasting', 'accounting'],
+      fixes: ['budget'],
+    },
+  ],
+  underneath: ['accounting', 'data-analytics'],
+  words: {},
+};
+
 export const flows: Record<string, Flow> = {
   manufacturing,
   distribution,
   pharma,
+  'it-services': itServices,
   'printing-packaging': printing,
   'agriculture-plantation': agriculture,
   'copper-metals': copper,
@@ -1141,7 +1300,7 @@ export function resolve(flow: Flow, answers: Answers) {
     return filled.charAt(0).toUpperCase() + filled.slice(1);
   };
 
-  const shown = flow.stages.filter((stage) => !stage.when || [stage.when].flat().some((w) => answers.sell.includes(w)));
+  const shown = flow.stages.filter((stage) => !stage.when || [stage.when].flat().some((w) => answers.sell.includes(w) || answers.make.includes(w)));
   const stages: ResultStage[] = shown.map((stage, i) => {
     const extras = (stage.extra ?? []).filter((e) => answers.sell.includes(e.when));
     const slugs = [...new Set([...stage.modules, ...extras.flatMap((e) => e.modules)])];

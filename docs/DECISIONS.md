@@ -447,6 +447,9 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   - **Pharma and healthcare** (2026-12-06): formulations, APIs, devices, nutraceuticals; distributors, hospitals,
     brand owners (contract), buyers abroad; 12 steps with approved suppliers and audits, quarantine, batch records, QC
     release, SOPs and training, FEFO, and complaints and audits.
+  - **IT and professional services** (2026-12-06): projects, managed services, SaaS, consulting; clients in India or
+    abroad; 12 steps from leads to costs and budgets. "Plans and renewals" shows only for SaaS or managed services
+    (`Stage.when` now also matches "What you make" answers).
 
 ## Plan changes (user, 2026-12-05)
 
