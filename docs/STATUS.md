@@ -45,6 +45,7 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-06, **Footer now navy** (was white): logo on a white tile, brand-sweep hairline, 3 designs scored (DECISIONS.md).
 - 2026-12-06, **Explorer: Construction and real estate live**: every industry now has a flow (DECISIONS.md).
 - 2026-12-06, **Explorer: Chemicals live** (DECISIONS.md).
 - 2026-12-06, **Explorer: Food and beverage live** (DECISIONS.md).

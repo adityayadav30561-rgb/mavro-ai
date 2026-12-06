@@ -176,7 +176,7 @@ least important, with full design effort. The ordered list lives in [STATUS.md](
 |---|---|---|
 | Clients on module pages | The homepage client band ("Trusted by", the clientele logos) sits at the foot of every module hero (`blocks/ClientBand.tsx`, shared with the homepage, same markup) | User: "put the clientele on these pages as well, just like homepage" |
 | No decorative colour | One brand colour per element: industry cards are white with a blue icon tile (no coloured gradient bands), role avatars are neutral, the platform plate is navy instead of the brand sweep, the module card on the platform is plain, the flow's current node is solid blue, capability accent lines are solid, the CTA band keeps one soft light | User: the coloured glowing bands "look like AI slop" |
-| Page rhythm | Hero (light) + client band, then white / paper alternating to the FAQ, one night band (the CTA), white footer; headline treatments cycle soft, mark, grad without repeats | Design pass after the user asked for backgrounds "in good sync and not random" |
+| Page rhythm | Hero (light) + client band, then white / paper alternating to the FAQ, one night band (the CTA), navy footer (since 2026-12-06; was white); headline treatments cycle soft, mark, grad without repeats | Design pass after the user asked for backgrounds "in good sync and not random" |
 
 ## Rest of the site (Stage B planning, 2026-10-23)
 
@@ -470,6 +470,22 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   - **Construction and real estate** (2026-12-06): construction for clients, development, property and leasing; the
     second question asks who works on the sites (own staff, contract workers, subcontractors); 12 steps from contracts to
     insurance. Project steps show only for construction or development, "Properties and leases" only for leasing.
+
+## Footer: navy (user, 2026-12-06)
+
+The user: "first fix the footer...it shouldnt be white and plain". Three designs, scored at 1366 and 390 (clarity x3,
+fits x2, phones x2, motion x1, accessibility x1, every case x1):
+
+| Design | Clarity | Fits | Phones | Motion | A11y | Every case | Total |
+|---|---|---|---|---|---|---|---|
+| **A. Navy, logo on a white tile, brand-sweep hairline on top, soft blue and violet glows (kept)** | 4 | 5 | 4 | 3 | 5 | 5 | **43** |
+| B. Light brand gradient, brand and contact on a white card | 4 | 4 | 4 | 3 | 5 | 4 | 40 |
+| C. Light brand bar with logo and contact, columns on navy below | 4 | 3 | 4 | 3 | 5 | 3 | 37 |
+
+A matches the navy CTA band that ends most pages. The logo stays on a light surface, as the logo rule requires. B was
+still light and close to plain, and its card made the address wrap. C split the footer into two bands and squeezed the
+contact row. Links are light on navy, turning white on hover; contact icons are cyan; the focus ring is cyan in the
+footer because blue is too faint on navy. axe is clean on the footer on /, /explore and a module page.
 
 ## Plan changes (user, 2026-12-05)
 

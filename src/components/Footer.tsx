@@ -12,6 +12,9 @@ import './footer.css';
  * Columns from data/nav.ts (SITE-PLAN.md section 8): Platform, Popular modules, Solutions, Resources, Company.
  * Each link goes to its page once it exists, to its homepage section until then, and is left out if it has
  * neither; a column with nothing to show is left out too.
+ *
+ * Navy, like the CTA band above it (3 designs scored 2026-12-06, DECISIONS.md); the logo, drawn for light
+ * surfaces, sits on its own white tile.
  */
 export function Footer() {
   const columns = footerColumns

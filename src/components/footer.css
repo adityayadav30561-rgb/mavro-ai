@@ -1,8 +1,28 @@
 .footer {
+  position: relative;
   padding-top: clamp(3rem, 6vw, 5rem);
-  border-top: 1px solid var(--line);
-  background: var(--white);
+  background:
+    radial-gradient(40% 70% at 90% 0%, rgb(10 72 253 / 0.22), transparent 70%),
+    radial-gradient(35% 60% at 0% 100%, rgb(122 54 251 / 0.16), transparent 70%),
+    var(--night);
+  color: var(--night-ink-2);
   font-size: var(--t-small);
+}
+
+/* The sweep of the M as a hairline along the top. */
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--grad-brand);
+}
+
+/* The logo is drawn for light surfaces, so it sits on a white tile. */
+.footer__brand > a {
+  padding: .625rem .875rem;
+  border-radius: var(--r-2);
+  background: var(--white);
 }
 
 .footer__grid {
@@ -27,11 +47,12 @@
 
 .footer__brand p {
   max-width: 22rem;
-  color: var(--fg-3);
+  color: var(--night-ink-3);
 }
 
 .footer__title {
   margin-bottom: var(--s-3);
+  color: var(--night-ink);
   font-size: var(--t-label);
   font-weight: 750;
   letter-spacing: 0.06em;
@@ -46,13 +67,13 @@
 .footer nav a {
   display: inline-block;
   padding-block: .3125rem;
-  color: var(--fg-2);
+  color: var(--night-ink-2);
   font-weight: 550;
 }
 
 .footer nav a:hover,
 .footer nav a[aria-current='page'] {
-  color: var(--blue);
+  color: var(--white);
 }
 
 .footer__legal {
@@ -62,8 +83,8 @@
   gap: var(--s-3) var(--s-6);
   margin-top: clamp(2.5rem, 5vw, 4rem);
   padding-block: var(--s-5);
-  border-top: 1px solid var(--line);
-  color: var(--fg-3);
+  border-top: 1px solid var(--night-line);
+  color: var(--night-ink-3);
   font-size: var(--t-label);
 }
 
@@ -96,7 +117,7 @@
   gap: .5rem;
   margin-top: var(--s-2);
   font-style: normal;
-  color: var(--fg-2);
+  color: var(--night-ink-2);
 }
 
 .footer__office,
@@ -116,21 +137,27 @@
 .footer__office b {
   font-size: var(--t-label);
   font-weight: 750;
-  color: var(--ink);
+  color: var(--night-ink);
 }
 
 .footer__contact .icon {
   flex: none;
   margin-top: .1875rem;
-  color: var(--blue);
+  color: var(--cyan);
 }
 
 .footer__contact a {
   width: fit-content;
   font-weight: 600;
-  color: var(--fg-2);
+  color: var(--night-ink-2);
 }
 
 .footer__contact a:hover {
-  color: var(--blue);
+  color: var(--white);
+}
+
+
+/* The blue focus ring is too faint on navy; cyan keeps it visible. */
+.footer :focus-visible {
+  outline-color: var(--cyan);
 }
