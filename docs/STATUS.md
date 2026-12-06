@@ -45,6 +45,7 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-06, **Explorer: Chemicals live** (DECISIONS.md).
 - 2026-12-06, **Explorer: Food and beverage live** (DECISIONS.md).
 - 2026-12-06, **Explorer: Textiles and apparel live** (DECISIONS.md).
 - 2026-12-06, **Explorer: Logistics live** (DECISIONS.md).

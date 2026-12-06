@@ -1884,6 +1884,168 @@ const food: Flow = {
   },
 };
 
+/*
+ * Chemicals (2026-12-06): speciality, paints and coatings, bulk and process, agrochemicals. Facts from the module
+ * pages: suppliers verified on their portal, audited with findings as CAPAs and quality agreements e-signed (Vendor
+ * Portal, MVLens Vendor Audit); batch records with operations signed off in sequence, material issued by lot, yields,
+ * QC release queue (Production Management); one effective version per document, licence expiry alerts (Document
+ * Management); training from each role's matrix with retraining cycles, safety and hazard training renewed on time
+ * (Learning Management); complaints traced to the lot (Customer Service); findings as CAPAs (Audit Management).
+ */
+const chemicals: Flow = {
+  industry: 'Chemicals',
+  who: 'a chemicals business',
+  steps: [
+    {
+      id: 'make',
+      title: 'What do you make?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'speciality', label: 'Speciality chemicals', note: 'Made to a formula, batch by batch', icon: 'flask' },
+        { id: 'paints', label: 'Paints, coatings and inks', note: 'Shades, packs and tints', icon: 'printer' },
+        { id: 'process', label: 'Bulk and process chemicals', note: 'Large volumes, continuous runs', icon: 'production' },
+        { id: 'agro', label: 'Agrochemicals and fertilisers', note: 'Seasonal demand, dealer sales', icon: 'leaf' },
+      ],
+    },
+    {
+      id: 'sell',
+      title: 'Who do you sell to?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'industry', label: 'Other manufacturers', note: 'Orders to their specification', icon: 'building' },
+        { id: 'dealers', label: 'Dealers and distributors', note: 'Trade orders with schemes', icon: 'distribution' },
+        { id: 'export', label: 'Buyers abroad', note: 'Export orders', icon: 'route' },
+      ],
+    },
+    {
+      id: 'fix',
+      title: 'What should MAVRO fix first?',
+      hint: 'Pick what slows you down most. We will mark it in your process.',
+      min: 1,
+      choices: [
+        { id: 'suppliers', label: 'Suppliers and materials', note: 'Approved, audited, bought right', icon: 'procurement' },
+        { id: 'batch', label: 'Batches and yields', note: 'Planned and recorded step by step', icon: 'production' },
+        { id: 'quality', label: 'Quality release', note: 'No batch moves before it passes', icon: 'quality' },
+        { id: 'documents', label: 'Documents and licences', note: 'One current version, nothing lapsed', icon: 'shield' },
+        { id: 'safety', label: 'Safety training', note: 'Every certificate current', icon: 'people' },
+        { id: 'dispatch', label: 'Storage and dispatch', note: 'Every load documented and tracked', icon: 'transport' },
+        { id: 'payments', label: 'Invoicing and collections', note: 'Billed on dispatch, paid on time', icon: 'finance' },
+      ],
+    },
+  ],
+  stages: [
+    {
+      id: 'order',
+      title: 'Orders',
+      team: 'Sales',
+      text: 'Orders are entered with their delivery dates, and the buyer’s credit is checked before they go to planning.',
+      modules: ['crm', 'order-to-cash'],
+      fixes: [],
+      extra: [{ when: 'dealers', text: 'Dealers get suggested orders from their offtake, with schemes applied.', modules: ['dealer-portal', 'scheme-and-rebate'] }],
+    },
+    {
+      id: 'plan',
+      title: 'Production plan',
+      team: 'Planning',
+      text: 'Orders go on a master schedule and a line plan with changeovers counted, and MRP turns shortages into purchase proposals.',
+      modules: ['ppds'],
+      fixes: ['batch'],
+    },
+    {
+      id: 'suppliers',
+      title: 'Approved suppliers',
+      team: 'Quality and purchase',
+      text: 'Suppliers are verified on their portal and audited against a checklist; findings become CAPAs the supplier answers.',
+      modules: ['vendor-portal', 'mvlens-vendor-audit'],
+      fixes: ['suppliers'],
+    },
+    {
+      id: 'buying',
+      title: 'Raw materials bought',
+      team: 'Purchase',
+      text: 'Raw materials and packing are ordered from the proposals, and each bill is matched to the order and the receipt.',
+      modules: ['procure-to-pay', 'vendor-invoice-management'],
+      fixes: ['suppliers'],
+    },
+    {
+      id: 'receive',
+      title: 'Received and sampled',
+      team: 'Stores and quality',
+      text: 'Deliveries are checked at the gate, sampled and held in quarantine until quality releases them.',
+      modules: ['gate-entry', 'warehouse-management', 'production-management'],
+      fixes: ['quality'],
+    },
+    {
+      id: 'batch',
+      title: 'Batch production',
+      team: 'Production',
+      text: '{process} run as batch records, each operation signed off in sequence, with material issued by lot and yields recorded.',
+      modules: ['production-management', 'shop-floor-control'],
+      fixes: ['batch'],
+    },
+    {
+      id: 'qc',
+      title: 'QC release',
+      team: 'Quality',
+      text: 'Each batch waits in the release queue; one out of specification is held until quality decides.',
+      modules: ['production-management'],
+      fixes: ['quality'],
+    },
+    {
+      id: 'docs',
+      title: 'Specifications and licences',
+      team: 'Quality',
+      text: 'Specifications, certificates and licences have one approved version each, with alerts before a licence expires.',
+      modules: ['document-management'],
+      fixes: ['documents'],
+    },
+    {
+      id: 'training',
+      title: 'Safety training',
+      team: 'HR and safety',
+      text: 'Training follows each role’s matrix, and safety and hazard training is renewed on time.',
+      modules: ['learning-management'],
+      fixes: ['safety'],
+    },
+    {
+      id: 'dispatch',
+      title: 'Storage and dispatch',
+      team: 'Warehouse and logistics',
+      text: 'Stock is held by batch and bin; loads leave with their e-way bills and are tracked to proof of delivery.',
+      modules: ['warehouse-management', 'transportation-management', 'gate-entry'],
+      fixes: ['dispatch'],
+    },
+    {
+      id: 'invoice',
+      title: 'Invoice and collections',
+      team: 'Accounts',
+      text: 'The invoice is raised with its e-invoice, payments are matched, and overdue amounts are followed up.',
+      modules: ['order-to-cash', 'accounting'],
+      fixes: ['payments'],
+      extra: [{ when: 'export', text: 'Export orders are invoiced in the buyer’s currency.', modules: [] }],
+    },
+    {
+      id: 'complaints',
+      title: 'Complaints and audits',
+      team: 'Quality and service',
+      text: 'A complaint is traced to its batch, and audit findings become CAPAs closed only when they work.',
+      modules: ['customer-service', 'audit-management'],
+      fixes: ['quality'],
+    },
+  ],
+  underneath: ['accounting', 'hrms-and-payroll', 'data-analytics'],
+  words: {
+    process: {
+      speciality: 'Reaction and blending',
+      paints: 'Dispersion, tinting and filling',
+      process: 'Reaction, separation and filling',
+      agro: 'Formulation, blending and packing',
+    },
+  },
+};
+
 export const flows: Record<string, Flow> = {
   manufacturing,
   distribution,
@@ -1893,6 +2055,7 @@ export const flows: Record<string, Flow> = {
   logistics,
   'textiles-apparel': textiles,
   'food-beverage': food,
+  chemicals,
   'printing-packaging': printing,
   'agriculture-plantation': agriculture,
   'copper-metals': copper,

@@ -464,6 +464,9 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   - **Food and beverage** (2026-12-06): packaged foods, dairy and frozen, beverages, ingredients; distributors, online,
     hotels and food makers, buyers abroad; 12 steps with quarantine, QC release, expiry, FEFO picking with each
     customer's minimum shelf life, Legal Metrology checks at packing, claims (distributors only) and complaints.
+  - **Chemicals** (2026-12-06): speciality, paints and coatings, bulk and process, agrochemicals; other manufacturers,
+    dealers, buyers abroad; 12 steps with approved and audited suppliers, batch records, QC release, specifications and
+    licences, and safety training. No hazardous-goods claims: the module pages have none.
 
 ## Plan changes (user, 2026-12-05)
 
