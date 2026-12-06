@@ -45,6 +45,7 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-06, **Explorer: Construction and real estate live**: every industry now has a flow (DECISIONS.md).
 - 2026-12-06, **Explorer: Chemicals live** (DECISIONS.md).
 - 2026-12-06, **Explorer: Food and beverage live** (DECISIONS.md).
 - 2026-12-06, **Explorer: Textiles and apparel live** (DECISIONS.md).
@@ -89,7 +90,7 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
   - Checked: whole flow in Chromium at 1366 and 390 (dev and production build): Next disabled until an answer,
     11 stages, 4 flagged for the sample answers, 17 modules, focus moves to each new heading, no overflow, no console
     errors; axe clean on every phase; sweep (9 sizes), seocheck and linkcheck clean.
-  - **Next:** the other industries' flows (one `flows` entry each), with the user's input on each industry's process.
+  - **Done (2026-12-06):** every industry has its flow. Next: the user's input on any industry's process.
 - 2026-12-04, **Hosting on Namecheap prepared** (user: "host my mavro site... the domain and hosting both are on
   namecheap"; domain **mavro.tech**, from their Namecheap screenshots). On `main`.
   - `site.url` = `https://mavro.tech` (no www): canonical, sitemap, robots, og:image and JSON-LD follow.
@@ -1289,7 +1290,7 @@ the site itself:
 | **Arabic: interface or invoices?** | `src/data/gcc.ts` | the user's option read "Arabic interface or bilingual invoices"; the pages say only "Arabic support". Ask which (or both) |
 | **UAE e-invoicing** | `src/data/gcc.ts` | the UAE is phasing in e-invoicing; MAVRO's support is not confirmed, so the pages do not mention it. Ask the user |
 | **Qatar VAT** | `src/data/gcc.ts` header | no VAT in force (checked 2026-11-10); re-check before launch and whenever Qatar announces it |
-| **Explorer: the other industries** | `flows` in `src/data/explorer.ts` | three live (printing and packaging, agriculture, copper and metals); the other eleven show "Coming soon". Add the next when the user names it |
+| **Explorer: industry processes** | `flows` in `src/data/explorer.ts` | All 13 live (2026-12-06). Each was written from the module pages only; refine any industry's process with the user's input |
 | Demo form endpoint | `site.demoEndpoint` in `src/data/site.ts` | `null`, so the form opens a pre-filled email to contact@saisatwik.com. Set a form service URL (Formspree, Basin, HubSpot or MAVRO's own API) that accepts a JSON POST to receive requests directly |
 | **Draft industry pages** | `src/data/industries-draft.ts` (`draft` on each) | **eight drafts**: printing and packaging, retail and ecommerce, logistics, textiles and apparel, food and beverage, chemicals, construction and real estate, agriculture and plantations. Noindex and out of the sitemap; `npm run build` lists them. Their cards in home.ts `industries.list` (headline, who, points, flow labels) are drafts too and show on the indexed homepage tabs (printing) and `/industries` hub. Before launch: replace the invented framing, gaps, hero facts and FAQ, and those cards, with real material, ideally give each its own industry screen (they reuse module screens, e.g. a machining schedule on the printing page), then delete `draft`. Phase 28 needs none left |
 | Industry list | `industries` in `src/data/home.ts` | twelve (user, 2026-11-09: "all other major industries which use erp or the erp modules we have made"); five featured. Confirm before launch |

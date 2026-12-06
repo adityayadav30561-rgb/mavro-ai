@@ -467,6 +467,9 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   - **Chemicals** (2026-12-06): speciality, paints and coatings, bulk and process, agrochemicals; other manufacturers,
     dealers, buyers abroad; 12 steps with approved and audited suppliers, batch records, QC release, specifications and
     licences, and safety training. No hazardous-goods claims: the module pages have none.
+  - **Construction and real estate** (2026-12-06): construction for clients, development, property and leasing; the
+    second question asks who works on the sites (own staff, contract workers, subcontractors); 12 steps from contracts to
+    insurance. Project steps show only for construction or development, "Properties and leases" only for leasing.
 
 ## Plan changes (user, 2026-12-05)
 

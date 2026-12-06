@@ -8,8 +8,8 @@ import type { ModuleSlug } from './modules/slugs';
  * order to final delivery and payment, and the MAVRO modules that run each step (user, 2026-12-05).
  *
  * Flow: industry -> three tick-box steps -> a short "working on it" moment -> the process -> Next -> the modules.
- * Live: printing and packaging, agriculture and plantations, copper and metals (2026-12-05), manufacturing (2026-12-06); the others show as coming
- * soon. A new industry is one more entry in `flows` (its own steps, stages, words and modules).
+ * Live: every industry. Printing and packaging, agriculture and plantations, copper and metals (2026-12-05); the other
+ * ten (2026-12-06). A new industry is one more entry in `flows` (its own steps, stages, words and modules).
  *
  * Facts: each stage names only what its modules do on their own pages (data/modules/content); the process is the
  * usual order-to-payment run of a printer or packaging converter, as on the printing and packaging industry page.
@@ -2046,6 +2046,167 @@ const chemicals: Flow = {
   },
 };
 
+/*
+ * Construction and real estate (2026-12-06): contractors, developers and property owners. Facts from the module
+ * pages: milestone plans with owners and dependencies against a baseline, slippage in days with its cause, change
+ * requests routed with their cost and time impact (Project Management); budgets phased by month with commitments
+ * from open orders and variance alerts (Cost Forecasting); drawings and contracts in a controlled repository (Document
+ * Management); biometric deployment and bills paid for verified shifts (contract labour portals); tagged assets,
+ * breakdowns as maintenance orders, preventive plans (Asset Management); the property and lease register, renewals
+ * benchmarked against the market, TDS on rent (Real Estate Management); renewals and claims (Insurance Management).
+ */
+const construction: Flow = {
+  industry: 'Construction and real estate',
+  who: 'a construction or real estate business',
+  steps: [
+    {
+      id: 'make',
+      title: 'What do you do?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'build', label: 'Construction for clients', note: 'Buildings, plants and infrastructure', icon: 'building' },
+        { id: 'develop', label: 'Real estate development', note: 'Projects you build and sell', icon: 'layers' },
+        { id: 'lease', label: 'Property ownership and leasing', note: 'Offices, warehouses, land', icon: 'pin' },
+      ],
+    },
+    {
+      id: 'sell',
+      title: 'Who works on your sites?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'own', label: 'Your own staff', note: 'On your payroll', icon: 'people' },
+        { id: 'contract', label: 'Contract workers', note: 'Supplied by labour contractors', icon: 'gate' },
+        { id: 'subcontractors', label: 'Subcontractors', note: 'Work packages let out', icon: 'workflow' },
+      ],
+    },
+    {
+      id: 'fix',
+      title: 'What should MAVRO fix first?',
+      hint: 'Pick what slows you down most. We will mark it in your process.',
+      min: 1,
+      choices: [
+        { id: 'projects', label: 'Projects on time and budget', note: 'Slippage seen in days, not months', icon: 'calendar' },
+        { id: 'changes', label: 'Change requests', note: 'Cost and time agreed before work', icon: 'workflow' },
+        { id: 'buying', label: 'Site materials', note: 'Bought right, received and counted', icon: 'procurement' },
+        { id: 'labour', label: 'Labour on site', note: 'Paid for verified shifts', icon: 'people' },
+        { id: 'equipment', label: 'Equipment upkeep', note: 'Breakdowns fixed, maintenance on time', icon: 'wrench' },
+        { id: 'property', label: 'Leases and rent', note: 'Every renewal decided in time', icon: 'building' },
+        { id: 'payments', label: 'Billing and payments', note: 'Billed on time, bills matched', icon: 'finance' },
+      ],
+    },
+  ],
+  stages: [
+    {
+      id: 'contract',
+      title: 'Enquiries and contracts',
+      team: 'Sales',
+      text: 'Enquiries are followed up and quoted, and each contract is kept with its drawings in one controlled place.',
+      modules: ['crm', 'document-management'],
+      fixes: [],
+      when: ['build', 'develop'],
+    },
+    {
+      id: 'plan',
+      title: 'Project plan',
+      team: 'Projects',
+      text: 'Each project gets a milestone plan with owners and dependencies, set against an approved baseline.',
+      modules: ['project-management'],
+      fixes: ['projects'],
+      when: ['build', 'develop'],
+    },
+    {
+      id: 'budget',
+      title: 'Budget',
+      team: 'Finance',
+      text: 'The budget is phased by month, with spend and open orders counted against it and alerts when it drifts.',
+      modules: ['cost-forecasting'],
+      fixes: ['projects'],
+    },
+    {
+      id: 'buying',
+      title: 'Materials bought',
+      team: 'Purchase',
+      text: 'Materials are ordered for each site, and each bill is matched to the order and the receipt before payment.',
+      modules: ['procure-to-pay', 'vendor-invoice-management', 'vendor-portal'],
+      fixes: ['buying'],
+    },
+    {
+      id: 'receive',
+      title: 'Received at site',
+      team: 'Stores',
+      text: 'Deliveries are checked at the gate, and stock is held by store with reorder signals.',
+      modules: ['gate-entry', 'inventory-management'],
+      fixes: ['buying'],
+    },
+    {
+      id: 'labour',
+      title: 'People on site',
+      team: 'HR',
+      text: 'Attendance on site is recorded every day and feeds pay.',
+      modules: ['hrms-and-payroll'],
+      fixes: ['labour'],
+      when: ['own', 'contract'],
+      extra: [{ when: 'contract', text: 'Contract workers are deployed from biometric attendance, and contractors are paid only for verified shifts.', modules: ['contract-labour-purchase', 'contract-labour-supply'] }],
+    },
+    {
+      id: 'subcon',
+      title: 'Subcontracted work',
+      team: 'Projects and accounts',
+      text: 'Work packages are ordered against the budget and approved by value; each bill is matched to its order before payment.',
+      modules: ['procure-to-pay', 'vendor-invoice-management'],
+      fixes: ['payments'],
+      when: 'subcontractors',
+    },
+    {
+      id: 'progress',
+      title: 'Progress and changes',
+      team: 'Projects',
+      text: 'Each milestone shows its forecast beside the baseline, and a change request goes for approval with its cost and time impact.',
+      modules: ['project-management'],
+      fixes: ['projects', 'changes'],
+      when: ['build', 'develop'],
+    },
+    {
+      id: 'equipment',
+      title: 'Equipment',
+      team: 'Plant and machinery',
+      text: 'Equipment is tagged with its location and condition; breakdowns become maintenance orders and preventive plans are kept.',
+      modules: ['asset-management'],
+      fixes: ['equipment'],
+    },
+    {
+      id: 'billing',
+      title: 'Billing and collections',
+      team: 'Accounts',
+      text: 'Invoices are raised with GST worked out, payments are matched, and overdue amounts are followed up.',
+      modules: ['order-to-cash', 'accounting'],
+      fixes: ['payments'],
+      when: ['build', 'develop'],
+    },
+    {
+      id: 'property',
+      title: 'Properties and leases',
+      team: 'Estates',
+      text: 'Every property and lease is in one register with its rent history; renewals are checked against the market, with TDS on rent kept current.',
+      modules: ['real-estate-management'],
+      fixes: ['property'],
+      when: 'lease',
+    },
+    {
+      id: 'insurance',
+      title: 'Insurance',
+      team: 'Finance',
+      text: 'Policies are renewed on time, and claims are filed from the incident and followed to settlement.',
+      modules: ['insurance-management'],
+      fixes: [],
+    },
+  ],
+  underneath: ['accounting', 'hrms-and-payroll', 'data-analytics'],
+  words: {},
+};
+
 export const flows: Record<string, Flow> = {
   manufacturing,
   distribution,
@@ -2056,6 +2217,7 @@ export const flows: Record<string, Flow> = {
   'textiles-apparel': textiles,
   'food-beverage': food,
   chemicals,
+  'construction-real-estate': construction,
   'printing-packaging': printing,
   'agriculture-plantation': agriculture,
   'copper-metals': copper,
