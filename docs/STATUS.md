@@ -45,6 +45,7 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-06, **Explorer: Retail and ecommerce live** (DECISIONS.md).
 - 2026-12-06, **Explorer: IT and professional services live** (DECISIONS.md).
 - 2026-12-06, **Explorer: Pharma and healthcare live** (DECISIONS.md).
 - 2026-12-06, **Explorer: Distribution live** (DECISIONS.md). Panel height checked by hovering every step at 1024 and 1366 (scratchpad `tallest.cjs`); all five live industries fit.

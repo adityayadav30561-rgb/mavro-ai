@@ -450,6 +450,10 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   - **IT and professional services** (2026-12-06): projects, managed services, SaaS, consulting; clients in India or
     abroad; 12 steps from leads to costs and budgets. "Plans and renewals" shows only for SaaS or managed services
     (`Stage.when` now also matches "What you make" answers).
+  - **Retail and ecommerce** (2026-12-06): fashion, electronics, beauty/home/personal care, food and groceries;
+    marketplaces and quick commerce, own online store, retailers and dealers, own stores; 12 steps from online orders to
+    settlements. "Online orders", "Retailer orders" and "Store replenishment" show only for their channel; return-to-origin
+    and marketplace payout reconciliation appear as extras for marketplace sellers.
 
 ## Plan changes (user, 2026-12-05)
 

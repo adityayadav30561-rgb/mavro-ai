@@ -1237,11 +1237,171 @@ const itServices: Flow = {
   words: {},
 };
 
+/*
+ * Retail and ecommerce (2026-12-06): brands and sellers on marketplaces, their own online store, quick commerce,
+ * retailers and their own stores. Facts from the module pages: one feed for every online channel, routing to the
+ * nearest fulfilment centre with stock, stock pushed to each channel under its own buffer rule, daily settlement
+ * reconciliation and return-to-origin tracking (E-commerce Integration); ASNs, receipt counts, putaway, wave picking by
+ * scan, SSCC labels, returns and quarantine (Warehouse Management); store stock and days of cover, disposition before
+ * write-off (Inventory Management); the retailer ordering app (Retailer Portal); tickets from every channel with SLA
+ * health (Customer Service); e-invoice on dispatch posted to the ledger and the GST returns (Order to Cash).
+ */
+const retail: Flow = {
+  industry: 'Retail and ecommerce',
+  who: 'a retail or ecommerce business',
+  steps: [
+    {
+      id: 'make',
+      title: 'What do you sell?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'fashion', label: 'Fashion and lifestyle', note: 'Sizes, colours and seasons', icon: 'shirt' },
+        { id: 'electronics', label: 'Electronics and appliances', note: 'Serial numbers and warranties', icon: 'phone' },
+        { id: 'personal', label: 'Beauty, home and personal care', note: 'Batches and expiry', icon: 'cart' },
+        { id: 'food', label: 'Food and groceries', note: 'Short shelf life, fast turns', icon: 'cup' },
+      ],
+    },
+    {
+      id: 'sell',
+      title: 'Where do you sell?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'marketplaces', label: 'Marketplaces and quick commerce', note: 'Orders from online platforms', icon: 'link' },
+        { id: 'd2c', label: 'Your own online store', note: 'Direct to the customer', icon: 'cart' },
+        { id: 'retailers', label: 'Retailers and dealers', note: 'Trade orders on credit', icon: 'distribution' },
+        { id: 'stores', label: 'Your own stores', note: 'Stock sent from your warehouse', icon: 'building' },
+      ],
+    },
+    {
+      id: 'fix',
+      title: 'What should MAVRO fix first?',
+      hint: 'Pick what slows you down most. We will mark it in your process.',
+      min: 1,
+      choices: [
+        { id: 'orders', label: 'Orders from every channel', note: 'One feed instead of many logins', icon: 'orders' },
+        { id: 'stock', label: 'Stock on every channel', note: 'No overselling, no dead stock', icon: 'inventory' },
+        { id: 'warehouse', label: 'Picking and packing', note: 'Every pick and pack scanned', icon: 'warehouse' },
+        { id: 'returns', label: 'Returns and complaints', note: 'Every return checked, every ticket answered', icon: 'headset' },
+        { id: 'settlements', label: 'Marketplace settlements', note: 'Every payout matched to its orders', icon: 'finance' },
+        { id: 'buying', label: 'Buying and suppliers', note: 'Agreed prices, bills matched before payment', icon: 'procurement' },
+      ],
+    },
+  ],
+  stages: [
+    {
+      id: 'online',
+      title: 'Online orders',
+      team: 'Ecommerce',
+      text: 'Orders from marketplaces, quick commerce and your online store arrive in one feed and go to the nearest warehouse with stock.',
+      modules: ['ecommerce-integration'],
+      fixes: ['orders'],
+      when: ['marketplaces', 'd2c'],
+    },
+    {
+      id: 'trade',
+      title: 'Retailer orders',
+      team: 'Sales',
+      text: 'Retailers order on an app that applies the best live offer and suggests a substitute for what is out of stock; each order is checked against their credit.',
+      modules: ['retailer-portal', 'order-to-cash'],
+      fixes: ['orders'],
+      when: 'retailers',
+    },
+    {
+      id: 'stores',
+      title: 'Store replenishment',
+      team: 'Stores and warehouse',
+      text: 'Each store’s stock and days of cover are in view, and what falls below its reorder level is sent from the warehouse.',
+      modules: ['inventory-management', 'warehouse-management'],
+      fixes: ['stock'],
+      when: 'stores',
+    },
+    {
+      id: 'stock',
+      title: 'Stock on every channel',
+      team: 'Ecommerce',
+      text: 'Stock is held by batch, lot or serial in every warehouse and pushed to each online channel under its own buffer rule.',
+      modules: ['inventory-management', 'ecommerce-integration'],
+      fixes: ['stock'],
+    },
+    {
+      id: 'buying',
+      title: 'Buying from suppliers',
+      team: 'Purchase',
+      text: 'What is running short becomes a purchase order. The supplier’s bill is matched to the order and the receipt, and a price above the agreed rate is blocked from payment.',
+      modules: ['procure-to-pay', 'vendor-invoice-management', 'vendor-portal'],
+      fixes: ['buying'],
+    },
+    {
+      id: 'inbound',
+      title: 'Received at the warehouse',
+      team: 'Warehouse',
+      text: 'Deliveries are booked into dock slots, counted and sampled on receipt, and put away to a suggested bin, every move confirmed by scan.',
+      modules: ['gate-entry', 'warehouse-management'],
+      fixes: ['warehouse'],
+    },
+    {
+      id: 'pick',
+      title: 'Picking and packing',
+      team: 'Warehouse',
+      text: 'Orders are picked in waves by scan, packed with shipping labels and staged in drop order.',
+      modules: ['warehouse-management'],
+      fixes: ['warehouse'],
+    },
+    {
+      id: 'ship',
+      title: 'Shipping',
+      team: 'Logistics',
+      text: 'Shipments are built into loads, cleared at the gate with their e-way bills and tracked to proof of delivery.',
+      modules: ['transportation-management', 'gate-entry'],
+      fixes: ['warehouse'],
+    },
+    {
+      id: 'invoice',
+      title: 'Invoice and books',
+      team: 'Accounts',
+      text: 'The invoice is raised on dispatch with its e-invoice reference and posted to the ledger and the GST returns.',
+      modules: ['order-to-cash', 'accounting'],
+      fixes: [],
+    },
+    {
+      id: 'returns',
+      title: 'Returns',
+      team: 'Warehouse and quality',
+      text: 'Returned and damaged stock waits for a quality decision before it goes back to stock or is written off.',
+      modules: ['warehouse-management', 'inventory-management'],
+      fixes: ['returns'],
+      extra: [{ when: 'marketplaces', text: 'Return-to-origin parcels from online channels are tracked until they are back.', modules: ['ecommerce-integration'] }],
+    },
+    {
+      id: 'service',
+      title: 'Customer complaints',
+      team: 'Customer service',
+      text: 'Complaints from the helpline, email and portals land in one queue with a deadline for each.',
+      modules: ['customer-service'],
+      fixes: ['returns'],
+    },
+    {
+      id: 'settlements',
+      title: 'Settlements and collections',
+      team: 'Accounts',
+      text: 'Payments are matched to invoices, and overdue amounts are followed up by how late they are.',
+      modules: ['order-to-cash', 'accounting'],
+      fixes: ['settlements'],
+      extra: [{ when: 'marketplaces', text: 'Marketplace payouts are reconciled against their orders every day.', modules: ['ecommerce-integration'] }],
+    },
+  ],
+  underneath: ['accounting', 'hrms-and-payroll', 'data-analytics'],
+  words: {},
+};
+
 export const flows: Record<string, Flow> = {
   manufacturing,
   distribution,
   pharma,
   'it-services': itServices,
+  'retail-ecommerce': retail,
   'printing-packaging': printing,
   'agriculture-plantation': agriculture,
   'copper-metals': copper,
