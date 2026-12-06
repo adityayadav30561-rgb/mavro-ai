@@ -458,6 +458,9 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
     hired vehicles (the second question asks whose vehicles run the trips, not who the customers are); 12 steps from
     enquiries to collections. "Warehousing" shows only for 3PL, "Transporter bills" only for hired vehicles, and
     "Maintenance and running cost" only for an own fleet.
+  - **Textiles and apparel** (2026-12-06): yarn, fabric, garments, home textiles; brands and mills, wholesalers, own
+    brand online, buyers abroad; 12 steps including job work (job-work challans under GST Rule 45 and ITC-04 data, a
+    Warehouse Management fact) and contract workers (the two contract labour portals).
 
 ## Plan changes (user, 2026-12-05)
 

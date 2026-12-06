@@ -1556,6 +1556,165 @@ const logistics: Flow = {
   words: {},
 };
 
+/*
+ * Textiles and apparel (2026-12-06): spinning, weaving and knitting, garments, home textiles. Facts from the module
+ * pages: master schedule, line Gantt with changeovers from the matrix, MRP turning shortages into purchase proposals
+ * (PPDS); material issued by lot against the BOM, QC release queue with out-of-spec lots held (Production
+ * Management); live work-centre board, rework approved before the shift closes (Shop Floor Control); deployment from
+ * biometric attendance, bills paid only for verified shifts, PF/ESIC/wage evidence before certification (contract
+ * labour portals); job-work challans under GST Rule 45 and ITC-04 data, SSCC labels (Warehouse Management).
+ */
+const textiles: Flow = {
+  industry: 'Textiles and apparel',
+  who: 'a textile or apparel business',
+  steps: [
+    {
+      id: 'make',
+      title: 'What do you make?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'yarn', label: 'Yarn', note: 'Spinning and winding', icon: 'layers' },
+        { id: 'fabric', label: 'Fabric', note: 'Weaving, knitting and processing', icon: 'workflow' },
+        { id: 'garments', label: 'Garments', note: 'Styles in sizes and colours', icon: 'shirt' },
+        { id: 'home', label: 'Home textiles', note: 'Bed, bath and furnishings', icon: 'building' },
+      ],
+    },
+    {
+      id: 'sell',
+      title: 'Who do you sell to?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'brands', label: 'Brands and mills', note: 'Orders to their specification', icon: 'orders' },
+        { id: 'trade', label: 'Wholesalers and distributors', note: 'Trade orders on credit', icon: 'distribution' },
+        { id: 'online', label: 'Your own brand online', note: 'Marketplaces and your own store', icon: 'cart' },
+        { id: 'export', label: 'Buyers abroad', note: 'Export orders', icon: 'route' },
+      ],
+    },
+    {
+      id: 'fix',
+      title: 'What should MAVRO fix first?',
+      hint: 'Pick what slows you down most. We will mark it in your process.',
+      min: 1,
+      choices: [
+        { id: 'planning', label: 'Planning and delivery dates', note: 'Orders planned on real capacity', icon: 'calendar' },
+        { id: 'buying', label: 'Buying and materials', note: 'The right lot, bought at the agreed rate', icon: 'procurement' },
+        { id: 'floor', label: 'Output on the floor', note: 'Downtime and rework seen each shift', icon: 'production' },
+        { id: 'jobwork', label: 'Job work', note: 'Every challan and return tracked', icon: 'route' },
+        { id: 'labour', label: 'Contract labour', note: 'Paid for verified shifts, compliant', icon: 'people' },
+        { id: 'quality', label: 'Quality', note: 'No lot leaves before it is released', icon: 'quality' },
+        { id: 'payments', label: 'Invoicing and collections', note: 'Billed on dispatch, paid on time', icon: 'finance' },
+      ],
+    },
+  ],
+  stages: [
+    {
+      id: 'order',
+      title: 'Orders',
+      team: 'Sales',
+      text: 'Orders are entered with their delivery dates, and the buyer’s credit is checked before they go to planning.',
+      modules: ['crm', 'order-to-cash'],
+      fixes: [],
+      extra: [{ when: 'online', text: 'Online orders arrive in one feed from every marketplace and your own store.', modules: ['ecommerce-integration'] }],
+    },
+    {
+      id: 'plan',
+      title: 'Production plan',
+      team: 'Planning',
+      text: 'Orders go on a master schedule and a line plan with changeovers counted, and MRP turns shortages into purchase proposals.',
+      modules: ['ppds'],
+      fixes: ['planning'],
+    },
+    {
+      id: 'buying',
+      title: 'Materials bought',
+      team: 'Purchase',
+      text: '{bought} are ordered from the proposals, and each supplier’s bill is matched to the order and the receipt before payment.',
+      modules: ['procure-to-pay', 'vendor-invoice-management', 'vendor-portal'],
+      fixes: ['buying'],
+    },
+    {
+      id: 'receive',
+      title: 'Received and inspected',
+      team: 'Stores and quality',
+      text: 'Each delivery is checked at the gate, stored by lot and held until quality releases it.',
+      modules: ['gate-entry', 'inventory-management', 'production-management'],
+      fixes: ['buying', 'quality'],
+    },
+    {
+      id: 'floor',
+      title: 'Production on the floor',
+      team: 'Production',
+      text: '{process} run on a live work-centre board, with material issued by lot and rework approved before each shift closes.',
+      modules: ['production-management', 'shop-floor-control'],
+      fixes: ['floor'],
+    },
+    {
+      id: 'jobwork',
+      title: 'Job work',
+      team: 'Stores',
+      text: 'Goods sent to job workers go out on a job-work challan under GST Rule 45, with the data for ITC-04 kept.',
+      modules: ['warehouse-management'],
+      fixes: ['jobwork'],
+    },
+    {
+      id: 'labour',
+      title: 'Contract workers',
+      team: 'HR and contractors',
+      text: 'Contract workers are deployed from biometric attendance, and a contractor is paid only for verified shifts once PF, ESIC and wage records are in.',
+      modules: ['contract-labour-purchase', 'contract-labour-supply'],
+      fixes: ['labour'],
+    },
+    {
+      id: 'qc',
+      title: 'Quality release',
+      team: 'Quality',
+      text: 'Every in-process and final lot waits for release; a lot out of specification is held until quality decides.',
+      modules: ['production-management'],
+      fixes: ['quality'],
+    },
+    {
+      id: 'pack',
+      title: 'Packing and finished goods',
+      team: 'Warehouse',
+      text: 'Finished goods are put away to bins, picked by scan and packed with carton labels.',
+      modules: ['warehouse-management', 'inventory-management'],
+      fixes: [],
+    },
+    {
+      id: 'dispatch',
+      title: 'Dispatch',
+      team: 'Logistics',
+      text: 'Loads leave with their e-way bills and are tracked to proof of delivery.',
+      modules: ['transportation-management', 'gate-entry'],
+      fixes: [],
+    },
+    {
+      id: 'invoice',
+      title: 'Invoice and books',
+      team: 'Accounts',
+      text: 'The invoice is raised on dispatch and posted to the ledger and the GST returns.',
+      modules: ['order-to-cash', 'accounting'],
+      fixes: ['payments'],
+      extra: [{ when: 'export', text: 'Export orders are invoiced in the buyer’s currency.', modules: [] }],
+    },
+    {
+      id: 'collections',
+      title: 'Collections',
+      team: 'Accounts',
+      text: 'Payments are matched to invoices, and overdue amounts are followed up by how late they are.',
+      modules: ['order-to-cash'],
+      fixes: ['payments'],
+    },
+  ],
+  underneath: ['accounting', 'hrms-and-payroll', 'data-analytics'],
+  words: {
+    bought: { yarn: 'Cotton and fibre', fabric: 'Yarn', garments: 'Fabric and trims', home: 'Yarn, fabric and trims' },
+    process: { yarn: 'Spinning and winding', fabric: 'Weaving, knitting and processing', garments: 'Cutting, stitching and finishing', home: 'Weaving, cutting and stitching' },
+  },
+};
+
 export const flows: Record<string, Flow> = {
   manufacturing,
   distribution,
@@ -1563,6 +1722,7 @@ export const flows: Record<string, Flow> = {
   'it-services': itServices,
   'retail-ecommerce': retail,
   logistics,
+  'textiles-apparel': textiles,
   'printing-packaging': printing,
   'agriculture-plantation': agriculture,
   'copper-metals': copper,
