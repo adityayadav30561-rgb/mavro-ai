@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Icon } from '../components/Icon';
 import { ClientBand } from '../blocks/ClientBand';
 import { hero } from '../data/home';
@@ -7,8 +8,13 @@ import { HeroPlant } from './hero/HeroPlant';
 import './hero.css';
 
 export function Hero() {
+  // DESIGN LAB (temporary, dev server only): ?hero=a|b|c shows a factory option (stills in public/_lab, from art/out)
+  const [v, setV] = useState('');
+  useEffect(() => {
+    if (import.meta.env.DEV) setV((new URLSearchParams(location.search).get('hero') ?? '').toLowerCase());
+  }, []);
   return (
-    <section id="top" className="hero" aria-labelledby="hero-title">
+    <section id="top" className="hero" aria-labelledby="hero-title" data-v={v || undefined}>
       <div className="hero__bg" aria-hidden="true" />
 
       <div className="page hero__grid">
@@ -41,7 +47,7 @@ export function Hero() {
         </div>
 
         <div className="hero__stage hero__in" style={vars({ '--i': 2 })}>
-          <HeroPlant />
+          {v ? <img className="hero__lab" src={`/_lab/${v.toUpperCase()}.png`} alt="" /> : <HeroPlant />}
         </div>
       </div>
 

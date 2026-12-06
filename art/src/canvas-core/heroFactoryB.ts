@@ -1,0 +1,1 @@
+export { heroFactoryB } from "./heroFactory";

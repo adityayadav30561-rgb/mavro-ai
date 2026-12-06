@@ -24,6 +24,9 @@ art/src/*
 !art/src/canvas-core/
 art/src/canvas-core/*
 !art/src/canvas-core/heroPlant.ts
+!art/src/canvas-core/heroFactory*.ts
 !art/src/hosts/
 art/src/hosts/*
 !art/src/hosts/page-heroPlant.ts
+!art/src/hosts/page-heroFactory*.ts
+public/_lab/
