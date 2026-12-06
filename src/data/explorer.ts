@@ -1396,12 +1396,173 @@ const retail: Flow = {
   words: {},
 };
 
+/*
+ * Logistics (2026-12-06): transporters, 3PLs and warehousing companies. Facts from the module pages: costed
+ * multi-drop loads, allocation against lane rate contracts, the LR and e-way bill linked to the e-invoice, live
+ * tracking by GPS, FASTag and the driver app with recalculated ETAs and the consignee told, proof of delivery with
+ * photo, signature and line-level short or damage, detention from gate timestamps, freight bills matched to the rate
+ * contract, LR and ePOD, TDS under 194C (Transportation Management); vehicle register with documents, workshop bays,
+ * reefer telemetry, cost per km from fuel, tolls, driver costs and job cards (Fleet Management); won quotations
+ * become sales orders (CRM).
+ */
+const logistics: Flow = {
+  industry: 'Logistics',
+  who: 'a logistics business',
+  steps: [
+    {
+      id: 'make',
+      title: 'What do you run?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'trucking', label: 'Full and part truckloads', note: 'Goods moved between cities', icon: 'transport' },
+        { id: 'lastmile', label: 'Distribution and last mile', note: 'Many drops on each trip', icon: 'route' },
+        { id: 'coldchain', label: 'Cold-chain transport', note: 'Temperature kept on every trip', icon: 'shield' },
+        { id: 'warehousing', label: 'Warehousing and 3PL', note: 'Clients’ goods stored and shipped', icon: 'warehouse' },
+      ],
+    },
+    {
+      id: 'sell',
+      title: 'Whose vehicles run your trips?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'own', label: 'Your own fleet', note: 'Drivers, fuel and upkeep are yours', icon: 'dispatch' },
+        { id: 'hired', label: 'Hired and market vehicles', note: 'Paid by the trip or on contract', icon: 'link' },
+      ],
+    },
+    {
+      id: 'fix',
+      title: 'What should MAVRO fix first?',
+      hint: 'Pick what slows you down most. We will mark it in your process.',
+      min: 1,
+      choices: [
+        { id: 'bookings', label: 'Enquiries and bookings', note: 'Every enquiry quoted and followed', icon: 'sales' },
+        { id: 'planning', label: 'Load planning', note: 'Fuller trucks, fewer trips', icon: 'layers' },
+        { id: 'tracking', label: 'Tracking and delivery proof', note: 'Delays seen before the customer calls', icon: 'pin' },
+        { id: 'compliance', label: 'E-way bills and documents', note: 'No trip on a lapsed document', icon: 'receipt' },
+        { id: 'fleet', label: 'Vehicle upkeep and cost', note: 'Cost per km for every vehicle', icon: 'wrench' },
+        { id: 'billing', label: 'Freight billing and collections', note: 'Billed on delivery, paid on time', icon: 'finance' },
+      ],
+    },
+  ],
+  stages: [
+    {
+      id: 'enquiry',
+      title: 'Enquiries and quotes',
+      team: 'Sales',
+      text: 'Enquiries from shippers are followed up and quoted, and a won quotation becomes a booking.',
+      modules: ['crm'],
+      fixes: ['bookings'],
+    },
+    {
+      id: 'booking',
+      title: 'Bookings',
+      team: 'Operations',
+      text: 'Each booking is entered as an order for the customer, and their credit is checked before it moves.',
+      modules: ['order-to-cash'],
+      fixes: ['bookings'],
+    },
+    {
+      id: 'load',
+      title: 'Load planning',
+      team: 'Transport planning',
+      text: 'Bookings are grouped into costed loads, with several drops on a truck where the route allows.',
+      modules: ['transportation-management'],
+      fixes: ['planning'],
+    },
+    {
+      id: 'vehicle',
+      title: 'Vehicle allocation',
+      team: 'Transport planning',
+      text: 'Each load gets a vehicle and the trip is opened on one record, from indent to freight bill.',
+      modules: ['transportation-management'],
+      fixes: ['planning'],
+      extra: [
+        { when: 'own', text: 'Your own vehicles go where they cost less per km than the market.', modules: ['fleet-management'] },
+        { when: 'hired', text: 'Hired transporters are ranked against each lane’s rate contract.', modules: ['transportation-management'] },
+      ],
+    },
+    {
+      id: 'warehouse',
+      title: 'Warehousing',
+      team: 'Warehouse',
+      text: 'Clients’ goods are counted against the ASN, put away to a suggested bin and picked in waves by scan.',
+      modules: ['warehouse-management', 'inventory-management'],
+      fixes: [],
+      when: 'warehousing',
+    },
+    {
+      id: 'gate',
+      title: 'Documents and gate-out',
+      team: 'Gate and compliance',
+      text: 'The LR and e-way bill are issued and linked to the e-invoice, and the vehicle’s documents are checked at gate-out.',
+      modules: ['transportation-management', 'gate-entry'],
+      fixes: ['compliance'],
+    },
+    {
+      id: 'trip',
+      title: 'Live tracking',
+      team: 'Control tower',
+      text: 'Trips are tracked by GPS, FASTag and the driver app; the ETA is recalculated and the consignee told when it moves.',
+      modules: ['transportation-management', 'fleet-management'],
+      fixes: ['tracking'],
+      extra: [{ when: 'coldchain', text: 'Reefer temperatures are watched on every trip, with excursions alarmed within minutes.', modules: ['fleet-management'] }],
+    },
+    {
+      id: 'pod',
+      title: 'Proof of delivery',
+      team: 'Drivers',
+      text: 'Drivers record delivery with a photo, a signature and any short or damaged lines; detention is worked out from gate times.',
+      modules: ['transportation-management'],
+      fixes: ['tracking'],
+    },
+    {
+      id: 'invoice',
+      title: 'Freight invoice',
+      team: 'Accounts',
+      text: 'The freight invoice is raised against proof of delivery and posted to the ledger and the GST returns.',
+      modules: ['order-to-cash', 'accounting'],
+      fixes: ['billing'],
+    },
+    {
+      id: 'hired',
+      title: 'Transporter bills',
+      team: 'Accounts',
+      text: 'A hired vehicle’s bill is passed only when it matches the rate contract, the LR and the proof of delivery, with TDS worked out.',
+      modules: ['vendor-invoice-management', 'transportation-management'],
+      fixes: ['billing'],
+      when: 'hired',
+    },
+    {
+      id: 'fleet',
+      title: 'Maintenance and running cost',
+      team: 'Fleet and workshop',
+      text: 'Workshop bays are planned each week; fuel, tolls, driver costs and job cards add up to each vehicle’s cost per km.',
+      modules: ['fleet-management', 'procure-to-pay'],
+      fixes: ['fleet', 'compliance'],
+      when: 'own',
+    },
+    {
+      id: 'collections',
+      title: 'Collections and disputes',
+      team: 'Accounts and service',
+      text: 'Payments are matched to invoices and overdue amounts followed up; delivery disputes are logged and answered.',
+      modules: ['order-to-cash', 'customer-service'],
+      fixes: ['billing'],
+    },
+  ],
+  underneath: ['accounting', 'hrms-and-payroll', 'data-analytics'],
+  words: {},
+};
+
 export const flows: Record<string, Flow> = {
   manufacturing,
   distribution,
   pharma,
   'it-services': itServices,
   'retail-ecommerce': retail,
+  logistics,
   'printing-packaging': printing,
   'agriculture-plantation': agriculture,
   'copper-metals': copper,

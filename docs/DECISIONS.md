@@ -454,6 +454,10 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
     marketplaces and quick commerce, own online store, retailers and dealers, own stores; 12 steps from online orders to
     settlements. "Online orders", "Retailer orders" and "Store replenishment" show only for their channel; return-to-origin
     and marketplace payout reconciliation appear as extras for marketplace sellers.
+  - **Logistics** (2026-12-06): truckloads, distribution and last mile, cold chain, warehousing and 3PL; own fleet or
+    hired vehicles (the second question asks whose vehicles run the trips, not who the customers are); 12 steps from
+    enquiries to collections. "Warehousing" shows only for 3PL, "Transporter bills" only for hired vehicles, and
+    "Maintenance and running cost" only for an own fleet.
 
 ## Plan changes (user, 2026-12-05)
 
