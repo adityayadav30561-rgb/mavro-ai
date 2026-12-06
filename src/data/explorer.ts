@@ -913,9 +913,176 @@ const distribution: Flow = {
   words: {},
 };
 
+/*
+ * Pharma and healthcare (2026-12-06): GMP-regulated, multi-plant manufacturing. Facts from the module pages: batch
+ * records with stage sign-offs and yields, QC release with CoA, assay and dissolution (Production Management);
+ * operators checked against their training (Shop Floor Control, Learning Management); vendor audits whose findings
+ * become CAPAs and e-signed quality agreements (MVLens); receipt QC sampling, quarantine, FEFO and cold-room control
+ * (Warehouse Management); FEFO and shelf-life rules at allocation (Order to Cash); one effective version of each SOP
+ * (Document Management); complaints tied to the batch record and adverse events to pharmacovigilance (Customer
+ * Service); audits with CAPAs closed on verified effectiveness (Audit Management).
+ */
+const pharma: Flow = {
+  industry: 'Pharma and healthcare',
+  who: 'a pharma or healthcare manufacturer',
+  steps: [
+    {
+      id: 'make',
+      title: 'What do you make?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'formulations', label: 'Tablets, capsules, liquids or injectables', note: 'Finished formulations', icon: 'flask' },
+        { id: 'api', label: 'APIs and bulk drugs', note: 'Made in batches for formulators', icon: 'layers' },
+        { id: 'devices', label: 'Medical devices and consumables', note: 'Moulded, assembled and sterilised', icon: 'shield' },
+        { id: 'nutra', label: 'Nutraceuticals and OTC products', note: 'Blended, filled and packed', icon: 'leaf' },
+      ],
+    },
+    {
+      id: 'sell',
+      title: 'Who buys from you?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'distributors', label: 'Distributors and stockists', note: 'C&F agents, stockists and chemists', icon: 'distribution' },
+        { id: 'institutions', label: 'Hospitals and institutions', note: 'Tenders and rate contracts', icon: 'building' },
+        { id: 'brands', label: 'Brand owners', note: 'You make for them under contract', icon: 'orders' },
+        { id: 'export', label: 'Buyers abroad', note: 'Billed in other currencies', icon: 'transport' },
+      ],
+    },
+    {
+      id: 'fix',
+      title: 'What should MAVRO fix first?',
+      hint: 'Pick what slows you down most. We will mark it in your process.',
+      min: 1,
+      choices: [
+        { id: 'batch', label: 'Batch records', note: 'Every stage signed off, yields on record', icon: 'production' },
+        { id: 'qc', label: 'QC and release', note: 'Nothing moves on before QC releases it', icon: 'quality' },
+        { id: 'suppliers', label: 'Supplier approval and audits', note: 'Qualified vendors, findings closed', icon: 'procurement' },
+        { id: 'training', label: 'SOPs and training', note: 'One effective version, every operator trained', icon: 'people' },
+        { id: 'expiry', label: 'Expiry and FEFO', note: 'Short-dated stock caught before it ships', icon: 'warehouse' },
+        { id: 'complaints', label: 'Complaints and inspections', note: 'Traced to the batch, CAPAs closed', icon: 'shield' },
+        { id: 'payments', label: 'Billing and collections', note: 'Invoices out on time, overdue followed up', icon: 'finance' },
+      ],
+    },
+  ],
+  stages: [
+    {
+      id: 'order',
+      title: 'Sales order',
+      team: 'Sales',
+      text: 'Orders are checked against the buyer’s credit limit as they are entered.',
+      modules: ['order-to-cash'],
+      fixes: ['payments'],
+      extra: [
+        { when: 'distributors', text: 'Distributors order on their portal, with stock, credit and shelf life checked before they submit.', modules: ['distributor-portal'] },
+      ],
+    },
+    {
+      id: 'plan',
+      title: 'Batch plan',
+      team: 'Planning',
+      text: 'Orders become batches on each line with changeovers planned, and the material run turns shortages into purchase proposals.',
+      modules: ['ppds', 'production-management'],
+      fixes: ['batch'],
+    },
+    {
+      id: 'vendors',
+      title: 'Approved suppliers',
+      team: 'Quality and purchase',
+      text: 'Suppliers register and are verified on their portal. They are audited against a checklist, findings become CAPAs the supplier answers, and quality agreements are e-signed.',
+      modules: ['vendor-portal', 'mvlens-vendor-audit'],
+      fixes: ['suppliers'],
+    },
+    {
+      id: 'buying',
+      title: 'Materials bought',
+      team: 'Purchase',
+      text: 'Purchase orders go to approved suppliers, and a bill above the agreed price is blocked from payment.',
+      modules: ['procure-to-pay', 'vendor-invoice-management'],
+      fixes: ['suppliers'],
+    },
+    {
+      id: 'receipt',
+      title: 'Received and quarantined',
+      team: 'Stores and QC',
+      text: 'The delivery is checked at the gate, counted and sampled, and each lot waits in quarantine until QC releases it.',
+      modules: ['gate-entry', 'warehouse-management', 'production-management'],
+      fixes: ['qc'],
+    },
+    {
+      id: 'batch',
+      title: 'Batch manufacturing',
+      team: 'Production',
+      text: '{process} are recorded in the batch record, each stage signed off with its yield. Operators are checked against their training before they are put on a line.',
+      modules: ['production-management', 'shop-floor-control', 'learning-management'],
+      fixes: ['batch', 'training'],
+    },
+    {
+      id: 'qc',
+      title: 'QC release',
+      team: 'Quality',
+      text: 'Each batch is released with its CoA, assay and dissolution results. An out-of-spec result blocks it until QA decides.',
+      modules: ['production-management'],
+      fixes: ['qc'],
+    },
+    {
+      id: 'sops',
+      title: 'SOPs and training records',
+      team: 'Quality',
+      text: 'Each SOP and specification has one effective version. Training is set by role, with the evidence an inspection expects.',
+      modules: ['document-management', 'learning-management'],
+      fixes: ['training'],
+    },
+    {
+      id: 'warehouse',
+      title: 'Warehouse and expiry',
+      team: 'Warehouse',
+      text: 'Stock is held by batch and bin with an expiry watch, quarantine and cold-room control, and issued first-expiry-first-out.',
+      modules: ['warehouse-management', 'inventory-management'],
+      fixes: ['expiry'],
+    },
+    {
+      id: 'dispatch',
+      title: 'Dispatch',
+      team: 'Warehouse and logistics',
+      text: 'Order lines are allocated under FEFO and shelf-life rules, so short-dated stock is caught before it ships; the vehicle leaves with its e-way bill.',
+      modules: ['order-to-cash', 'transportation-management', 'gate-entry'],
+      fixes: ['expiry'],
+    },
+    {
+      id: 'invoice',
+      title: 'Invoice and payment',
+      team: 'Accounts',
+      text: 'The GST invoice is raised from what was dispatched; payment is matched to it and overdue amounts are followed up.',
+      modules: ['order-to-cash', 'accounting'],
+      fixes: ['payments'],
+      extra: [{ when: 'export', text: 'Export orders are invoiced in the buyer’s currency.', modules: [] }],
+    },
+    {
+      id: 'complaints',
+      title: 'Complaints and audits',
+      team: 'Quality',
+      text: 'A complaint is traced to its batch record and QC evidence, adverse events go to pharmacovigilance in time, and audit findings become CAPAs closed only when they work.',
+      modules: ['customer-service', 'audit-management'],
+      fixes: ['complaints'],
+    },
+  ],
+  underneath: ['accounting', 'hrms-and-payroll', 'data-analytics'],
+  words: {
+    process: {
+      formulations: 'Dispensing, granulation, compression, filling and packing',
+      api: 'Reactions, isolation and drying',
+      devices: 'Moulding, assembly and sterilisation',
+      nutra: 'Blending, filling and packing',
+    },
+  },
+};
+
 export const flows: Record<string, Flow> = {
   manufacturing,
   distribution,
+  pharma,
   'printing-packaging': printing,
   'agriculture-plantation': agriculture,
   'copper-metals': copper,
