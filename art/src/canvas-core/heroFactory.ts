@@ -502,25 +502,19 @@ const drawSite = (iso: Iso, f: number) => {
   for (const [x, y, s] of [[17.4, 25.6, 0.8], [23.0, 25.5, 0.9], [35.8, 22.2, 0.9], [35.8, 13.2, 0.8]] as [number, number, number][]) drawTree(iso, x, y, s);
 };
 
-// ---------- compositions: one site, three frames
-type Comp = { W: number; H: number; U: number; OX: number; OY: number };
-const make = (name: string, c: Comp): Film & { draw: (ctx: Ctx, f: number, env: Env) => void } => {
-  const draw = (ctx: Ctx, frame: number, env: Env) => {
-    ctx.setTransform(env.scale, 0, 0, env.scale, 0, 0);
-    ctx.clearRect(0, 0, c.W, c.H);
-    drawSite(new Iso(ctx, c.U, c.OX, c.OY), frame);
-  };
-  return {
-    draw,
-    meta: { title: `MAVRO hero · ${name}`, W: c.W, H: c.H, fps: FPS, bpm: 60, durationFrames: N, kind: "loop", poster: 0, holds: [[1, N, "site hero: calm by design, the plant working is the only motion"]] },
-    assets: { images: {} },
-    shots: [{ id: "site", start: 0, end: N, draw }],
-  } as Film & { draw: (ctx: Ctx, f: number, env: Env) => void };
+// ---------- the frame: the hero's side slot, large, made to run off the window's right edge (option B of three,
+// scored 2026-12-06: B 46, panorama under the headline 40, full bleed behind the words 33; docs/DECISIONS.md).
+// Screen x of a world point is OX + (x - y) U; the site spans x - y from -28 to 38 and its foot ends near y 1133.
+export const W = 1600, H = 1150;
+const U = 26, OX = 768, OY = 262;
+export const drawPlant = (ctx: Ctx, frame: number, env: Env) => {
+  ctx.setTransform(env.scale, 0, 0, env.scale, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  drawSite(new Iso(ctx, U, OX, OY), frame);
 };
-// screen x of a world point = OX + (x - y) U; the site spans x - y from -26 to 37, x + y from -2 to 61
-// A: a wide panorama under the headline
-export const heroFactoryA = make("A panorama", { W: 2400, H: 1100, U: 34, OX: 1030, OY: 340 });
-// B: the side slot, big, running off the right and bottom edges
-export const heroFactoryB = make("B side bleed", { W: 1600, H: 1300, U: 26, OX: 768, OY: 262 });
-// C: full bleed behind the words, the site set to the right
-export const heroFactoryC = make("C full bleed", { W: 2880, H: 1400, U: 36, OX: 1612, OY: 360 });
+export const heroFactory: Film = {
+  // calm by design: site art beside a headline must not pull the eye off it; the plant working is the only motion
+  meta: { title: "MAVRO hero · the whole works", W, H, fps: FPS, bpm: 60, durationFrames: N, kind: "loop", poster: 0, holds: [[1, N, "site hero: calm by design, the plant working is the only motion"]] },
+  assets: { images: {} },
+  shots: [{ id: "site", start: 0, end: N, draw: drawPlant }],
+};

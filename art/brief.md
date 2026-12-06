@@ -18,3 +18,15 @@ Everything the user said is quoted; everything else is mine and marked **[mine]*
 | Narration / characters | None **[mine]** (no people: they would need a full figure canon at a size where it cannot read) |
 | Delivery | **[mine]** Drawn live in a `<canvas>` on the page from the same pure `draw(frame)` source (transparent, sharp at any pixel density, a few kB instead of a video); frame 0 as the static fallback and for reduced motion |
 | Claims | None in the art: no figures, no logos, no text beyond tiny illustrative marks |
+
+## Replaced 2026-12-06: the whole works (`heroFactory.ts`)
+
+The user: "i want a better hero section...it should represent a complete factory, the current one is very small...and i
+dont like it". The miniature plant above was replaced by a whole factory site in the same isometric medium: the gate
+(cabin, weighbridge, boom barrier), the raw-material yard (two silos, stock, a chimney), the production hall (sawtooth
+roof, CNC cells, a press, assembly benches, an AGV, a gantry dropping a part into each blue crate on the conveyor), the
+warehouse (pallet racks, a forklift, docks with trucks backed in), a QC lab, the office (rooftop solar, windows that
+light when data lands), a car park and a road with trucks in both directions. Thin cyan data lines run from every
+building to the office: one record for the whole plant. 12 s loop, 360 frames, 1600 × 1150, frame 0 the poster.
+Three layouts were scored (B, large on the right and running off the window's edge, 46, kept; a panorama under a
+centred headline 40; full bleed behind the words 33); the user chose B.

@@ -126,7 +126,24 @@
 
 .hero__stage {
   position: relative;
-  margin-right: calc(-1 * clamp(0rem, 3vw, 3rem));
+}
+
+/* Desktops: the copy takes the narrower column and the whole works runs off the window's right edge
+   (user's pick of three, 2026-12-06). */
+@media (min-width: 1024px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .hero__stage {
+    margin-right: calc(50% - 50vw);
+    margin-block: -1.5rem -2rem;
+  }
+
+  /* On short screens the art's height follows the window, so the client band stays on the first screen. */
+  .plant {
+    max-width: calc((100svh - 12.5rem) * 1600 / 1150);
+  }
 }
 
 /* Entrance: the copy, then the stage. Armed only with JS so the prerendered page is complete without it. */
@@ -146,7 +163,7 @@
 
 .plant {
   position: relative;
-  aspect-ratio: 1344 / 1200;
+  aspect-ratio: 1600 / 1150;
   width: 100%;
 }
 
@@ -198,31 +215,3 @@
   }
 }
 
-/* ===== DESIGN LAB (temporary): factory options ===== */
-.hero__lab { display: block; width: 100%; height: auto; }
-
-/* A: headline centred on top, the whole site as a panorama under it, cut by the hero's foot */
-.hero[data-v='a'] .hero__grid { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; }
-.hero[data-v='a'] .hero__copy { justify-items: center; text-align: center; padding-bottom: 0; }
-.hero[data-v='a'] .hero__title { max-width: none; font-size: clamp(2.2rem, 1.2rem + 2.6vw, 3.4rem); }
-.hero[data-v='a'] .hero__proof { display: none; }
-.hero[data-v='a'] .hero__stage { width: 100vw; margin: -5vw 0 0; max-height: 34rem; overflow: hidden; }
-.hero[data-v='a'] .hero__lab { width: min(100vw, 120rem); margin-inline: auto; }
-
-/* B: the copy narrower, the site big on the right, running off the window's right edge */
-@media (min-width: 1024px) {
-  .hero[data-v='b'] .hero__grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
-  .hero[data-v='b'] .hero__stage { margin-right: calc(50% - 50vw); margin-block: -2rem -3rem; }
-}
-
-/* C: the site fills the hero behind the words, fading out under them */
-.hero[data-v='c'] .hero__grid { grid-template-columns: minmax(0, 1fr); }
-.hero[data-v='c'] .hero__copy { max-width: 38rem; }
-@media (min-width: 1024px) {
-  .hero[data-v='c'] .hero__stage {
-    position: absolute; inset: 0; z-index: 0; margin: 0; pointer-events: none;
-    -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 48%);
-    mask-image: linear-gradient(90deg, transparent 22%, #000 48%);
-  }
-  .hero[data-v='c'] .hero__lab { position: absolute; right: 0; top: 0; width: auto; height: 100%; max-width: none; }
-}

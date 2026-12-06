@@ -24,7 +24,7 @@ export const hero = {
   ] satisfies { icon: IconName; text: string }[],
   clientsLabel: 'Trusted by',
   /** The hero art's text alternative (the art itself: art/brief.md). */
-  art: 'An isometric cutaway of a small plant: one blue order tote rides a conveyor past the order desk, the production press, the warehouse racks, the dispatch truck and the ledger desk, and every station is wired to one data core in the middle.',
+  art: 'An isometric view of a whole factory site: the gate and weighbridge, a raw-material yard with silos, a production hall where blue crates ride a conveyor past machines into the warehouse, loading docks with trucks, a QC lab and an office, with data lines running from every building to the office.',
 };
 export const intro = {
   title: 'One connected platform.',

@@ -45,7 +45,7 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
-- 2026-12-06, **Hero: a complete factory, three layouts shown to the user, waiting on their pick.** User: "i want a better hero section...it should represent a complete factory, the current one is very small...and i dont like it". New art `art/src/canvas-core/heroFactory.ts` (gate, yard and silos, production hall, warehouse and docks, office, QC lab, road; data lines to the office; 12 s loop, gate PASS). Layouts scored: B big on the right, bleeding off the edge 46 (recommended), A panorama under a centred headline 40, C full bleed behind the words 33. Lab on the dev server only: `/?hero=a|b|c` (stills copied from art/out to public/_lab, not committed). Still to do once picked: crop the art's empty foot so the client band stays on a 1366 screen, poster webp, wire into HeroPlant, remove the lab, regenerate og.png.
+- 2026-12-06, **Hero: a complete factory (user picked B of three), live.** Whole factory site drawn in code (`art/src/canvas-core/heroFactory.ts`, 12 s loop, gate PASS), large on the right and bleeding off the edge; height follows short screens so the client band stays on the first screen (checked 1024 to 2560 wide, tablet, phone, reduced motion; axe clean). Old plant art removed; poster webp and og.png regenerated (DECISIONS.md, Hero visual).
 - 2026-12-06, **Footer now navy** (was white): logo on a white tile, brand-sweep hairline, 3 designs scored (DECISIONS.md).
 - 2026-12-06, **Explorer: Construction and real estate live**: every industry now has a flow (DECISIONS.md).
 - 2026-12-06, **Explorer: Chemicals live** (DECISIONS.md).

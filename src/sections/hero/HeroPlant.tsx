@@ -4,9 +4,9 @@ import poster from '../../assets/hero/plant.webp';
 import { hero } from '../../data/home';
 
 /**
- * The hero art: an isometric plant drawn by anidoodle (source art/src/canvas-core/heroPlant.ts, brief in
+ * The hero art: a whole factory site drawn by anidoodle (source art/src/canvas-core/heroFactory.ts, brief in
  * art/brief.md, compiled to plant.gen.js by `npm run hero:art`).
- * One order tote rides the conveyor through every station, each wired to the data core. The same pure
+ * Gate, yard, production hall, warehouse and docks, lab and office, every building wired to the office. The same pure
  * drawPlant(frame) runs here on a transparent canvas over the hero's own background, sized to the device's
  * pixels. Frame 0 is also a prerendered image: it shows before the script runs, without JavaScript, and on its
  * own for visitors who ask for reduced motion. The loop pauses while the hero is off screen or the tab hidden.
