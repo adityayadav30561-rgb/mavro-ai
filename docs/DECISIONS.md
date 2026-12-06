@@ -441,6 +441,9 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   - **Manufacturing** (2026-12-06): parts, assemblies, castings/forgings/moulded, products made to stock; OEMs,
     distributors, buyers abroad; 8 "fix first" answers; 12 steps including inspection on receipt, the shop floor and
     machines and maintenance.
+  - **Distribution** (2026-12-06): FMCG, electricals/hardware/building products, industrial supplies, own brand;
+    distributors, dealers and retailers, institutions, online; 12 steps from new outlets and beat plans to scheme claims
+    settled. "Channel orders" shows only for distributors, dealers or online (`Stage.when` now takes a list).
 
 ## Plan changes (user, 2026-12-05)
 

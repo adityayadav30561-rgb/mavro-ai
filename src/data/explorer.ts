@@ -58,8 +58,8 @@ export interface Stage {
   fixes: string[];
   /** An extra line (and its modules) only when this "How you sell" answer is ticked. */
   extra?: { when: string; text: string; modules: ModuleSlug[] }[];
-  /** The whole stage only when this "How you sell" answer is ticked (export paperwork, for instance). */
-  when?: string;
+  /** The whole stage only when this "How you sell" answer (or one of these) is ticked (export paperwork, for instance). */
+  when?: string | string[];
   /** What this step needs that MAVRO does not do yet: shown as "Coming soon", never as a module (user, 2026-12-05). */
   soon?: Soon[];
 }
@@ -750,8 +750,172 @@ const manufacturing: Flow = {
   },
 };
 
+/*
+ * Distribution (2026-12-06): dealer, distributor and retail networks. Facts from the module pages: territory
+ * assignment of qualified leads (CRM); beat plans, call reporting with location and orders taken in the market (Sales
+ * Force Automation); schemes applied at order entry and claims checked against the bills (Scheme and Rebate); the
+ * distributor order builder, the dealer replenishment planner and the retailer app (portals); one feed for online
+ * orders (E-commerce Integration); scan-confirmed inbound, putaway and pick waves (Warehouse Management); multi-drop
+ * loads, e-way bills and proof of delivery (Transportation Management); vehicle running costs (Fleet Management).
+ */
+const distribution: Flow = {
+  industry: 'Distribution',
+  who: 'a distribution business',
+  steps: [
+    {
+      id: 'make',
+      title: 'What do you distribute?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'fmcg', label: 'FMCG and consumer goods', note: 'Fast-moving, many outlets, batches and expiry', icon: 'cart' },
+        { id: 'durables', label: 'Electricals, hardware or building products', note: 'Through dealers and counters', icon: 'building' },
+        { id: 'industrial', label: 'Industrial supplies and spares', note: 'To plants, contractors and institutions', icon: 'wrench' },
+        { id: 'brand', label: 'Your own brand', note: 'You make it and run the channel', icon: 'layers' },
+      ],
+    },
+    {
+      id: 'sell',
+      title: 'Who buys from you?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'distributors', label: 'Distributors and stockists', note: 'Primary orders by depot', icon: 'distribution' },
+        { id: 'dealers', label: 'Dealers and retailers', note: 'Secondary and counter sales', icon: 'cart' },
+        { id: 'institutions', label: 'Institutions and projects', note: 'Direct orders on credit', icon: 'orders' },
+        { id: 'online', label: 'Marketplaces and your online store', note: 'Orders from online channels', icon: 'link' },
+      ],
+    },
+    {
+      id: 'fix',
+      title: 'What should MAVRO fix first?',
+      hint: 'Pick what slows you down most. We will mark it in your process.',
+      min: 1,
+      choices: [
+        { id: 'field', label: 'Field sales and beat plans', note: 'Every outlet covered, every call on record', icon: 'pin' },
+        { id: 'orders', label: 'Channel orders', note: 'Off phone and email, checked before they come in', icon: 'orders' },
+        { id: 'schemes', label: 'Schemes and claims', note: 'Applied on the order, claims checked before paying', icon: 'scheme' },
+        { id: 'stock', label: 'Stock and warehouses', note: 'Right stock, every bin and batch known', icon: 'warehouse' },
+        { id: 'delivery', label: 'Picking and delivery', note: 'Loads planned, every drop proved', icon: 'transport' },
+        { id: 'payments', label: 'Credit and collections', note: 'Exposure checked, overdue followed up', icon: 'finance' },
+      ],
+    },
+  ],
+  stages: [
+    {
+      id: 'leads',
+      title: 'New outlets and leads',
+      team: 'Sales',
+      text: 'New dealers, retailers and institutional leads are de-duplicated, qualified on credit and GST signals, and assigned by territory.',
+      modules: ['crm'],
+      fixes: ['field'],
+    },
+    {
+      id: 'beat',
+      title: 'Beat plans and market orders',
+      team: 'Field sales',
+      text: 'Reps follow beat plans built from each outlet’s potential, report calls with their location, and take orders in the market for approval.',
+      modules: ['sales-force-automation'],
+      fixes: ['field'],
+    },
+    {
+      id: 'channel',
+      title: 'Channel orders',
+      team: 'Channel partners',
+      text: 'Orders come in from your channel, checked before they reach you.',
+      modules: [],
+      fixes: ['orders'],
+      when: ['distributors', 'dealers', 'online'],
+      extra: [
+        { when: 'distributors', text: 'Distributors order on their portal, with schemes, stock, credit and shelf life checked.', modules: ['distributor-portal'] },
+        { when: 'dealers', text: 'Dealers get suggested orders from their offtake; retailers order on an app.', modules: ['dealer-portal', 'retailer-portal'] },
+        { when: 'online', text: 'Online orders arrive in one feed and go to the nearest warehouse with stock.', modules: ['ecommerce-integration'] },
+      ],
+    },
+    {
+      id: 'order',
+      title: 'Sales order and schemes',
+      team: 'Sales office',
+      text: 'Each order is priced and its schemes applied as it is entered, and the buyer’s credit exposure is checked.',
+      modules: ['order-to-cash', 'scheme-and-rebate'],
+      fixes: ['orders', 'schemes'],
+    },
+    {
+      id: 'buying',
+      title: 'Buying stock',
+      team: 'Purchase',
+      text: 'What is running short becomes a purchase order. The supplier’s bill is matched to the order and the receipt, and a price above the agreed rate is blocked from payment.',
+      modules: ['procure-to-pay', 'vendor-invoice-management'],
+      fixes: ['stock'],
+    },
+    {
+      id: 'inbound',
+      title: 'Received at the warehouse',
+      team: 'Warehouse',
+      text: 'The vehicle is checked at the gate, and the goods are guided from the dock through sampling to a suggested bin, every move confirmed by scan.',
+      modules: ['gate-entry', 'warehouse-management'],
+      fixes: ['stock'],
+    },
+    {
+      id: 'stock',
+      title: 'Stock by batch and bin',
+      team: 'Warehouse',
+      text: 'Stock is held by batch and bin in every warehouse, with reorder and expiry signals, cycle counts, and every write-off approved.',
+      modules: ['inventory-management', 'warehouse-management'],
+      fixes: ['stock'],
+    },
+    {
+      id: 'pick',
+      title: 'Allocation, picking and packing',
+      team: 'Warehouse',
+      text: 'Orders are allocated by batch and shelf life, then picked in waves, packed and staged for dispatch.',
+      modules: ['order-to-cash', 'warehouse-management'],
+      fixes: ['delivery'],
+    },
+    {
+      id: 'delivery',
+      title: 'Delivery',
+      team: 'Logistics',
+      text: 'Orders are combined into multi-drop loads, each vehicle leaves with its e-way bill, and the trip is tracked to proof of delivery. Your own vehicles’ fuel, tolls and repairs add up to their running cost.',
+      modules: ['transportation-management', 'fleet-management', 'gate-entry'],
+      fixes: ['delivery'],
+    },
+    {
+      id: 'invoice',
+      title: 'GST invoice',
+      team: 'Accounts',
+      text: 'The GST invoice is raised from what was dispatched.',
+      modules: ['order-to-cash', 'accounting'],
+      fixes: ['payments'],
+    },
+    {
+      id: 'collections',
+      title: 'Collections',
+      team: 'Accounts',
+      text: 'Payments are matched to invoices, and overdue amounts are followed up by how late they are.',
+      modules: ['order-to-cash', 'accounting'],
+      fixes: ['payments'],
+    },
+    {
+      id: 'claims',
+      title: 'Scheme claims settled',
+      team: 'Trade marketing and accounts',
+      text: 'Scheme, expiry, damage and rate-difference claims are checked against the scheme and the bills behind them before a credit note is issued.',
+      modules: ['scheme-and-rebate'],
+      fixes: ['schemes'],
+      extra: [
+        { when: 'distributors', text: 'Distributors raise their claims on their portal.', modules: ['distributor-portal'] },
+        { when: 'dealers', text: 'Dealer claims for retailer schemes are checked against the retailer bills.', modules: ['dealer-portal'] },
+      ],
+    },
+  ],
+  underneath: ['accounting', 'hrms-and-payroll', 'data-analytics'],
+  words: {},
+};
+
 export const flows: Record<string, Flow> = {
   manufacturing,
+  distribution,
   'printing-packaging': printing,
   'agriculture-plantation': agriculture,
   'copper-metals': copper,
@@ -810,7 +974,7 @@ export function resolve(flow: Flow, answers: Answers) {
     return filled.charAt(0).toUpperCase() + filled.slice(1);
   };
 
-  const shown = flow.stages.filter((stage) => !stage.when || answers.sell.includes(stage.when));
+  const shown = flow.stages.filter((stage) => !stage.when || [stage.when].flat().some((w) => answers.sell.includes(w)));
   const stages: ResultStage[] = shown.map((stage, i) => {
     const extras = (stage.extra ?? []).filter((e) => answers.sell.includes(e.when));
     const slugs = [...new Set([...stage.modules, ...extras.flatMap((e) => e.modules)])];
