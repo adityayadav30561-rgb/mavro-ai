@@ -461,6 +461,9 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   - **Textiles and apparel** (2026-12-06): yarn, fabric, garments, home textiles; brands and mills, wholesalers, own
     brand online, buyers abroad; 12 steps including job work (job-work challans under GST Rule 45 and ITC-04 data, a
     Warehouse Management fact) and contract workers (the two contract labour portals).
+  - **Food and beverage** (2026-12-06): packaged foods, dairy and frozen, beverages, ingredients; distributors, online,
+    hotels and food makers, buyers abroad; 12 steps with quarantine, QC release, expiry, FEFO picking with each
+    customer's minimum shelf life, Legal Metrology checks at packing, claims (distributors only) and complaints.
 
 ## Plan changes (user, 2026-12-05)
 

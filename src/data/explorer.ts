@@ -1715,6 +1715,175 @@ const textiles: Flow = {
   },
 };
 
+/*
+ * Food and beverage (2026-12-06): processed and packaged foods, dairy and frozen, beverages, ingredients. Facts from
+ * the module pages: pricing, schemes and credit checked at order entry, FEFO and each customer's minimum shelf life at
+ * allocation (Order to Cash, Warehouse Management); distributor orders checked for schemes, stock, credit and shelf
+ * life (Distributor Portal); quarantine until QA release, cold-store capacity, Legal Metrology checks at packing
+ * (Warehouse Management); near-expiry alerts (Inventory Management); QC release queue (Production Management); cold
+ * chain monitored on every shipment (Transportation Management); scheme, expiry and damage claims (Scheme and Rebate);
+ * complaints traced to the lot (Customer Service).
+ */
+const food: Flow = {
+  industry: 'Food and beverage',
+  who: 'a food or beverage business',
+  steps: [
+    {
+      id: 'make',
+      title: 'What do you make?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'packaged', label: 'Packaged and processed foods', note: 'Snacks, staples and ready to eat', icon: 'cart' },
+        { id: 'dairy', label: 'Dairy and frozen foods', note: 'Kept cold from plant to shelf', icon: 'shield' },
+        { id: 'beverages', label: 'Beverages', note: 'Bottled, canned or packed', icon: 'cup' },
+        { id: 'ingredients', label: 'Ingredients', note: 'Sold to other food makers', icon: 'leaf' },
+      ],
+    },
+    {
+      id: 'sell',
+      title: 'Who do you sell to?',
+      hint: 'Tick all that apply.',
+      min: 1,
+      choices: [
+        { id: 'distributors', label: 'Distributors and stockists', note: 'Primary orders with schemes', icon: 'distribution' },
+        { id: 'online', label: 'Marketplaces and quick commerce', note: 'Orders from online platforms', icon: 'link' },
+        { id: 'institutions', label: 'Hotels, caterers and food makers', note: 'Orders on contract rates', icon: 'building' },
+        { id: 'export', label: 'Buyers abroad', note: 'Export orders', icon: 'route' },
+      ],
+    },
+    {
+      id: 'fix',
+      title: 'What should MAVRO fix first?',
+      hint: 'Pick what slows you down most. We will mark it in your process.',
+      min: 1,
+      choices: [
+        { id: 'orders', label: 'Orders and schemes', note: 'Checked before they are accepted', icon: 'orders' },
+        { id: 'buying', label: 'Buying ingredients', note: 'Agreed prices, bills matched', icon: 'procurement' },
+        { id: 'batch', label: 'Batches and yields', note: 'Planned on real capacity', icon: 'production' },
+        { id: 'quality', label: 'Quality and complaints', note: 'Released before it moves, traced after', icon: 'quality' },
+        { id: 'expiry', label: 'Expiry and shelf life', note: 'Short-dated stock caught before it ships', icon: 'calendar' },
+        { id: 'dispatch', label: 'Dispatch and cold chain', note: 'Every load tracked to delivery', icon: 'transport' },
+        { id: 'payments', label: 'Invoices, claims and collections', note: 'Claims checked, paid on time', icon: 'finance' },
+      ],
+    },
+  ],
+  stages: [
+    {
+      id: 'orders',
+      title: 'Orders and schemes',
+      team: 'Sales',
+      text: 'Each order is checked for pricing, schemes and credit as it is entered.',
+      modules: ['order-to-cash'],
+      fixes: ['orders'],
+      extra: [
+        { when: 'distributors', text: 'Distributors order on their portal, with schemes, stock, credit and shelf life checked; reps take orders on their beats.', modules: ['distributor-portal', 'sales-force-automation'] },
+        { when: 'online', text: 'Online orders arrive in one feed and go to the nearest warehouse with stock.', modules: ['ecommerce-integration'] },
+      ],
+    },
+    {
+      id: 'plan',
+      title: 'Production plan',
+      team: 'Planning',
+      text: 'Orders go on a master schedule and a line plan with changeovers counted, and MRP turns shortages into purchase proposals.',
+      modules: ['ppds'],
+      fixes: ['batch'],
+    },
+    {
+      id: 'buying',
+      title: 'Ingredients and packing',
+      team: 'Purchase',
+      text: 'Ingredients and packing material are ordered from the proposals, and each bill is matched to the order and the receipt.',
+      modules: ['procure-to-pay', 'vendor-invoice-management', 'vendor-portal'],
+      fixes: ['buying'],
+    },
+    {
+      id: 'receive',
+      title: 'Received and quarantined',
+      team: 'Stores and quality',
+      text: 'Deliveries are checked at the gate, sampled and held in quarantine until quality releases them.',
+      modules: ['gate-entry', 'warehouse-management', 'production-management'],
+      fixes: ['quality'],
+    },
+    {
+      id: 'batch',
+      title: 'Batch production',
+      team: 'Production',
+      text: '{process} run as batches, with material issued by lot and yields recorded against the bill of materials.',
+      modules: ['production-management', 'shop-floor-control'],
+      fixes: ['batch'],
+    },
+    {
+      id: 'qc',
+      title: 'QC release',
+      team: 'Quality',
+      text: 'Each batch waits in the release queue, and none moves to stock until it passes.',
+      modules: ['production-management'],
+      fixes: ['quality'],
+    },
+    {
+      id: 'stock',
+      title: 'Stock and expiry',
+      team: 'Warehouse',
+      text: 'Stock is held by batch and bin with near-expiry alerts, and cold-store space is known before the next lot arrives.',
+      modules: ['warehouse-management', 'inventory-management'],
+      fixes: ['expiry'],
+    },
+    {
+      id: 'pick',
+      title: 'Picking by expiry',
+      team: 'Warehouse',
+      text: 'Lines are picked first-expiry-first-out with each customer’s minimum shelf life applied, and Legal Metrology checks are made at packing.',
+      modules: ['warehouse-management', 'order-to-cash'],
+      fixes: ['expiry'],
+    },
+    {
+      id: 'dispatch',
+      title: 'Dispatch',
+      team: 'Logistics',
+      text: 'Loads leave with their e-way bills and are tracked to proof of delivery.',
+      modules: ['transportation-management', 'gate-entry'],
+      fixes: ['dispatch'],
+      extra: [{ when: 'dairy', text: 'Chilled and frozen loads are watched for temperature on every trip.', modules: ['fleet-management'] }],
+    },
+    {
+      id: 'invoice',
+      title: 'Invoice and collections',
+      team: 'Accounts',
+      text: 'The invoice is raised with its e-invoice, payments are matched, and overdue amounts are followed up.',
+      modules: ['order-to-cash', 'accounting'],
+      fixes: ['payments'],
+      extra: [{ when: 'export', text: 'Export orders are invoiced in the buyer’s currency.', modules: [] }],
+    },
+    {
+      id: 'claims',
+      title: 'Scheme and expiry claims',
+      team: 'Sales and accounts',
+      text: 'Scheme, expiry and damage claims are checked against the scheme and the bills behind them before a credit note is issued.',
+      modules: ['scheme-and-rebate', 'distributor-portal'],
+      fixes: ['payments'],
+      when: 'distributors',
+    },
+    {
+      id: 'complaints',
+      title: 'Complaints',
+      team: 'Quality and service',
+      text: 'Complaints are traced to the batch behind them and answered within a deadline.',
+      modules: ['customer-service'],
+      fixes: ['quality'],
+    },
+  ],
+  underneath: ['accounting', 'hrms-and-payroll', 'data-analytics'],
+  words: {
+    process: {
+      packaged: 'Cooking, processing and packing',
+      dairy: 'Processing, chilling and freezing',
+      beverages: 'Blending, bottling and packing',
+      ingredients: 'Cleaning, milling and blending',
+    },
+  },
+};
+
 export const flows: Record<string, Flow> = {
   manufacturing,
   distribution,
@@ -1723,6 +1892,7 @@ export const flows: Record<string, Flow> = {
   'retail-ecommerce': retail,
   logistics,
   'textiles-apparel': textiles,
+  'food-beverage': food,
   'printing-packaging': printing,
   'agriculture-plantation': agriculture,
   'copper-metals': copper,
