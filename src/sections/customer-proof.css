@@ -1,26 +1,14 @@
-/* Customer stories: a dark band of three case cards, each led by its result. */
-.proof {
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.proof__glow {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(40% 50% at 15% 85%, rgb(122 54 251 / 0.24), transparent 70%),
-    radial-gradient(35% 45% at 85% 15%, rgb(3 200 253 / 0.14), transparent 70%),
-    radial-gradient(50% 50% at 50% 60%, rgb(10 72 253 / 0.16), transparent 70%);
-}
-
-/* The marker on the dark band: brighter, so it reads against navy. */
-.proof .mark {
-  background-image: linear-gradient(90deg, rgb(122 54 251 / 0.75), rgb(10 72 253 / 0.7) 50%, rgb(3 200 253 / 0.75));
-}
-
-.proof__more {
-  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
-  text-align: center;
-}
+/* Customer stories (sections/CustomerProof.tsx): three results as the leading figures. */
+.proof { overflow: hidden; isolation: isolate; }
+.proof__glow { position: absolute; inset: 0; z-index: -1; background: radial-gradient(40% 60% at 20% 80%, rgb(122 54 251 / .22), transparent 70%), radial-gradient(40% 60% at 85% 20%, rgb(3 200 253 / .14), transparent 70%); }
+.proof__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.proof__list li { display: grid; align-content: start; gap: .375rem; padding: .5rem 2rem 0; border-left: 1px solid var(--night-line); }
+.proof__list li:first-child { padding-left: 0; border-left: 0; }
+.proof__before { display: flex; align-items: center; gap: .5rem; font-size: 1.125rem; font-weight: 650; color: var(--night-ink-3); --icon-accent: var(--cyan); }
+.proof__after { font-size: clamp(3.25rem, 2rem + 4vw, 5.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: .95; background: linear-gradient(100deg, #b69bff, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.proof__label { font-size: 1rem; font-weight: 650; color: var(--night-ink); margin-bottom: 1.25rem; }
+.proof__list h3 { padding-top: 1.25rem; border-top: 1px solid var(--night-line); font-size: 1.0625rem; font-weight: 740; color: var(--night-ink); }
+.proof__who { font-size: .8125rem; color: var(--night-ink-3); }
+.proof__built { font-size: .875rem; line-height: 1.55; color: var(--night-ink-2); }
+.proof__more { margin-top: 2.5rem; text-align: center; }
+@media (max-width: 1023px) { .proof__list { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } .proof__list li { padding: 0; border-left: 0; } }
