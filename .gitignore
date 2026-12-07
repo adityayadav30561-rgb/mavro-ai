@@ -27,3 +27,4 @@ art/src/canvas-core/*
 !art/src/hosts/
 art/src/hosts/*
 !art/src/hosts/page-heroFactory.ts
+shots-review/
