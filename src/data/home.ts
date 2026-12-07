@@ -100,6 +100,14 @@ export const workflow = {
   title: 'One workflow.',
   titleSoft: 'Connected from start to finish.',
   caption: 'Sample order SO-24817 · Kestrel Pumps · 1,200 impeller housings',
+  /** On the order document: what each step adds to the order (same order as steps), and its stamp once posted. */
+  fields: ['Sales order', 'Stock reserved', 'Work order', 'Lot released', 'Gate pass', 'Delivery', 'Invoice'],
+  stamp: 'Posted',
+  sample: 'Sample order · illustrative',
+  record: {
+    title: 'One shared record.',
+    body: 'Every step reads from and writes to the same order, so sales, stores, the plant, quality, transport and finance see the same facts.',
+  },
   steps: [
     { module: 'Order to Cash', icon: 'orders', title: 'Order created', doc: 'SO-24817', body: 'The sales order is raised and checked against the customer credit limit.' },
     { module: 'Inventory', icon: 'inventory', title: 'Stock allocated', doc: '310 reserved', body: 'Free stock is reserved by batch; the balance goes to production.' },
