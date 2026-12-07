@@ -27,17 +27,17 @@ large-monitor sizes. The project is on GitHub (public, by the user's choice): ht
 | # | Section | Anchor | State |
 |---|---|---|---|
 | 1 | Hero: headline, lead, proof points, CTAs, the code-drawn factory site (anidoodle), client logo band | `#top` | Done (art 2026-12-06) |
-| 2 | Showcase: product screenshots as five teams see them (tabs left, screen right) | `#product` | Phase 2 redesign next |
-| 3 | Connect: ERP Connect as a dark band: SAP/Oracle/Tally/legacy via the MAVRO Database, "no direct ERP access", five benefits, link to /erp-connect | `#connect` | Phase 2 |
-| 4 | Explore: Base / Portals / Premium as package tabs; featured modules in a rail beside a panel; `#modules`, `#portals`, `#premium` land here | `#explore` | Phase 2 |
-| 5 | Workflow: order to cash across seven modules | `#workflow` | Phase 2 |
-| 6 | Industries: featured industries as tabs; panel with points, the order flow and module chips | `#industries` | Phase 2 |
-| 7 | Implementation: live in 25–30 days, timeline and phases, link to /implementation | `#implementation` | Phase 2 |
-| 8 | CustomerProof: three anonymised stories, dark band | `#stories` | Phase 2 |
-| 9 | FAQ: 15 questions, mirrored in FAQPage structured data | `#faq` | Phase 2 |
-| 10 | Demo: navy panel with pitch, direct contact and the demo form | `#demo` | Phase 2 |
+| 2 | Showcase, "Deck": five teams listed beside a deck of stacked screens; tours every 7 s in view, pause button | `#product` | Done (2026-12-07) |
+| 3 | Connect, "Circuit": dark band; the ERPs converge on the MAVRO Database, then the App and its users, the blocked direct path; five benefits; phones get a vertical flow (`sections/connect/Stack.tsx`) | `#connect` | Done |
+| 4 | Explore, "Platform map": the isometric plates as package tabs beside module cards; `#modules`, `#portals`, `#premium` land here | `#explore` | Done |
+| 5 | Workflow, "One document": order SO-24817 fills in step by step beside the step list | `#workflow` | Done |
+| 6 | Industries, "Lens": one order track whose configured middle changes per industry chip | `#industries` | Done |
+| 7 | Implementation, "Countdown": the 30-day ring beside the four phases | `#implementation` | Done |
+| 8 | CustomerProof, "Results": three results as large before/after figures, dark band | `#stories` | Done |
+| 9 | FAQ, "Reader": 16 numbered questions beside the open answer; `#faq-<question>` opens one; FAQPage data unchanged | `#faq` | Done |
+| 10 | Demo, "Open page" (blocks/DemoPanel, also on /contact): light; pitch beside the form on a paper card | `#demo` | Done |
 
-PlatformIntro and WhyMavro were cut on 2026-12-07 (DECISIONS.md, Homepage redesign).
+PlatformIntro and WhyMavro were cut on 2026-12-07; every section was then chosen from three designs, scores in DECISIONS.md (Homepage redesign). Neighbouring headlines differ in treatment. The dev-only design lab (`/_lab?s=<section>`, `src/lab/`, never built) stays for future three-design rounds.
 
 Header (Phase 3): logo, Platform ▾ (branched mega menu), Solutions ▾, Customers, Resources ▾, Company ▾, Request a
 demo. Links come from `src/data/nav.ts` and go to real pages as routes are added (`src/links.ts`); until then they
@@ -45,6 +45,7 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-07, **Homepage redesign (DES-19), phase 2: three designs per section.** All nine sections below the hero redesigned, each from three scored candidates (winners: Showcase Deck 47, Connect Circuit 47, Explore Platform map 46, Workflow One document 47, Industries Lens 47, Implementation Countdown 45, Stories Results 46, FAQ Reader 45, Demo Open page 47). The Demo is now light (also on /contact). 10.4 screens at 1366; no horizontal scroll at 1366, 1024 or 390; axe 0 violations on / and /contact at both widths; build (115 pages) and link check pass.
 - 2026-12-07, **Homepage redesign (DES-19), phase 1: content cut.** 12 sections to 10 (Platform intro and Why MAVRO cut as repeats), redundant ledes, small labels and both mid-page CTA bars removed, Implementation's support strip removed; 13.9 screens to 11.3 at 1366, no horizontal scroll at 390, build and link check pass. Next: phase 2, three designs per section, scored, starting with Showcase (DECISIONS.md, Homepage redesign).
 - 2026-12-06, **Hero: a complete factory (user picked B of three), live.** Whole factory site drawn in code (`art/src/canvas-core/heroFactory.ts`, 12 s loop, gate PASS), large on the right and bleeding off the edge; height follows short screens so the client band stays on the first screen (checked 1024 to 2560 wide, tablet, phone, reduced motion; axe clean). Old plant art removed; poster webp and og.png regenerated (DECISIONS.md, Hero visual).
 - 2026-12-06, **Footer now navy** (was white): logo on a white tile, brand-sweep hairline, 3 designs scored (DECISIONS.md).

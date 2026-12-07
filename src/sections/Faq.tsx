@@ -33,7 +33,7 @@ export function Faq() {
   return (
     <section id="faq" className="section section--paper hfaq" aria-labelledby="faq-title">
       <div className="page">
-        <SectionHead id="faq-title" title={faq.title} rest={faq.titleGrad} treatment="grad" />
+        <SectionHead id="faq-title" title={faq.title} rest={faq.titleGrad} treatment="mark" />
         <div className="hfaq__grid">
           {items.map((it, i) => (
             <div key={it.q} className="hfaq__row" id={faqSlug(it.q)}>

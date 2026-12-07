@@ -48,7 +48,7 @@ export function Workflow() {
     <section id="workflow" className="section section--paper flow" aria-labelledby="flow-title">
       <div className="page flow__grid">
         <div className="flow__left">
-          <h2 id="flow-title" className="h2" data-reveal>{workflow.title} <span className="soft">{workflow.titleSoft}</span></h2>
+          <h2 id="flow-title" className="h2" data-reveal>{workflow.title} <span className="grad-text">{workflow.titleSoft}</span></h2>
           <div className="flow__doc" ref={doc} data-reveal role="group" aria-label={`The order after ${at + 1} of ${steps.length} steps`}>
             <div className="flow__doc-head">
               <span className="flow__doc-icon"><Icon name="orders" size={18} /></span>

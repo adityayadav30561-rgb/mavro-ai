@@ -775,7 +775,8 @@ export const clients: { name: string; file: string }[] = [
 
 /** The demo request section (#demo) that closes the page: the pitch on the left, the form on the right. */
 export const demo = {
-  title: 'See MAVRO with your own process.',
+  title: 'See MAVRO with',
+  titleGrad: 'your own process.',
   lead: 'A walkthrough built around your documents, your approvals and the system you run today.',
   expect: [
     { icon: 'workflow', title: 'Your process, not a generic tour', body: 'Tell us how you sell, buy and make, and the demo follows your flow.' },

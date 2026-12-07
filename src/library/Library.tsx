@@ -395,7 +395,7 @@ export function Page() {
         <Entry name="DataTable" file="blocks/ComparisonTable.tsx" use="Implementation (risks)">
           <DataTable caption={risks.caption} columns={risks.columns} rows={risks.rows} />
         </Entry>
-        <Entry name="DemoPanel" file="blocks/DemoPanel.tsx" use="Homepage close, Contact (the demo form, #demo)">
+        <Entry name="DemoPanel" file="blocks/DemoPanel.tsx" use="Homepage close, Contact (the demo form, #demo); light, the pitch beside the form card">
           <DemoPanel />
         </Entry>
         <Entry name="StoryFeature" file="blocks/StoryFeature.tsx" use="Customers (stories in full)">
