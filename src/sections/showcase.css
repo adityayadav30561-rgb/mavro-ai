@@ -1,73 +1,58 @@
-/* Product showcase (sections/Showcase.tsx): the team list beside a deck of screens. */
+/* Showcase (sections/Showcase.tsx): centred team tabs over one wide framed screen, the caption on its corner. */
 .show { overflow: clip; }
-.show__grid { display: grid; grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr); gap: clamp(2rem, 4vw, 4.5rem); align-items: center; }
-.show__side { display: grid; gap: 1.75rem; align-content: center; }
-.show__list { display: grid; border-top: 1px solid var(--line-2); }
-.show__item {
-  position: relative; display: flex; gap: .875rem; align-items: flex-start; width: 100%;
-  padding: .875rem .25rem; border-bottom: 1px solid var(--line-2); text-align: left; color: var(--ink-3);
-  transition: color var(--d-2) ease;
+.show .head { margin-bottom: 1.5rem; }
+.show__tabs {
+  display: flex; width: max-content; max-width: 100%; margin: 0 auto 2rem; padding: .3125rem; gap: .25rem;
+  border-radius: var(--r-pill); background: var(--white); box-shadow: var(--shadow-2);
+  overflow-x: auto; scrollbar-width: none;
 }
-.show__item:hover { color: var(--ink); }
-.show__item:focus-visible { outline-offset: -2px; }
-.show__icon {
-  display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: .625rem;
-  background: var(--white); box-shadow: var(--shadow-1); color: var(--ink-3);
-  transition: background var(--d-2) ease, color var(--d-2) ease;
+.show__tab {
+  flex: none; height: 2.5rem; padding-inline: 1.125rem; border-radius: var(--r-pill);
+  font-size: .9375rem; font-weight: 650; color: var(--ink-2);
+  transition: background-color var(--d-2) ease, color var(--d-2) ease;
 }
-.show__item[aria-selected='true'] .show__icon { background: var(--grad-brand); color: #fff; --icon-accent: #fff; --icon-soft: rgb(255 255 255 / 0.3); box-shadow: none; }
-.show__text { display: grid; gap: .125rem; padding-top: .3125rem; }
-.show__team { font-size: var(--t-label); font-weight: 700; color: var(--ink-3); }
-.show__title { font-size: 1.0625rem; font-weight: 720; letter-spacing: -0.01em; line-height: 1.3; }
-.show__item[aria-selected='true'] .show__title { color: var(--ink); }
-.show__body {
-  display: grid; grid-template-rows: 0fr; overflow: hidden; font-size: .875rem; line-height: 1.5; color: var(--fg-2);
-  opacity: 0; transition: grid-template-rows 500ms var(--ease), opacity 400ms ease, margin 500ms var(--ease);
-  max-height: 0;
+.show__tab:hover { color: var(--ink); background: var(--paper); }
+.show__tab[aria-selected='true'] { background: var(--ink); color: #fff; }
+.show__tab:focus-visible { outline-offset: -2px; }
+.show__stage { position: relative; max-width: min(66rem, (100vh - 14rem) * 1.42); margin-inline: auto; perspective: 120rem; }
+.show__stage::before {
+  content: ''; position: absolute; inset: 8% -4% -10%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(10 72 253 / 0.2), rgb(122 54 251 / 0.08) 60%, transparent);
+  filter: blur(1.5rem);
 }
-.show__item[aria-selected='true'] .show__body { opacity: 1; max-height: 6rem; margin-top: .25rem; }
-.show__progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--grad-brand); transform: scaleX(0); transform-origin: 0 50%; }
-.show__item[aria-selected='true'] .show__progress { transform: scaleX(1); }
-.show__item[data-run] .show__progress { animation: show-run var(--step) linear both; }
-@keyframes show-run { from { transform: scaleX(0); } }
-.show__pause {
-  justify-self: start; display: inline-flex; gap: .5rem; align-items: center; height: 2rem; padding-inline: .75rem;
-  border-radius: var(--r-pill); font-size: var(--t-label); font-weight: 650; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2);
+.show__frame {
+  position: relative; overflow: hidden; border-radius: var(--r-3); background: var(--white);
+  box-shadow: var(--shadow-float); transform-origin: 50% 100%;
+  transition: transform 1.4s var(--ease), opacity 1s var(--ease);
 }
-.show__pause:hover { color: var(--ink); background: var(--white); }
-.show__deck { position: relative; display: grid; padding-top: 2.5rem; width: min(100%, (100vh - 10rem) * 1.5); justify-self: end; }
-.show__deck::before {
-  content: ''; position: absolute; inset: 15% 5% -5%; border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(10 72 253 / 0.22), rgb(122 54 251 / 0.08) 60%, transparent); filter: blur(1.25rem);
+.js .show__stage:not([data-in]) .show__frame { transform: rotateX(18deg) translateY(2rem) scale(0.92); opacity: .4; }
+.show__bar {
+  display: flex; align-items: center; gap: .375rem; height: 2.125rem; padding-inline: .875rem;
+  border-bottom: 1px solid var(--line); background: var(--paper);
 }
-.show__card {
-  grid-area: 1 / 1; position: relative; z-index: calc(10 - var(--d)); border-radius: var(--r-3); overflow: hidden;
-  background: var(--white); box-shadow: var(--shadow-float);
-  transform: translateY(calc(var(--d) * -0.875rem)) scale(calc(1 - var(--d) * 0.05));
-  transform-origin: 50% 0; opacity: calc(1 - var(--d) * 0.22);
-  transition: transform 700ms var(--ease), opacity 500ms ease;
+.show__bar i { width: .5625rem; height: .5625rem; border-radius: 50%; background: var(--line-2); }
+.show__bar span { margin-left: .75rem; font-size: .75rem; color: var(--fg-3); }
+.show__screen { display: block; width: 100%; animation: show-in 600ms var(--ease) both; }
+@keyframes show-in { from { opacity: .35; } }
+.show__cap {
+  position: absolute; left: -2.5rem; bottom: 2.5rem; z-index: 2; display: grid; gap: .25rem;
+  width: min(22rem, 46%); padding: 1.125rem 1.25rem; border-radius: var(--r-3);
+  background: rgb(255 255 255 / 0.92); -webkit-backdrop-filter: blur(.75rem); backdrop-filter: blur(.75rem);
+  box-shadow: var(--shadow-float); font-size: .875rem; line-height: 1.5; color: var(--fg-2);
+  animation: show-cap 600ms var(--ease) both;
 }
-.show__card[data-far] { opacity: 0; }
-.show__screen { display: block; width: 100%; }
-.show__note { grid-area: 2 / 1; margin-top: 1.25rem; text-align: center; font-size: var(--t-label); color: var(--fg-3); }
-.js .show__deck:not([data-in]) .show__card { transform: translateY(3rem) scale(0.94); opacity: 0; }
-@media (max-width: 1023px) {
-  .show__grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  /* The side column dissolves so the deck sits between the heading and the list. */
-  .show__side { display: contents; }
-  .show__side > .h2 { order: 1; }
-  .show__deck { order: 2; }
-  .show__list { order: 3; }
-  .show__pause { order: 4; }
-  .show__deck { width: 100%; padding-top: 1.75rem; }
-}
+.show__cap::before { content: ''; position: absolute; left: 0; top: 1.125rem; bottom: 1.125rem; width: 3px; border-radius: 3px; background: var(--grad-brand); }
+.show__cap b { font-size: 1.0625rem; font-weight: 760; letter-spacing: -0.01em; color: var(--ink); }
+@keyframes show-cap { from { opacity: 0; transform: translateY(.75rem); } }
+.show__note { margin-top: 1.25rem; text-align: center; font-size: var(--t-label); color: var(--fg-3); }
+@media (max-width: 1180px) { .show__cap { left: 1rem; } }
 @media (max-width: 767px) {
-  .show__item:not([aria-selected='true']) .show__title { display: none; }
-  .show__item { padding-block: .625rem; align-items: center; }
-  .show__item[aria-selected='true'] { align-items: flex-start; }
-  .show__item:not([aria-selected='true']) .show__text { padding-top: 0; }
+  .show__tabs { width: auto; flex-wrap: wrap; justify-content: center; margin-inline: 0; padding: 0; overflow: visible; border-radius: 0; background: none; box-shadow: none; }
+  .show__tab { height: 2.375rem; padding-inline: 1rem; background: var(--white); box-shadow: var(--shadow-1); }
+  .show__cap { position: relative; left: 0; bottom: 0; width: auto; margin: -1.5rem .75rem 0; }
+  .show__bar span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .show__card, .show__body { transition: none; }
-  .js .show__deck:not([data-in]) .show__card { transform: translateY(calc(var(--d) * -0.875rem)) scale(calc(1 - var(--d) * 0.05)); opacity: calc(1 - var(--d) * 0.22); }
+  .show__frame, .show__screen, .show__cap { transition: none; animation: none; }
+  .js .show__stage:not([data-in]) .show__frame { transform: none; opacity: 1; }
 }

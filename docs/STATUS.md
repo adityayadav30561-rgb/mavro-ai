@@ -27,7 +27,7 @@ large-monitor sizes. The project is on GitHub (public, by the user's choice): ht
 | # | Section | Anchor | State |
 |---|---|---|---|
 | 1 | Hero: headline, lead, proof points, CTAs, the code-drawn factory site (anidoodle), client logo band | `#top` | Done (art 2026-12-06) |
-| 2 | Showcase, "Deck": five teams listed beside a deck of stacked screens; tours every 7 s in view, pause button | `#product` | Done (2026-12-07) |
+| 2 | Showcase, "Theatre" (user's pick): centred team tabs over one wide framed screen, the caption card on its corner | `#product` | Done (2026-12-07) |
 | 3 | Connect, "Circuit": dark band; the ERPs converge on the MAVRO Database, then the App and its users, the blocked direct path; five benefits; phones get a vertical flow (`sections/connect/Stack.tsx`) | `#connect` | Done |
 | 4 | Explore, "Platform map": the isometric plates as package tabs beside module cards; `#modules`, `#portals`, `#premium` land here | `#explore` | Done |
 | 5 | Workflow, "One document": order SO-24817 fills in step by step beside the step list | `#workflow` | Done |
@@ -45,6 +45,7 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-07, **Showcase switched to Theatre** at the user's choice (they reviewed all three designs; Deck had scored highest). Tabs wrap on phones; checked at 1366, 1024, 390 and 360, axe clean, build passes. Lesson: show the user the three candidates before integrating when they ask to choose.
 - 2026-12-07, **Homepage redesign (DES-19), phase 2: three designs per section.** All nine sections below the hero redesigned, each from three scored candidates (winners: Showcase Deck 47, Connect Circuit 47, Explore Platform map 46, Workflow One document 47, Industries Lens 47, Implementation Countdown 45, Stories Results 46, FAQ Reader 45, Demo Open page 47). The Demo is now light (also on /contact). 10.4 screens at 1366; no horizontal scroll at 1366, 1024 or 390; axe 0 violations on / and /contact at both widths; build (115 pages) and link check pass.
 - 2026-12-07, **Homepage redesign (DES-19), phase 1: content cut.** 12 sections to 10 (Platform intro and Why MAVRO cut as repeats), redundant ledes, small labels and both mid-page CTA bars removed, Implementation's support strip removed; 13.9 screens to 11.3 at 1366, no horizontal scroll at 390, build and link check pass. Next: phase 2, three designs per section, scored, starting with Showcase (DECISIONS.md, Homepage redesign).
 - 2026-12-06, **Hero: a complete factory (user picked B of three), live.** Whole factory site drawn in code (`art/src/canvas-core/heroFactory.ts`, 12 s loop, gate PASS), large on the right and bleeding off the edge; height follows short screens so the client band stays on the first screen (checked 1024 to 2560 wide, tablet, phone, reduced motion; axe clean). Old plant art removed; poster webp and og.png regenerated (DECISIONS.md, Hero visual).
