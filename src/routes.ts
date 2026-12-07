@@ -425,6 +425,15 @@ const libraryRoute: Route = {
   inSitemap: false,
 };
 
+const labRoute: Route = {
+  path: '/_lab',
+  page: 'Lab',
+  title: 'Design lab | MAVRO',
+  description: 'Candidate section designs (development only).',
+  crumbs: [{ name: 'Design lab', path: '/_lab' }],
+  inSitemap: false,
+};
+
 export const routes: Route[] = [
   home,
   ...platformRoutes,
@@ -437,7 +446,7 @@ export const routes: Route[] = [
   ...moduleRoutes,
   exploreRoute,
   // Dev only: the section library (src/library/). Absent from production builds, so never prerendered or served.
-  ...(import.meta.env.DEV ? [libraryRoute] : []),
+  ...(import.meta.env.DEV ? [libraryRoute, labRoute] : []),
   notFoundRoute,
 ];
 
@@ -454,6 +463,7 @@ const pages = import.meta.glob<PageModule>('./pages/*.tsx');
 export function loadPage(route: Route): Promise<PageModule> {
   // The library's samples read Order to Cash's content when the module loads, so that content comes first.
   if (import.meta.env.DEV && route.page === 'Library') return loadContent(['order-to-cash']).then(() => import('./library/Library'));
+  if (import.meta.env.DEV && route.page === 'Lab') return import('./lab/Lab');
   const load = pages[`./pages/${route.page}.tsx`];
   if (!load) throw new Error(`routes: no page module src/pages/${route.page}.tsx for ${route.path}`);
   return load();

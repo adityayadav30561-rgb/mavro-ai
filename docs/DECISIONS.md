@@ -514,3 +514,10 @@ and you will choose the best."
   the Connect diagram's column names.
 
 **Phase 2, design:** each kept section gets three strong designs, scored, the best kept (scores below as they land).
+
+Scores (clarity x3, fits the site x2, phones x2, motion x1, accessibility x1, every case x1; out of 50). Designs
+are built in the dev-only lab (`/_lab?s=<section>`, src/lab/) and the losers deleted.
+
+| Section | Winner | Runners-up |
+|---|---|---|
+| Showcase | **Deck 47**: the five teams as a list, each with its one-line promise, the selected one opened; screens stacked as a deck; tours itself while on screen (progress line, pause button, stops once the visitor picks; none with reduced motion); fits one laptop screen; on phones the deck comes first | Bleed 43 (screen runs off the right edge, dock of teams over it; crops the screen), Theatre 41 (centred tabs, wide framed screen, caption over the screen; caption hides data) |
