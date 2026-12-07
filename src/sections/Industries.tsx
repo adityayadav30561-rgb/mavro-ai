@@ -54,7 +54,7 @@ export function Industries() {
   const ind = list[active];
   const mid = middleOf(ind);
   return (
-    <section id="industries" className="section ind" aria-labelledby="ind-title">
+    <section id="industries" className="section section--paper ind" aria-labelledby="ind-title">
       {list.map((item) => (
         <span key={item.slug} id={`industry-${item.slug}`} className="ind__anchor" aria-hidden="true" />
       ))}

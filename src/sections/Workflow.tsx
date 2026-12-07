@@ -11,7 +11,7 @@ import './workflow.css';
 export function Workflow() {
   const steps = workflow.steps;
   return (
-    <section id="workflow" className="section section--paper flow" aria-labelledby="flow-title">
+    <section id="workflow" className="section section--cont flow" aria-labelledby="flow-title">
       <div className="page">
         <header className="head head--center" data-reveal>
           <h2 id="flow-title" className="h2">{workflow.title} <span className="grad-text">{workflow.titleSoft}</span></h2>

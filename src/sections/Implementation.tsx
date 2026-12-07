@@ -17,7 +17,7 @@ const flag = (d: number) => plan.milestones.find((m) => m.day === d || (m.day > 
 export function Implementation() {
   const days = Array.from({ length: 30 }, (_, i) => i + 1);
   return (
-    <section id="implementation" className="section section--paper impl" aria-labelledby="impl-title">
+    <section id="implementation" className="section section--paper section--cont impl" aria-labelledby="impl-title">
       <div className="page impl__grid">
         <div className="impl__side">
           <h2 id="impl-title" className="h2" data-reveal>{implementation.title} <span className="grad-text">{implementation.titleSoft}</span></h2>

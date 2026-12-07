@@ -128,6 +128,11 @@ canvas {
   --bg: var(--paper);
 }
 
+/* The second section of a chapter: same background as the one before, so half the gap (homepage, DECISIONS.md). */
+.section--cont {
+  padding-top: calc(var(--section) * 0.5);
+}
+
 /* Immersive sections: navy from the wordmark, deepened. The logo never sits on these. */
 .section--night {
   --bg: var(--night);

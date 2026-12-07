@@ -46,3 +46,6 @@
   .hfaq__q button[aria-expanded='true'] .icon { rotate: 90deg; }
 }
 @media (prefers-reduced-motion: reduce) { .hfaq__a { animation: none; } }
+
+/* FAQ and the demo form share a chapter (white) on the homepage: the demo starts half a gap below. */
+.hfaq + .demo { padding-top: calc(var(--section) * 0.5); }

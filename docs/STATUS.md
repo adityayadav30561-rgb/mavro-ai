@@ -37,7 +37,7 @@ large-monitor sizes. The project is on GitHub (public, by the user's choice): ht
 | 9 | FAQ, "Reader": 16 numbered questions beside the open answer; `#faq-<question>` opens one; FAQPage data unchanged | `#faq` | Done |
 | 10 | Demo, "Open page" (blocks/DemoPanel, also on /contact): light; pitch beside the form on a paper card | `#demo` | Done |
 
-PlatformIntro and WhyMavro were cut on 2026-12-07; every section was then chosen from three designs, scores in DECISIONS.md (Homepage redesign). Neighbouring headlines differ in treatment. The dev-only design lab (`/_lab?s=<section>`, `src/lab/`, never built) stays for future three-design rounds.
+Backgrounds follow chapters (user's pick, DECISIONS.md): Hero white · Showcase paper · Connect night · Explore + Workflow white · Industries + Implementation paper · Stories night · FAQ + Demo white. PlatformIntro and WhyMavro were cut on 2026-12-07; every section was then chosen from three designs, scores in DECISIONS.md (Homepage redesign). Neighbouring headlines differ in treatment. The dev-only design lab (`/_lab?s=<section>`, `src/lab/`, never built) stays for future three-design rounds.
 
 Header (Phase 3): logo, Platform ▾ (branched mega menu), Solutions ▾, Customers, Resources ▾, Company ▾, Request a
 demo. Links come from `src/data/nav.ts` and go to real pages as routes are added (`src/links.ts`); until then they
@@ -45,6 +45,7 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-07, **Homepage backgrounds by chapter** (user picked plan 1 of three): Workflow and FAQ to white, Industries to paper, second sections of a chapter start half a gap below. Next: three new FAQ designs for the user to pick.
 - 2026-12-07, **Implementation switched to Calendar** at the user's choice; phase colours violet, blue, navy, deep cyan. Next (user asked): a background plan for the whole homepage (three schemes shown before changing; sections may be recoloured), then three new FAQ designs for the user to pick.
 - 2026-12-07, **Workflow switched to Rail** at the user's choice (they reviewed the three; One document had scored highest). Explore shown to the user too; no change asked, stays Platform map. Checked at 1366, 1024, 390; axe clean; build passes.
 - 2026-12-07, **Showcase switched to Theatre** at the user's choice (they reviewed all three designs; Deck had scored highest). Tabs wrap on phones; checked at 1366, 1024, 390 and 360, axe clean, build passes. Lesson: show the user the three candidates before integrating when they ask to choose.

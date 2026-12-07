@@ -31,7 +31,7 @@ export function Faq() {
     return () => window.removeEventListener('hashchange', pick);
   }, []);
   return (
-    <section id="faq" className="section section--paper hfaq" aria-labelledby="faq-title">
+    <section id="faq" className="section hfaq" aria-labelledby="faq-title">
       <div className="page">
         <SectionHead id="faq-title" title={faq.title} rest={faq.titleGrad} treatment="mark" />
         <div className="hfaq__grid">

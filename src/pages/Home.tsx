@@ -26,8 +26,10 @@ import { Workflow } from '../sections/Workflow';
  *                   Faq             questions buyers search for, with FAQPage structured data      #faq
  *                   Demo            the close: demo request form                                #demo
  *
- * Backgrounds alternate white and paper down the page; moving a section may mean swapping its
- * `section--paper` class with a neighbour's.
+ * Backgrounds follow chapters (user's pick, 2026-12-07): sections that belong together share one background,
+ * which changes only when the topic does. Hero white · Showcase paper · Connect night · Explore + Workflow white ·
+ * Industries + Implementation paper · Stories night · FAQ + Demo white · footer navy. The second section of a
+ * chapter carries `section--cont` (half the top gap). Moving a section means checking its chapter.
  *
  * Module names and packages come from the product deck (data/modules/catalogue.ts); ERP Connect from the connectivity deck.
  */
