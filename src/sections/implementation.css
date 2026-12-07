@@ -1,6 +1,26 @@
-/* Implementation section: the timeline is blocks/Timeline.tsx (timeline.css); this file places the link under it. */
-
-.impl__more {
-  margin-top: 1.5rem;
-  text-align: center;
-}
+/* Implementation (sections/Implementation.tsx): the 30-day ring beside the four phases. */
+.impl__grid { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.impl [data-p='0'] { --pc: var(--violet); }
+.impl [data-p='1'] { --pc: var(--indigo); }
+.impl [data-p='2'] { --pc: var(--blue); }
+.impl [data-p='3'] { --pc: var(--cyan-600); }
+.impl__dial { position: relative; width: min(100%, 26rem, 100vh - 14rem); aspect-ratio: 1; justify-self: center; }
+.impl__dial svg { width: 100%; height: 100%; rotate: -90deg; }
+.impl__track { fill: none; stroke: var(--line); stroke-width: 7; }
+.impl__seg { fill: none; stroke: var(--pc); stroke-width: 7; stroke-dasharray: 0 var(--c); stroke-dashoffset: var(--off); transition: stroke-dasharray 900ms var(--ease) calc(var(--i) * 500ms + 200ms); }
+.impl__dial[data-in] .impl__seg { stroke-dasharray: var(--len) var(--c); }
+.impl__num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.impl__num b { font-size: clamp(5rem, 3rem + 7vw, 8.5rem); font-weight: 800; letter-spacing: -0.06em; line-height: .9; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.impl__num span { font-size: 1rem; font-weight: 700; color: var(--fg-2); }
+.impl__side { display: grid; gap: 1.5rem; justify-items: start; }
+.impl__steps { position: relative; display: grid; gap: 1rem; }
+.impl__steps > li { position: relative; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; }
+.impl__steps > li:not(:last-child)::after { content: ''; position: absolute; left: 1.25rem; top: 2.75rem; bottom: -.875rem; width: 2px; margin-left: -1px; background: var(--line-2); }
+.impl__icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--pc); color: #fff; --icon-accent: #fff; --icon-soft: rgb(255 255 255 / .3); }
+.impl__when { display: block; font-size: .75rem; font-weight: 700; color: var(--pc); }
+.impl__steps b { display: block; font-size: 1.0625rem; font-weight: 750; }
+.impl__steps ul { display: flex; flex-wrap: wrap; gap: .125rem .875rem; margin-top: .25rem; }
+.impl__steps ul li { font-size: .8125rem; color: var(--fg-2); }
+.impl__steps ul li + li::before { content: '·'; margin: 0 .5rem 0 -.5rem; color: var(--fg-3); }
+@media (max-width: 1023px) { .impl__grid { grid-template-columns: minmax(0, 1fr); } .impl__dial { width: min(60%, 15rem); order: 2; } .impl__side { order: 1; } }
+@media (prefers-reduced-motion: reduce) { .impl__seg { transition: none; stroke-dasharray: var(--len) var(--c); } }
