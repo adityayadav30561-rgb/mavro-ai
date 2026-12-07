@@ -1,26 +1,28 @@
-/* Implementation (sections/Implementation.tsx): the 30-day ring beside the four phases. */
-.impl__grid { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-.impl [data-p='0'] { --pc: var(--violet); }
-.impl [data-p='1'] { --pc: var(--indigo); }
-.impl [data-p='2'] { --pc: var(--blue); }
-.impl [data-p='3'] { --pc: var(--cyan-600); }
-.impl__dial { position: relative; width: min(100%, 26rem, 100vh - 14rem); aspect-ratio: 1; justify-self: center; }
-.impl__dial svg { width: 100%; height: 100%; rotate: -90deg; }
-.impl__track { fill: none; stroke: var(--line); stroke-width: 7; }
-.impl__seg { fill: none; stroke: var(--pc); stroke-width: 7; stroke-dasharray: 0 var(--c); stroke-dashoffset: var(--off); transition: stroke-dasharray 900ms var(--ease) calc(var(--i) * 500ms + 200ms); }
-.impl__dial[data-in] .impl__seg { stroke-dasharray: var(--len) var(--c); }
-.impl__num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
-.impl__num b { font-size: clamp(5rem, 3rem + 7vw, 8.5rem); font-weight: 800; letter-spacing: -0.06em; line-height: .9; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.impl__num span { font-size: 1rem; font-weight: 700; color: var(--fg-2); }
+/* Implementation (sections/Implementation.tsx): the phases beside the first month as a calendar.
+   Phase colours are four clearly different tokens: violet, blue, navy, deep cyan. */
+.impl__grid { display: grid; grid-template-columns: minmax(0, 0.5fr) minmax(0, 0.5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .impl__side { display: grid; gap: 1.5rem; justify-items: start; }
-.impl__steps { position: relative; display: grid; gap: 1rem; }
-.impl__steps > li { position: relative; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; }
-.impl__steps > li:not(:last-child)::after { content: ''; position: absolute; left: 1.25rem; top: 2.75rem; bottom: -.875rem; width: 2px; margin-left: -1px; background: var(--line-2); }
-.impl__icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--pc); color: #fff; --icon-accent: #fff; --icon-soft: rgb(255 255 255 / .3); }
-.impl__when { display: block; font-size: .75rem; font-weight: 700; color: var(--pc); }
-.impl__steps b { display: block; font-size: 1.0625rem; font-weight: 750; }
-.impl__steps ul { display: flex; flex-wrap: wrap; gap: .125rem .875rem; margin-top: .25rem; }
-.impl__steps ul li { font-size: .8125rem; color: var(--fg-2); }
-.impl__steps ul li + li::before { content: '·'; margin: 0 .5rem 0 -.5rem; color: var(--fg-3); }
-@media (max-width: 1023px) { .impl__grid { grid-template-columns: minmax(0, 1fr); } .impl__dial { width: min(60%, 15rem); order: 2; } .impl__side { order: 1; } }
-@media (prefers-reduced-motion: reduce) { .impl__seg { transition: none; stroke-dasharray: var(--len) var(--c); } }
+.impl__side h2 .grad-text { display: block; }
+.impl__side h2 { white-space: nowrap; }
+.impl [data-p='0'] { --c: var(--violet); --c2: var(--violet-50); }
+.impl [data-p='1'] { --c: var(--blue); --c2: var(--blue-100); }
+.impl [data-p='2'] { --c: var(--ink); --c2: var(--paper-2); }
+.impl [data-p='3'] { --c: var(--cyan-600); --c2: var(--cyan-50); }
+.impl__phases { display: grid; gap: .875rem; }
+.impl__phases li { display: grid; grid-template-columns: .875rem minmax(0, 1fr); gap: .875rem; }
+.impl__sw { width: .875rem; height: .875rem; margin-top: .3125rem; border-radius: .25rem; background: var(--c); }
+.impl__when { display: block; font-size: .75rem; font-weight: 700; color: var(--c); }
+.impl__phases b { display: block; font-size: 1.0625rem; font-weight: 750; }
+.impl__pts { display: block; font-size: .8125rem; line-height: 1.5; color: var(--fg-2); }
+.impl__cal { padding: 1.25rem; border-radius: var(--r-4); background: var(--white); box-shadow: var(--shadow-float); }
+.impl__cal figcaption { display: flex; align-items: center; gap: .5rem; margin-bottom: 1rem; font-size: .9375rem; font-weight: 740; --icon-accent: var(--blue); }
+.impl__cal figcaption span { margin-left: auto; padding: .1875rem .625rem; border-radius: var(--r-pill); font-size: .75rem; font-weight: 650; color: var(--fg-3); background: var(--paper); white-space: nowrap; }
+.impl__cal ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .375rem; }
+.impl__cal li { position: relative; display: grid; align-content: space-between; aspect-ratio: 1.15; padding: .375rem .5rem; border-radius: .625rem; background: var(--c2); color: var(--c); font-size: .8125rem; font-weight: 750; opacity: 0; transform: scale(.85); transition: opacity 400ms ease, transform 500ms var(--ease); transition-delay: calc(var(--d, 31) * 28ms); }
+.impl__cal[data-in] li { opacity: 1; transform: none; }
+.impl__cal li[data-flag] { background: var(--c); color: #fff; box-shadow: 0 .5rem 1.25rem -.5rem var(--c); }
+.impl__cal li em { font-style: normal; font-size: .625rem; font-weight: 750; line-height: 1.15; }
+.impl__after { grid-column: span 5; display: flex !important; align-items: center; gap: .5rem; aspect-ratio: auto !important; padding-inline: .875rem !important; background: repeating-linear-gradient(135deg, var(--cyan-50) 0 .5rem, #fff .5rem 1rem) !important; color: var(--cyan-600) !important; --icon-accent: var(--cyan-600); }
+@media (max-width: 1023px) { .impl__grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .impl__side h2 { white-space: normal; } .impl__cal figcaption { font-size: .875rem; } .impl__cal { padding: .875rem; } .impl__cal ol { gap: .25rem; } .impl__cal li { padding: .25rem .3125rem; font-size: .6875rem; } .impl__cal li em { font-size: .5rem; } }
+@media (prefers-reduced-motion: reduce) { .impl__cal li { opacity: 1; transform: none; transition: none; } }

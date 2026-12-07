@@ -154,7 +154,6 @@ export const implementation = {
   title: 'Live in 25 to 30 days.',
   titleSoft: 'Not a year-long project.',
   /** Under the 30 in the ring. */
-  dial: 'days to live',
   plan: {
     label: 'Your first month with MAVRO',
     span: 'Day 1 → Day 30',

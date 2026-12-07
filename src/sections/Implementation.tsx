@@ -5,45 +5,51 @@ import { vars } from '../motion/hooks';
 import './implementation.css';
 
 const plan = implementation.plan;
-const R = 44;
-const C = 2 * Math.PI * R;
+const phaseOf = (d: number) => plan.phases.findIndex((p) => typeof p.to === 'number' && d >= p.from && d <= p.to);
+const flag = (d: number) => plan.milestones.find((m) => m.day === d || (m.day > 30 && d === 30));
 
 /**
- * Implementation (product deck, slides 25 and 28): the 30 days as a ring that fills phase by phase around the
- * number, and the four phases as a stepped path with their points. The ring is decorative; the steps carry the
- * facts. Chosen from three designs, 2026-12-07 (DECISIONS.md, Homepage redesign).
+ * Implementation (product deck, slides 25 and 28): the four phases with their points as the key, beside the first
+ * month as thirty day tiles coloured by phase, with first go-live and live marked and support after it. The
+ * calendar is decorative; the list carries the facts. Calendar, the user's pick of three designs, 2026-12-07
+ * (DECISIONS.md, Homepage redesign).
  */
 export function Implementation() {
-  const segs = plan.phases.filter((p) => typeof p.to === 'number') as { from: number; to: number; title: string }[];
+  const days = Array.from({ length: 30 }, (_, i) => i + 1);
   return (
     <section id="implementation" className="section section--paper impl" aria-labelledby="impl-title">
       <div className="page impl__grid">
-        <div className="impl__dial" data-reveal aria-hidden="true">
-          <svg viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r={R} className="impl__track" />
-            {segs.map((p, i) => (
-              <circle key={p.title} cx="50" cy="50" r={R} className="impl__seg" data-p={i}
-                style={vars({ '--len': `${((p.to - p.from + 1) / 30) * C - 1.2}`, '--off': `${(-(p.from - 1) / 30) * C}`, '--c': `${C}`, '--i': i })} />
-            ))}
-          </svg>
-          <div className="impl__num"><b className="num">30</b><span>{implementation.dial}</span></div>
-        </div>
         <div className="impl__side">
           <h2 id="impl-title" className="h2" data-reveal>{implementation.title} <span className="grad-text">{implementation.titleSoft}</span></h2>
-          <ol className="impl__steps">
+          <ol className="impl__phases">
             {plan.phases.map((p, i) => (
-              <li key={p.title} data-reveal data-p={i} style={vars({ '--i': i })}>
-                <span className="impl__icon"><Icon name={p.icon} size={18} /></span>
-                <div>
+              <li key={p.title} data-reveal style={vars({ '--i': i })} data-p={i}>
+                <span className="impl__sw" aria-hidden="true" />
+                <span>
                   <span className="impl__when">{p.when}</span>
                   <b>{p.title}</b>
-                  <ul>{p.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
-                </div>
+                  <span className="impl__pts">{p.points.join(' · ')}</span>
+                </span>
               </li>
             ))}
           </ol>
           {hasPage(implementation.more.page) && <a className="more-link" href={implementation.more.page}>{implementation.more.label}<Icon name="arrow" size={14} /></a>}
         </div>
+        <figure className="impl__cal" data-reveal aria-hidden="true">
+          <figcaption><Icon name="calendar" size={18} />{plan.label}<span>{plan.span}</span></figcaption>
+          <ol>
+            {days.map((d) => {
+              const f = flag(d);
+              return (
+                <li key={d} data-p={phaseOf(d)} data-flag={f ? '' : undefined} style={vars({ '--d': d })}>
+                  <span className="num">{d}</span>
+                  {f && <em>{f.label}</em>}
+                </li>
+              );
+            })}
+            <li className="impl__after" data-p={3}><Icon name="wrench" size={16} />{plan.after}</li>
+          </ol>
+        </figure>
       </div>
     </section>
   );

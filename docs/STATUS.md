@@ -32,7 +32,7 @@ large-monitor sizes. The project is on GitHub (public, by the user's choice): ht
 | 4 | Explore, "Platform map": the isometric plates as package tabs beside module cards; `#modules`, `#portals`, `#premium` land here | `#explore` | Done |
 | 5 | Workflow, "Rail" (user's pick): seven stations on one self-drawing line, each with its document number; vertical below 1024 | `#workflow` | Done (2026-12-07) |
 | 6 | Industries, "Lens": one order track whose configured middle changes per industry chip | `#industries` | Done |
-| 7 | Implementation, "Countdown": the 30-day ring beside the four phases | `#implementation` | Done |
+| 7 | Implementation, "Calendar" (user's pick): the phases beside the first month as thirty coloured day tiles | `#implementation` | Done (2026-12-07) |
 | 8 | CustomerProof, "Results": three results as large before/after figures, dark band | `#stories` | Done |
 | 9 | FAQ, "Reader": 16 numbered questions beside the open answer; `#faq-<question>` opens one; FAQPage data unchanged | `#faq` | Done |
 | 10 | Demo, "Open page" (blocks/DemoPanel, also on /contact): light; pitch beside the form on a paper card | `#demo` | Done |
@@ -45,6 +45,7 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-07, **Implementation switched to Calendar** at the user's choice; phase colours violet, blue, navy, deep cyan. Next (user asked): a background plan for the whole homepage (three schemes shown before changing; sections may be recoloured), then three new FAQ designs for the user to pick.
 - 2026-12-07, **Workflow switched to Rail** at the user's choice (they reviewed the three; One document had scored highest). Explore shown to the user too; no change asked, stays Platform map. Checked at 1366, 1024, 390; axe clean; build passes.
 - 2026-12-07, **Showcase switched to Theatre** at the user's choice (they reviewed all three designs; Deck had scored highest). Tabs wrap on phones; checked at 1366, 1024, 390 and 360, axe clean, build passes. Lesson: show the user the three candidates before integrating when they ask to choose.
 - 2026-12-07, **Homepage redesign (DES-19), phase 2: three designs per section.** All nine sections below the hero redesigned, each from three scored candidates (winners: Showcase Deck 47, Connect Circuit 47, Explore Platform map 46, Workflow One document 47, Industries Lens 47, Implementation Countdown 45, Stories Results 46, FAQ Reader 45, Demo Open page 47). The Demo is now light (also on /contact). 10.4 screens at 1366; no horizontal scroll at 1366, 1024 or 390; axe 0 violations on / and /contact at both widths; build (115 pages) and link check pass.
