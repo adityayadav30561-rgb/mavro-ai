@@ -134,7 +134,7 @@ const platformRoutes: Route[] = [
       page: 'PackagePage',
       title: content.seo.title,
       description: content.seo.description,
-      crumbs: [{ name: 'Platform', path: '/platform', fallback: '/#platform' }, { name: pack.name, path: pack.page }],
+      crumbs: [{ name: 'Platform', path: '/platform', fallback: '/#explore' }, { name: pack.name, path: pack.page }],
       inSitemap: true,
       priority: 0.9,
       schema: () => [faqPage(`${site.url}${pack.page}#faq`, content.faq)],

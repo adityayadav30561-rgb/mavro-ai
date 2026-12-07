@@ -11,7 +11,6 @@ export function Faq() {
       title={faq.title}
       rest={faq.titleGrad}
       treatment="grad"
-      lead={faq.lead}
       items={faq.items}
       more={{ title: faq.more, body: faq.moreBody }}
     />

@@ -1,8 +1,7 @@
 import { ConnectBoard } from '../blocks/ArchitectureDiagram';
-import { InlineCta } from '../blocks/InlineCta';
 import { SectionHead } from '../blocks/SectionHead';
 import { Icon } from '../components/Icon';
-import { connect, inlineCtas } from '../data/home';
+import { connect } from '../data/home';
 import { hasPage } from '../links';
 import { vars } from '../motion/hooks';
 import './connect.css';
@@ -22,7 +21,6 @@ export function Connect() {
           title={connect.title}
           rest={connect.titleSoft}
           treatment="grad"
-          lead={connect.lead}
         />
 
         <ConnectBoard data={connect} />
@@ -48,7 +46,6 @@ export function Connect() {
           </p>
         )}
 
-        <InlineCta {...inlineCtas.connect} tone="dark" />
       </div>
     </section>
   );

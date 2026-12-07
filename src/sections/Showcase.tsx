@@ -31,7 +31,6 @@ export function Showcase() {
             <h2 id="show-title" className="h2">
               {showcase.title} <span className="mark">{showcase.titleSoft}</span>
             </h2>
-            <p className="lead">{showcase.lead}</p>
           </header>
 
           <div className="show__tabs" role="tablist" aria-label="Team" aria-orientation="vertical" data-reveal>

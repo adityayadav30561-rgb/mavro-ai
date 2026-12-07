@@ -307,13 +307,6 @@
   }
 }
 
-.xp__kicker {
-  margin-bottom: .625rem;
-  font-size: var(--t-label);
-  font-weight: 700;
-  color: var(--blue);
-}
-
 .xp__title {
   margin-bottom: .75rem;
   font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);

@@ -11,43 +11,25 @@ import './implementation.css';
  */
 export function Implementation() {
   return (
-    <section id="implementation" className="section impl" aria-labelledby="impl-title">
+    <section id="implementation" className="section section--paper impl" aria-labelledby="impl-title">
       <div className="page">
         <SectionHead
           id="impl-title"
           title={implementation.title}
           rest={implementation.titleSoft}
           treatment="grad"
-          lead={implementation.lead}
         />
 
         <Timeline data={implementation.plan} />
 
-        <div className="impl__support" data-reveal>
-          <div className="impl__support-head">
-            <p className="impl__support-title">{implementation.supportTitle}</p>
-            <p className="impl__support-note">{implementation.supportNote}</p>
-            {hasPage(implementation.more.page) && (
-              <a className="more-link" href={implementation.more.page}>
-                {implementation.more.label}
-                <Icon name="arrow" size={14} />
-              </a>
-            )}
-          </div>
-          <ul>
-            {implementation.support.map((item) => (
-              <li key={item.title}>
-                <span className="impl__support-icon">
-                  <Icon name={item.icon} size={20} />
-                </span>
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {hasPage(implementation.more.page) && (
+          <p className="impl__more">
+            <a className="more-link" href={implementation.more.page}>
+              {implementation.more.label}
+              <Icon name="arrow" size={14} />
+            </a>
+          </p>
+        )}
       </div>
     </section>
   );

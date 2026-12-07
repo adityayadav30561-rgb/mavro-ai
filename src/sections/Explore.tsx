@@ -2,9 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { openCatalogue } from '../components/catalogue';
 import { Icon, type IconName } from '../components/Icon';
 import { ChainDiagram } from '../blocks/ChainDiagram';
-import { InlineCta } from '../blocks/InlineCta';
 import { ScreenFrame } from '../blocks/ScreenFrame';
-import { explore, inlineCtas } from '../data/home';
+import { explore } from '../data/home';
 import { hasPage } from '../links';
 import {
   baseCapabilities,
@@ -162,7 +161,6 @@ function PackageView({ pack, initial = 0 }: { pack: Pack; initial?: number }) {
 
       <div className="xp__panel" data-shot={item.shot || undefined} {...panelProps}>
         <div className="xp__text" key={`${item.id}-text`}>
-          <p className="xp__kicker">{item.kicker}</p>
           <h3 className="xp__title">{item.title}</h3>
           <p className="xp__body">{item.body}</p>
           <ul className="xp__points">
@@ -239,7 +237,6 @@ export function Explore() {
           <h2 id="xp-title" className="h2">
             {explore.title} <span className="soft">{explore.titleSoft}</span>
           </h2>
-          <p className="lead">{explore.lead}</p>
         </header>
 
         <div className="xp__packs" role="tablist" aria-label="Packages" data-reveal>
@@ -267,7 +264,6 @@ export function Explore() {
           <PackageView key={`${pack}-${focus?.n ?? 0}`} pack={pack} initial={initial} />
         </div>
 
-        <InlineCta {...inlineCtas.modules} />
       </div>
     </section>
   );

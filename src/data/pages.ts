@@ -29,7 +29,7 @@ export const notFound = {
       icon: 'layers',
       label: 'The platform',
       body: 'Base modules, portals and premium modules on one platform.',
-      href: '#platform',
+      href: '/platform',
     },
     {
       icon: 'workflow',

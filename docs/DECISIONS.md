@@ -26,7 +26,7 @@ reintroduce anything under "Rejected". Add new entries as soon as the user state
 
 | Section | Decision | Why / history |
 |---|---|---|
-| Section order | Hero, Platform intro, Product showcase, ERP Connect, Explore the platform (Base / Portals / Premium), Workflow, Implementation, Industries, Why MAVRO, (Customer proof), Demo | User: ERP Connect is a focus section and the product's look and feel matters, so both moved up from the bottom (2026-10-19). |
+| Section order | **Since 2026-12-07 (DES-19 phase 1):** Hero, Product showcase, ERP Connect (night), Explore the platform, Workflow, Industries, Implementation, Customer stories (night), FAQ, Demo. Platform intro and Why MAVRO are cut | User: ERP Connect is a focus section and the product's look and feel matters, so both moved up (2026-10-19). User, 2026-12-07: the page is too bulky and repeats itself; cut sections that say the same thing, eyebrow texts and redundant subtexts. Platform intro restated Explore's three packages; Why MAVRO's six points each restated another section (GST → FAQ, channel → portals, visibility → showcase, shared engine → platform, mobile → Connect, partner → implementation). |
 | Header nav | **Since Phase 3 (2026-10-23):** Platform ▾, Solutions ▾, Customers, Resources ▾, Company ▾, Request a demo (SITE-PLAN.md section 8). The "Explore the platform" text link left the header (the plan has only the demo button) | Five destinations instead of six homepage anchors; every link opens a real page once it exists. No dead links. |
 | Mega-menu | **Since Phase 3:** branched. A rail (Base modules, Portals, Premium modules, ERP Connect; it opens on Base) and a stage: a package shows its modules by area with icon and summary; Portals shows the four portal cards and the supply-to-retail chain; ERP Connect shows the systems, the five benefits and the no-direct-access rule. Featured card bottom right: "Already on SAP, Oracle or Tally?" with a miniature of the Connect board (on the Connect branch: the TMS-alongside-SAP story). Modules carry no package tags; the package is only the branch | SITE-PLAN.md section 8; user removed premium tags earlier. |
 | Hero band | Client logos ("Trusted by"), grey, colour on hover | User: "in this row, our clientele should come, not the modules" (2026-10-22). |
@@ -494,3 +494,23 @@ footer because blue is too faint on navy. axe is clean on the footer on /, /expl
 - **Redesign pass next:** "we will plan on making our current website much better design wise, and look less bulky,
   because currently there is a lot of redundancy, and the website is too content heavy, and also at a lot of places
   things feel ai like". Plan first, then build.
+
+## Homepage redesign (DES-19), 2026-12-07
+
+User: "redesign the homepage... the content on it... which sections should stay and which should go... the
+unnecessary eyebrow texts and subtexts which add redundancy... three designs per section... all should be good
+and you will choose the best."
+
+**Phase 1, content (done):** 12 sections to 10, 13.9 screens to 11.3 at 1366.
+- Cut: Platform intro (repeated Explore), Why MAVRO (each point repeated another section; compliance and security
+  live on /security-and-compliance and in the FAQ).
+- Cut inside sections: every section lede that only restated its headline (Showcase, Explore, Workflow, Connect,
+  Implementation, FAQ); the Explore panel's small label over the module name; "Modules to see" in Industries;
+  both mid-page CTA bars ("Not sure which modules you need?", "Running SAP, Oracle or Tally?"), which repeated the
+  demo; the Implementation navy support strip (repeated the "Support after go-live" phase).
+- Kept, shortened: hero lead, Industries lede (explains "configured middle"), stories lede (says clients are
+  anonymised), demo lede.
+- Kept labels that carry facts, not eyebrows: the workflow's sample-order caption (marks the data illustrative),
+  the Connect diagram's column names.
+
+**Phase 2, design:** each kept section gets three strong designs, scored, the best kept (scores below as they land).

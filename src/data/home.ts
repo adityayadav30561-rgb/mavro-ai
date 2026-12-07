@@ -14,7 +14,7 @@ import { byPack, channelPortals } from './modules';
 
 export const hero = {
   title: ['The Super ERP', 'for Indian businesses.'],
-  lead: 'Core ERP, HR and payroll, vendor and channel portals, and specialised modules for every industry, from the factory floor to the front office, on one platform that shares one set of business data.',
+  lead: 'Core ERP, HR and payroll, vendor and channel portals, and specialised modules for every industry, on one platform with one set of business data.',
   /** Three facts from the product deck that answer a buyer's first questions: how fast, built for India, and
    *  what about the ERP we already run. */
   proof: [
@@ -49,7 +49,6 @@ export const intro = {
 export const explore = {
   title: 'Explore the platform.',
   titleSoft: 'Three packages, one system.',
-  lead: 'Base modules run the business, portals bring your vendors and channel into it, and premium modules cover the specialised work. All live, all on the same orders, items and ledgers.',
   /** Under each module's points: its own page ("See Order to Cash"). */
   see: 'See {name}',
   packages: {
@@ -102,7 +101,6 @@ export const explore = {
 export const workflow = {
   title: 'One workflow.',
   titleSoft: 'Connected from start to finish.',
-  lead: 'Follow one order through MAVRO. Each step is created from the one before it, and each module picks up the same record rather than a re-keyed copy.',
   caption: 'Sample order SO-24817 · Kestrel Pumps · 1,200 impeller housings',
   steps: [
     { module: 'Order to Cash', icon: 'orders', title: 'Order created', doc: 'SO-24817', body: 'The sales order is raised and checked against the customer credit limit.' },
@@ -153,7 +151,6 @@ export const connect = {
 export const implementation = {
   title: 'Live in 25 to 30 days.',
   titleSoft: 'Not a year-long project.',
-  lead: 'A phased rollout with one dedicated person from the first workshop to go-live, and support that stays after it.',
   plan: {
     label: 'Your first month with MAVRO',
     span: 'Day 1 → Day 30',
@@ -198,10 +195,8 @@ export const implementation = {
       },
     ] satisfies TimelinePhase[],
   } satisfies TimelineData,
-  /** Under the support note, once the page exists. */
+  /** Under the timeline, once the page exists. */
   more: { label: 'The full rollout plan', page: '/implementation' },
-  supportTitle: 'Who you work with',
-  supportNote: 'The same team from kickoff to go-live, and after it.',
   support: [
     {
       icon: 'people',
@@ -267,10 +262,9 @@ export interface Industry {
 export const industries = {
   title: 'Built for how your industry runs.',
   titleSoft: 'Same platform, configured middle.',
-  lead: 'From factories and distributors to pharma, IT services, printing and retail: every business takes an order and gets paid, and what happens in between is configured, not rewritten.',
+  lead: 'Every business takes an order and gets paid. What happens in between is configured, not rewritten.',
   shared: 'Customers, items, pricing, GST, inventory, ledgers, roles and audit',
   core: { start: ['Enquiry', 'Quotation', 'Order'], end: ['Invoice', 'Payment'] },
-  modulesLabel: 'Modules to see',
   /** Under the tabs and in the Solutions menu: the hub with every industry. */
   all: { label: 'All industries', href: '/industries' },
   /** Under the points, once the industry has its page: "MAVRO for pharma". */
@@ -502,7 +496,6 @@ export const featuredIndustries = industries.list.filter((industry) => industry.
 export const showcase = {
   title: 'Powerful operations.',
   titleSoft: 'One clear view.',
-  lead: 'Every team works in its own screens. All of them read from the same transactions, so the figure in front of you is the business as it stands.',
   note: 'Interface shown with illustrative sample data.',
   views: [
     {
@@ -598,7 +591,6 @@ const counts = { base: byPack('base').length, portals: channelPortals.length + 1
 export const faq = {
   title: 'Frequently asked questions',
   titleGrad: 'about MAVRO ERP.',
-  lead: 'Straight answers to what businesses ask before a demo: what MAVRO covers, how it works with SAP, Oracle and Tally, how long it takes, and how it handles GST, payroll and security.',
   more: 'Another question?',
   moreBody: 'Ask it in the demo request, or write to us.',
   items: [
@@ -689,7 +681,7 @@ export const faq = {
 export const proof = {
   title: 'What clients changed',
   titleMark: 'with MAVRO.',
-  lead: 'Three recent projects delivered by SaiSatwik Technologies. Clients are anonymised; the results are verified.',
+  lead: 'Recent projects by SaiSatwik Technologies. Clients are anonymised; the results are verified.',
   logos: [] as { name: string; src: string }[],
   /** Under the stories, once the page exists. */
   more: { label: 'All three stories in full', page: '/customers' },
@@ -776,7 +768,7 @@ export const clients: { name: string; file: string }[] = [
 /** The demo request section (#demo) that closes the page: the pitch on the left, the form on the right. */
 export const demo = {
   title: 'See MAVRO with your own process.',
-  lead: 'A walkthrough built around your documents, your approvals and the system you run today. Tell us a little about your business and we will set it up.',
+  lead: 'A walkthrough built around your documents, your approvals and the system you run today.',
   expect: [
     { icon: 'workflow', title: 'Your process, not a generic tour', body: 'Tell us how you sell, buy and make, and the demo follows your flow.' },
     { icon: 'link', title: 'Alongside what you run today', body: 'On SAP, Oracle or Tally? We will show how MAVRO works with it.' },

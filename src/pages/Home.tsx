@@ -6,26 +6,23 @@ import { Faq } from '../sections/Faq';
 import { Hero } from '../sections/Hero';
 import { Implementation } from '../sections/Implementation';
 import { Industries } from '../sections/Industries';
-import { PlatformIntro } from '../sections/PlatformIntro';
 import { Showcase } from '../sections/Showcase';
-import { WhyMavro } from '../sections/WhyMavro';
 import { Workflow } from '../sections/Workflow';
 
 /*
  * The homepage (route '/'), in the order the story is told. Reorder freely; each section is self-contained.
- * The header, footer and <main> come from Layout.tsx.
+ * The header, footer and <main> come from Layout.tsx. Since the 2026-12-07 redesign (DES-19) the page has ten
+ * sections: Platform intro and Why MAVRO were cut (they repeated Explore, Showcase, Connect and the FAQ).
  *
- *   What it is      Hero            the platform core and its modules, in 3D                   #top
- *                   PlatformIntro   base modules, portals and premium modules on one platform   #platform
+ *   What it is      Hero            the factory site, what MAVRO is, client logos               #top
  *   What it looks   Showcase        the real interface, as five teams see it                    #product
- *   How it fits     Connect         ERP Connect: works alongside SAP, Oracle, Tally             #connect
+ *   How it fits     Connect         ERP Connect: works alongside SAP, Oracle, Tally (night)      #connect
  *   What it covers  Explore         Base, Portals, Premium as tabs; featured modules in full    #explore
  *                                   (#modules, #portals and #premium land here and pick the tab)
  *   How it connects Workflow        one order to cash, across seven modules                     #workflow
- *   How you get it  Implementation  live in 25 to 30 days: the plan, the phases, the support    #implementation
- *   Who and why     Industries      shared ends, a middle configured per industry               #industries
- *                   WhyMavro        the principles, with evidence                               #why
- *                   CustomerProof   customer stories from the deck's slide 23, anonymised            #stories
+ *   Who it is for   Industries      shared ends, a middle configured per industry               #industries
+ *   How you get it  Implementation  live in 25 to 30 days: the plan and the phases              #implementation
+ *   Proof           CustomerProof   customer stories from the deck's slide 23, anonymised (night) #stories
  *                   Faq             questions buyers search for, with FAQPage structured data      #faq
  *                   Demo            the close: demo request form                                #demo
  *
@@ -38,14 +35,12 @@ export function Page() {
   return (
     <>
       <Hero />
-      <PlatformIntro />
       <Showcase />
       <Connect />
       <Explore />
       <Workflow />
-      <Implementation />
       <Industries />
-      <WhyMavro />
+      <Implementation />
       <CustomerProof />
       <Faq />
       <DemoPanel />

@@ -17,7 +17,6 @@ export function Workflow() {
           <h2 id="flow-title" className="h2">
             {workflow.title} {workflow.titleSoft}
           </h2>
-          <p className="lead">{workflow.lead}</p>
         </header>
 
         <div className="flow__board" data-reveal>

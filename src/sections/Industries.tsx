@@ -62,7 +62,7 @@ export function Industries() {
   ];
 
   return (
-    <section id="industries" className="section section--paper ind" aria-labelledby="ind-title">
+    <section id="industries" className="section ind" aria-labelledby="ind-title">
       {list.map((item) => (
         <span key={item.slug} id={`industry-${item.slug}`} className="ind__anchor" aria-hidden="true" />
       ))}
@@ -134,7 +134,6 @@ export function Industries() {
             </div>
 
             <div className="ind__modules">
-              <p className="ind__modules-label">{industries.modulesLabel}</p>
               <ul key={`${industry.name}-modules`}>
                 {industry.modules.map((id, i) => {
                   const link = moduleLink(id);

@@ -1,6 +1,6 @@
 # Status
 
-_Last updated: 2026-12-05. Update this file at the end of every task and before clearing context._
+_Last updated: 2026-12-07. Update this file at the end of every task and before clearing context._
 
 ## Where we are
 
@@ -26,18 +26,18 @@ large-monitor sizes. The project is on GitHub (public, by the user's choice): ht
 
 | # | Section | Anchor | State |
 |---|---|---|---|
-| 1 | Hero: audience headline, proof points, CTAs, 3D platform scene (three.js), two floating panels (sales order top left, work order bottom right), client logo band | `#top` | Done |
-| 2 | PlatformIntro: base modules, portals, premium on one platform (isometric diagram); tier labels link to their package in Explore, hovering lifts the plate, clicking a plate follows the link | `#platform` | Done |
-| 3 | Showcase: product screenshots as five teams see them (tabs left, screen right) | `#product` | Done |
-| 4 | Connect: ERP Connect as a dark focus band: SAP/Oracle/Tally/legacy sync via the MAVRO Database, "no direct ERP access", five benefits from the connectivity deck, dark CTA | `#connect` | Done (2026-10-22) |
-| 5 | Explore: Base / Portals / Premium as package tabs; featured modules in a rail beside a panel (story + illustrative screen); "All N modules" opens the catalogue menu. `#modules`, `#portals`, `#premium` land here and pick the tab | `#explore` | Done (2026-10-22) |
-| 8 | Workflow: order to cash across seven modules | `#workflow` | Done |
-| 8b | Implementation: live in 25–30 days, plan + phases + support | `#implementation` | Done (2026-10-22) |
-| 9 | Industries: Manufacturing, Distribution, Pharma, Service providers (IT companies; replaced Exporters 2026-10-23) as cards; panel with headline, three deck-backed points, the order flow (shared ends, configured middle) and module chips that open that module in Explore | `#industries` | Done (2026-10-22) |
-| 10 | WhyMavro: six principles + "Trust, built in" card (India compliance / Security tabs) | `#why` | Done (2026-10-22) |
-| 11 | CustomerProof: three anonymised customer stories from deck slide 23 (FSC/EUDR portal, TMS alongside SAP S/4HANA, vendor invoice management), dark band, each led by its result | `#stories` | Done (2026-10-23) |
-| 11b | FAQ: 15 questions in two columns of native `<details>`, written for SEO/AEO/GEO, mirrored in FAQPage structured data | `#faq` | Done (2026-10-23) |
-| 12 | Demo: navy panel with pitch, direct email and phone, and the demo request form | `#demo` | Done (2026-10-22) |
+| 1 | Hero: headline, lead, proof points, CTAs, the code-drawn factory site (anidoodle), client logo band | `#top` | Done (art 2026-12-06) |
+| 2 | Showcase: product screenshots as five teams see them (tabs left, screen right) | `#product` | Phase 2 redesign next |
+| 3 | Connect: ERP Connect as a dark band: SAP/Oracle/Tally/legacy via the MAVRO Database, "no direct ERP access", five benefits, link to /erp-connect | `#connect` | Phase 2 |
+| 4 | Explore: Base / Portals / Premium as package tabs; featured modules in a rail beside a panel; `#modules`, `#portals`, `#premium` land here | `#explore` | Phase 2 |
+| 5 | Workflow: order to cash across seven modules | `#workflow` | Phase 2 |
+| 6 | Industries: featured industries as tabs; panel with points, the order flow and module chips | `#industries` | Phase 2 |
+| 7 | Implementation: live in 25–30 days, timeline and phases, link to /implementation | `#implementation` | Phase 2 |
+| 8 | CustomerProof: three anonymised stories, dark band | `#stories` | Phase 2 |
+| 9 | FAQ: 15 questions, mirrored in FAQPage structured data | `#faq` | Phase 2 |
+| 10 | Demo: navy panel with pitch, direct contact and the demo form | `#demo` | Phase 2 |
+
+PlatformIntro and WhyMavro were cut on 2026-12-07 (DECISIONS.md, Homepage redesign).
 
 Header (Phase 3): logo, Platform ▾ (branched mega menu), Solutions ▾, Customers, Resources ▾, Company ▾, Request a
 demo. Links come from `src/data/nav.ts` and go to real pages as routes are added (`src/links.ts`); until then they
@@ -45,6 +45,7 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-07, **Homepage redesign (DES-19), phase 1: content cut.** 12 sections to 10 (Platform intro and Why MAVRO cut as repeats), redundant ledes, small labels and both mid-page CTA bars removed, Implementation's support strip removed; 13.9 screens to 11.3 at 1366, no horizontal scroll at 390, build and link check pass. Next: phase 2, three designs per section, scored, starting with Showcase (DECISIONS.md, Homepage redesign).
 - 2026-12-06, **Hero: a complete factory (user picked B of three), live.** Whole factory site drawn in code (`art/src/canvas-core/heroFactory.ts`, 12 s loop, gate PASS), large on the right and bleeding off the edge; height follows short screens so the client band stays on the first screen (checked 1024 to 2560 wide, tablet, phone, reduced motion; axe clean). Old plant art removed; poster webp and og.png regenerated (DECISIONS.md, Hero visual).
 - 2026-12-06, **Footer now navy** (was white): logo on a white tile, brand-sweep hairline, 3 designs scored (DECISIONS.md).
 - 2026-12-06, **Explorer: Construction and real estate live**: every industry now has a flow (DECISIONS.md).

@@ -54,5 +54,5 @@ export const site = {
 export const cta = {
   explore: { label: 'Explore the modules', href: '/explore' },
   primary: { label: 'Request a demo', href: '#demo' },
-  secondary: { label: 'Explore the platform', href: '#platform' },
+  secondary: { label: 'Explore the platform', href: '#explore' },
 } as const;

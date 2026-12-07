@@ -46,7 +46,7 @@ export type Branch = Pack | 'connect';
 
 /** The platform overview page. Not a branch of the menu (user, 2026-10-23: the packages already cover every
  *  module); linked from the footer. */
-export const overviewLink: NavLink = { label: 'Platform overview', page: '/platform', fallback: '#platform', icon: 'layers' };
+export const overviewLink: NavLink = { label: 'Platform overview', page: '/platform', fallback: '#explore', icon: 'layers' };
 
 export const connectLink: NavLink = {
   label: 'ERP Connect',
@@ -145,7 +145,7 @@ export const needLinks: NavLink[] = [
   {
     label: 'India compliance',
     page: '/security-and-compliance',
-    fallback: '#why',
+    fallback: '#faq',
     icon: 'shield',
     note: 'GST e-invoicing, GSTR returns, PF, ESI and TDS',
   },
@@ -172,7 +172,7 @@ const implementationLink: NavLink = {
 const securityLink: NavLink = {
   label: 'Security and compliance',
   page: '/security-and-compliance',
-  fallback: '#why',
+  fallback: '#faq',
   icon: 'lock',
   note: 'Encryption, audit trail, recovery, India statutory',
 };

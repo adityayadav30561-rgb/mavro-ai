@@ -264,12 +264,6 @@
   gap: .625rem 1rem;
 }
 
-.ind__modules-label {
-  font-size: var(--t-label);
-  font-weight: 700;
-  color: var(--fg-3);
-}
-
 .ind__modules ul {
   display: flex;
   flex-wrap: wrap;
