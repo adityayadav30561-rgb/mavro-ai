@@ -10,6 +10,7 @@ reintroduce anything under "Rejected". Add new entries as soon as the user state
 | Official logo only | The supplied MAVRO.AI image (`brand/mavro-logo.jpg`), never redrawn or recoloured; light backgrounds only. |
 | Colours from the logo | Violet `#7a36fb`, blue `#0a48fd` (primary), cyan `#03c8fd` (accent), navy `#090e34` (ink). Light site; ERP Connect and the Demo panel are the dark navy moments. Tier colours: Base = blue, Portals = cyan, Premium = violet. |
 | Font | Manrope only. |
+| The user picks from the three | When a section is designed three ways, show the user all three (laptop and phone screenshots) and let them choose before it goes live; the scores are advice, not the decision (user, 2026-12-07: "show the 3 you generated, i will choose the right one"; they picked Theatre for the Showcase over the top-scored Deck). Keep the three candidates until the user has chosen. |
 | No eyebrow labels | No small uppercase labels above headings, anywhere (removed 2026-10-22). |
 | Every module is live | No "Coming soon" tags anywhere. |
 | No "Premium" tag on individual modules | Package names may appear as section titles, but modules are not marked. |

@@ -24,9 +24,10 @@ npx tsc --noEmit  # typecheck only
 
 ## Rules that always apply
 
-- **Three designs per section, then a score** (user, 2026-12-05): a new section or block is designed three ways,
+- **Three designs per section, then a score, then the user picks** (user, 2026-12-05; 2026-12-07): a new section or block is designed three ways,
   screenshotted at 1366 and 390 and scored (clarity x3, fits the site x2, phones x2, motion x1, accessibility x1,
-  works for every case x1, out of 50); the winner stays, the others are removed, and the scores go in DECISIONS.md.
+  works for every case x1, out of 50); the user is shown all three and chooses (the score is advice); the chosen one
+  stays, the others are removed only after that, and the scores and the choice go in DECISIONS.md.
 - **Pages are built from the section library** (`src/blocks/`, [docs/LIBRARY.md](docs/LIBRARY.md)); a new kind of
   section becomes a block first.
 - **Content lives in data files, not components.** Copy: `src/data/home.ts`. CTAs, site facts:
