@@ -7,14 +7,9 @@ import { useTabs, vars } from '../motion/hooks';
 import './industries.css';
 
 const portalList = [vendorPortal, ...channelPortals];
-const portalIcons: Record<string, IconName> = {
-  vendor: 'procurement',
-  distributor: 'distribution',
-  dealer: 'warehouse',
-  retailer: 'sales',
-};
+const portalIcons: Record<string, IconName> = { vendor: 'procurement', distributor: 'distribution', dealer: 'warehouse', retailer: 'sales' };
 
-/** A module or portal id as a chip: its name, icon and the package anchor Explore listens for. */
+/** A module or portal id as a chip: its name, icon, its page, and the package Explore opens until the page exists. */
 function moduleLink(id: string): { name: string; icon: IconName; pack: Pack; page: string | null } {
   const entry = catalogue.find((item) => item.item.id === id);
   const page = entry && hasPage(modulePage(entry)) ? modulePage(entry) : null;
@@ -24,17 +19,19 @@ function moduleLink(id: string): { name: string; icon: IconName; pack: Pack; pag
   return { name: module.name, icon: module.icon, pack: module.pack, page };
 }
 
+type Industry = (typeof industries.list)[number];
+/** The configured middle of an industry's order: its own stages, then how it fulfils. */
+const middleOf = (i: Industry) => [...i.middle, i.fulfil];
+
 /**
- * The four audiences from the product deck as tabs. Each panel says what MAVRO does for that business, shows
- * the order flow with its shared ends and configured middle, and links to the modules to look at: a chip opens
- * the module's own page (until one exists, that module in Explore the platform, via data-module).
+ * Industries through one lens: the order track every business shares (enquiry to order, invoice to payment)
+ * with its middle configured per industry; picking an industry swaps the middle, the one-line story and the
+ * modules to look at (a chip opens the module's page, or that module in Explore until the page exists).
+ * #industry-<slug> links pick the industry. Chosen from three designs, 2026-12-07 (DECISIONS.md).
  */
 export function Industries() {
   const { active, select, tabProps, panelProps } = useTabs(list.length, 'industry');
-  const industry = list[active];
 
-  // #industry-pharma (the header's Solutions links, until the industry pages exist) scrolls here, to the marker
-  // below, and picks that industry's tab.
   useEffect(() => {
     const fromHash = (hash: string) => {
       const index = list.findIndex((item) => `#industry-${item.slug}` === hash);
@@ -54,118 +51,52 @@ export function Industries() {
     };
   }, [select]);
 
-  const stages = [
-    ...industries.core.start.map((label) => ({ label, core: true })),
-    ...industry.middle.map((label) => ({ label, core: false })),
-    { label: industry.fulfil, core: false },
-    ...industries.core.end.map((label) => ({ label, core: true })),
-  ];
-
+  const ind = list[active];
+  const mid = middleOf(ind);
   return (
     <section id="industries" className="section ind" aria-labelledby="ind-title">
       {list.map((item) => (
         <span key={item.slug} id={`industry-${item.slug}`} className="ind__anchor" aria-hidden="true" />
       ))}
       <div className="page">
-        <header className="head head--split" data-reveal>
-          <h2 id="ind-title" className="h2">
-            {industries.title} <span className="mark">{industries.titleSoft}</span>
-          </h2>
+        <header className="head head--center" data-reveal>
+          <h2 id="ind-title" className="h2">{industries.title} <span className="mark">{industries.titleSoft}</span></h2>
           <p className="lead">{industries.lead}</p>
         </header>
-
-        <div className="ind__wrap" data-reveal>
-          <div className="ind__tabs" role="tablist" aria-label="Industry" style={vars({ '--n': list.length })}>
-            {list.map((item, index) => (
-              <button key={item.name} type="button" className="ind__tab" {...tabProps(index)}>
-                <span className="ind__tab-icon">
-                  <Icon name={item.icon} size={20} />
-                </span>
-                <span className="ind__tab-text">
-                  <b>{item.tab ?? item.name}</b>
-                  <span>{item.who}</span>
-                </span>
-              </button>
-            ))}
+        <div className="ind__chips" data-reveal>
+          <div className="ind__tablist" role="tablist" aria-label="Industry">
+          {list.map((x, i) => (
+            <button key={x.slug} type="button" className="ind__chip" {...tabProps(i)}>
+              <Icon name={x.icon} size={18} />{x.tab ?? x.name}
+            </button>
+          ))}
           </div>
-
-          <div className="ind__panel" {...panelProps}>
-            <div className="ind__intro" key={`${industry.name}-intro`}>
-              <h3 className="ind__title">{industry.title}</h3>
-              <ul className="ind__points">
-                {industry.points.map((point, i) => (
-                  <li key={point} style={vars({ '--i': i })}>
-                    <Icon name="check" size={16} />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-              {hasPage(`/industries/${industry.slug}`) && (
-                <a className="ind__page" href={`/industries/${industry.slug}`}>
-                  {industries.pageLink} {inSentence(industry)}
-                  <Icon name="arrow" size={14} />
-                </a>
-              )}
-            </div>
-
-            <div className="ind__flowbox">
-              <div className="ind__legend" aria-hidden="true">
-                <span data-core>Shared by every industry</span>
-                <span>Configured for {inSentence(industry)}</span>
-                <span className="ind__record">
-                  Working record <b>{industry.record}</b> · traced by <b>{industry.trace}</b>
-                </span>
-              </div>
-              <ol className="ind__flow">
-                {stages.map((stage, index) => (
-                  <li
-                    key={stage.core ? stage.label : `${industry.name}-${index}`}
-                    data-core={stage.core || undefined}
-                    style={vars({ '--i': index })}
-                  >
-                    <span className="sr-only">{stage.core ? 'Shared stage: ' : 'Configured stage: '}</span>
-                    {stage.label}
-                  </li>
-                ))}
-              </ol>
-              <p className="ind__shared">
-                <b>Shared by every industry:</b> {industries.shared}
-              </p>
-            </div>
-
-            <div className="ind__modules">
-              <ul key={`${industry.name}-modules`}>
-                {industry.modules.map((id, i) => {
-                  const link = moduleLink(id);
-                  return (
-                    <li key={id} style={vars({ '--i': i })}>
-                      <a
-                        href={link.page ?? packs[link.pack].href}
-                        data-module={link.page ? undefined : id}
-                        data-pack={link.page ? undefined : link.pack}
-                      >
-                        <span className="ind__mod-icon">
-                          <Icon name={link.icon} size={16} />
-                        </span>
-                        {link.name}
-                        <Icon name="arrow" size={14} className="ind__mod-arrow" />
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </div>
+          {hasPage(industries.all.href) && <a className="ind__chip ind__chip--all" href={industries.all.href}>All {industries.list.length}<Icon name="arrow" size={14} /></a>}
         </div>
-
-        {hasPage(industries.all.href) && (
-          <p className="ind__all">
-            <a href={industries.all.href}>
-              See all {industries.list.length} industries
-              <Icon name="arrow" size={14} />
-            </a>
-          </p>
-        )}
+        <div className="ind__track" data-reveal {...panelProps}>
+          <ol className="ind__ends" aria-label="Shared by every industry">
+            {industries.core.start.map((s) => <li key={s}>{s}</li>)}
+          </ol>
+          <div className="ind__zone" key={ind.slug}>
+            <span className="ind__zone-label">Configured for {inSentence(ind)}</span>
+            <ol>
+              {mid.map((s, i) => <li key={s} style={vars({ '--i': i })}>{s}</li>)}
+            </ol>
+          </div>
+          <ol className="ind__ends" aria-label="Shared by every industry">
+            {industries.core.end.map((s) => <li key={s}>{s}</li>)}
+          </ol>
+        </div>
+        <div className="ind__foot" key={`${ind.slug}-f`}>
+          <h3>{ind.title}</h3>
+          <ul className="ind__mods">
+            {ind.modules.map((id) => {
+              const l = moduleLink(id);
+              return <li key={id}><a href={l.page ?? packs[l.pack].href} data-module={l.page ? undefined : id}><Icon name={l.icon} size={16} />{l.name}</a></li>;
+            })}
+          </ul>
+          {hasPage(`/industries/${ind.slug}`) && <a className="more-link" href={`/industries/${ind.slug}`}>{industries.pageLink} {inSentence(ind)}<Icon name="arrow" size={14} /></a>}
+        </div>
       </div>
     </section>
   );
