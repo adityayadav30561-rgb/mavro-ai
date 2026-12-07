@@ -34,7 +34,7 @@ large-monitor sizes. The project is on GitHub (public, by the user's choice): ht
 | 6 | Industries, "Lens": one order track whose configured middle changes per industry chip | `#industries` | Done |
 | 7 | Implementation, "Calendar" (user's pick): the phases beside the first month as thirty coloured day tiles | `#implementation` | Done (2026-12-07) |
 | 8 | CustomerProof, "Results": three results as large before/after figures, dark band | `#stories` | Done |
-| 9 | FAQ, "Reader": 16 numbered questions beside the open answer; `#faq-<question>` opens one; FAQPage data unchanged | `#faq` | Done |
+| 9 | FAQ, "Answers first" (user's pick): four most-asked answered in cards (`faq.top`), the other twelve open in place; `#faq-<question>` opens one; FAQPage data unchanged | `#faq` | Done (2026-12-07) |
 | 10 | Demo, "Open page" (blocks/DemoPanel, also on /contact): light; pitch beside the form on a paper card | `#demo` | Done |
 
 Backgrounds follow chapters (user's pick, DECISIONS.md): Hero white · Showcase paper · Connect night · Explore + Workflow white · Industries + Implementation paper · Stories night · FAQ + Demo white. PlatformIntro and WhyMavro were cut on 2026-12-07; every section was then chosen from three designs, scores in DECISIONS.md (Homepage redesign). Neighbouring headlines differ in treatment. The dev-only design lab (`/_lab?s=<section>`, `src/lab/`, never built) stays for future three-design rounds.
@@ -45,6 +45,7 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-07, **FAQ redesigned again: Answers first** (user's pick of three new designs). Checked at 1366, 1024, 390; axe clean; build and link check pass.
 - 2026-12-07, **Homepage backgrounds by chapter** (user picked plan 1 of three): Workflow and FAQ to white, Industries to paper, second sections of a chapter start half a gap below. Next: three new FAQ designs for the user to pick.
 - 2026-12-07, **Implementation switched to Calendar** at the user's choice; phase colours violet, blue, navy, deep cyan. Next (user asked): a background plan for the whole homepage (three schemes shown before changing; sections may be recoloured), then three new FAQ designs for the user to pick.
 - 2026-12-07, **Workflow switched to Rail** at the user's choice (they reviewed the three; One document had scored highest). Explore shown to the user too; no change asked, stays Platform map. Checked at 1366, 1024, 390; axe clean; build passes.

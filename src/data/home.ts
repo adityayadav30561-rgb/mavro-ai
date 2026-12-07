@@ -596,6 +596,8 @@ export const faq = {
   titleGrad: 'about MAVRO ERP.',
   more: 'Another question?',
   moreBody: 'Ask it in the demo request, or write to us.',
+  /** The most-asked questions, answered openly in cards above the rest (indexes into items; user's pick 2026-12-07). */
+  top: [0, 3, 5, 11],
   items: [
     {
       q: 'What is MAVRO ERP?',
