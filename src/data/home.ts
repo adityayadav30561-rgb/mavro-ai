@@ -49,8 +49,6 @@ export const intro = {
 export const explore = {
   title: 'Explore the platform.',
   titleSoft: 'Three packages, one system.',
-  /** Under each module's points: its own page ("See Order to Cash"). */
-  see: 'See {name}',
   packages: {
     base: {
       tab: 'Base package',

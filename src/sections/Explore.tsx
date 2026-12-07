@@ -1,8 +1,6 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { openCatalogue } from '../components/catalogue';
+import { useEffect, useState } from 'react';
 import { Icon, type IconName } from '../components/Icon';
-import { ChainDiagram } from '../blocks/ChainDiagram';
-import { ScreenFrame } from '../blocks/ScreenFrame';
+import { CX, VIEW_H, W, face, left, plates, right, tiles } from '../blocks/plates';
 import { explore } from '../data/home';
 import { hasPage } from '../links';
 import {
@@ -19,102 +17,49 @@ import {
   type Pack,
 } from '../data/modules';
 import { useTabs, vars } from '../motion/hooks';
-import { SpecialVisual } from './explore/SpecialVisual';
+import './platform-intro.css';
 import './explore.css';
 
 interface Item {
   id: string;
   name: string;
   icon: IconName;
-  kicker: string;
-  title: string;
   body: string;
-  points: string[];
-  visual: ReactNode;
-  /** A full product screenshot: the panel gives it more room and lets it run off the edges. */
-  shot?: boolean;
 }
 
 const capabilities = [baseFeatured, ...baseCapabilities];
 const portalList = [vendorPortal, ...channelPortals];
-const portalIcons: Record<string, IconName> = {
-  vendor: 'procurement',
-  distributor: 'distribution',
-  dealer: 'warehouse',
-  retailer: 'sales',
-};
+const portalIcons: Record<string, IconName> = { vendor: 'procurement', distributor: 'distribution', dealer: 'warehouse', retailer: 'sales' };
 
+/* Each package's featured modules (home.ts explore.packages.*.featured), with the line that says what each does. */
 const items: Record<Pack, Item[]> = {
   base: explore.packages.base.featured.map((id) => {
     const module = moduleById(id);
-    const capability = capabilities.find((c) => c.id === id)!;
-    return {
-      id,
-      name: module.name,
-      icon: module.icon,
-      kicker: module.summary,
-      title: module.name,
-      body: capability.body,
-      points: capability.tags,
-      visual: (
-        <ScreenFrame
-          screen={explore.packages.base.screens[id as keyof typeof explore.packages.base.screens].screen}
-          alt={explore.packages.base.screens[id as keyof typeof explore.packages.base.screens].alt}
-          sizes="(max-width: 1023px) 150vw, 48rem"
-          variant="bleed"
-          note={explore.sample}
-        />
-      ),
-      shot: true,
-    };
+    return { id, name: module.name, icon: module.icon, body: capabilities.find((c) => c.id === id)!.body };
   }),
   portal: explore.packages.portal.featured.map((id) => {
     const portal = portalList.find((p) => p.id === id)!;
-    return {
-      id,
-      name: portal.name,
-      icon: portalIcons[id],
-      kicker: id === 'vendor' ? portal.layer : `${portal.layer} sales`,
-      title: portal.name,
-      body: portal.body,
-      points: portal.points,
-      visual: (
-        <ChainDiagram
-          title={explore.chainTitle}
-          nodes={explore.chain}
-          core="company"
-          active={id}
-          badge={explore.chainBadge}
-        />
-      ),
-    };
+    return { id, name: portal.name, icon: portalIcons[id], body: portal.body };
   }),
   premium: explore.packages.premium.featured.map((id) => {
     const module = moduleById(id);
-    const feature = premiumById(id);
-    return {
-      id,
-      name: module.name,
-      icon: module.icon,
-      kicker: module.name,
-      title: feature.title,
-      body: feature.body,
-      points: feature.points,
-      visual: <SpecialVisual kind={feature.visual} />,
-    };
+    return { id, name: module.name, icon: module.icon, body: premiumById(id).body };
   }),
 };
 
-const order: Pack[] = ['base', 'portal', 'premium'];
+/* Top to bottom, as the plates stack; Base is picked first. */
+const order: Pack[] = ['premium', 'portal', 'base'];
+const BASE = 2;
 const packIcons: Record<Pack, IconName> = { base: 'layers', portal: 'distribution', premium: 'rocket' };
 const counts: Record<Pack, number> = {
   base: byPack('base').length,
   portal: byPack('portal').length || portalList.length,
   premium: byPack('premium').length,
 };
+const yOf = (key: Pack) => plates.find((p) => p.key === key)!.y;
 
-/* Links anywhere on the page (nav, footer, mega-menu, platform diagram) open the matching package. */
-const anchors: Record<string, number> = { '#modules': 0, '#portals': 1, '#premium': 2 };
+/* Links anywhere on the page (nav, footer, mega-menu) open the matching package. */
+const anchors: Record<string, Pack> = { '#modules': 'base', '#portals': 'portal', '#premium': 'premium' };
 
 /** A featured module's own page (by its module or portal id), or null while it has none. */
 const pageOf = (id: string) => {
@@ -122,91 +67,23 @@ const pageOf = (id: string) => {
   return entry && hasPage(modulePage(entry)) ? modulePage(entry) : null;
 };
 
-/** One package: its featured modules as a vertical tab list beside a panel with the module's story and screen. */
-function PackageView({ pack, initial = 0 }: { pack: Pack; initial?: number }) {
-  const list = items[pack];
-  const copy = explore.packages[pack];
-  const { active, tabProps, panelProps } = useTabs(list.length, `xp-${pack}`, initial);
-  const item = list[active];
-  const page = pageOf(item.id);
-
-  return (
-    <div className="xp__stage">
-      <div className="xp__rail">
-        <div className="xp__tabs" role="tablist" aria-label={copy.tab} aria-orientation="vertical">
-          {list.map((entry, index) => (
-            <button key={entry.id} type="button" className="xp__tab" {...tabProps(index)}>
-              <span className="xp__tab-icon">
-                <Icon name={entry.icon} size={20} />
-              </span>
-              <span className="xp__tab-name">{entry.name}</span>
-            </button>
-          ))}
-        </div>
-        {copy.all &&
-          (hasPage(packs[pack].page) ? (
-            <a className="xp__all" href={packs[pack].page}>
-              <Icon name="layers" size={16} />
-              {copy.all.replace('{n}', String(counts[pack]))}
-              <Icon name="arrow" size={14} className="btn__arrow" />
-            </a>
-          ) : (
-            <button type="button" className="xp__all" onClick={() => openCatalogue(pack)}>
-              <Icon name="layers" size={16} />
-              {copy.all.replace('{n}', String(counts[pack]))}
-              <Icon name="arrow" size={14} className="btn__arrow" />
-            </button>
-          ))}
-      </div>
-
-      <div className="xp__panel" data-shot={item.shot || undefined} {...panelProps}>
-        <div className="xp__text" key={`${item.id}-text`}>
-          <h3 className="xp__title">{item.title}</h3>
-          <p className="xp__body">{item.body}</p>
-          <ul className="xp__points">
-            {item.points.map((point, i) => (
-              <li key={point} style={vars({ '--i': i })}>
-                <Icon name="check" size={16} />
-                {point}
-              </li>
-            ))}
-          </ul>
-          {page && (
-            <a className="xp__see" href={page}>
-              {explore.see.replace('{name}', item.name)}
-              <Icon name="arrow" size={14} />
-            </a>
-          )}
-        </div>
-        <div className="xp__visual" key={`${item.id}-visual`} data-shot={item.shot || undefined}>
-          {item.visual}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /**
- * Explore the platform: the Base package, the Portals and the Premium package as three tabs, each showing
- * its strongest modules in full (story, capabilities, an illustrative screen). The full catalogue is one
- * click away in the Platform menu. Replaces the earlier three sections (snapshot in legacy/).
+ * Explore the platform as a map: the three packages are plates stacked on the shared data (blocks/plates.ts),
+ * each with its tab beside it; picking one lifts its plate and lays out its featured modules as cards, each
+ * saying what the module does and opening its page, with the whole package one card further. No screens here:
+ * the Showcase above carries them. Chosen from three designs, 2026-12-07 (DECISIONS.md, Homepage redesign).
  */
 export function Explore() {
-  const { active, select, tabProps, panelProps } = useTabs(order.length, 'pack');
+  const { active, select, tabProps, panelProps } = useTabs(order.length, 'pack', BASE);
   const pack = order[active];
-  // A link elsewhere can ask for one module (data-module="tms"); n remounts the package view to apply it.
-  const [focus, setFocus] = useState<{ id: string; n: number } | null>(null);
-  const initial = focus
-    ? Math.max(
-        0,
-        items[pack].findIndex((item) => item.id === focus.id),
-      )
-    : 0;
+  const copy = explore.packages[pack];
+  // A link elsewhere can ask for one module (data-module="tms"): its package opens and its card is marked.
+  const [focus, setFocus] = useState<string | null>(null);
 
-  // Old anchors keep working: #modules, #portals and #premium scroll here (the markers below) and pick the tab.
+  // #modules, #portals and #premium scroll here (the markers below) and pick the package.
   useEffect(() => {
     const fromHash = (hash: string) => {
-      if (hash in anchors) select(anchors[hash]);
+      if (hash in anchors) select(order.indexOf(anchors[hash]));
     };
     fromHash(window.location.hash);
     const onClick = (event: MouseEvent) => {
@@ -214,8 +91,7 @@ export function Explore() {
       if (!link) return;
       const hash = link.getAttribute('href') ?? '';
       fromHash(hash);
-      const id = link.dataset.module;
-      if (id && hash in anchors) setFocus((f) => ({ id, n: (f?.n ?? 0) + 1 }));
+      if (hash in anchors) setFocus(link.dataset.module ?? null);
     };
     const onHash = () => fromHash(window.location.hash);
     document.addEventListener('click', onClick);
@@ -227,43 +103,100 @@ export function Explore() {
   }, [select]);
 
   return (
-    <section id="explore" className="section xp" aria-labelledby="xp-title">
-      <span id="modules" className="xp__anchor" aria-hidden="true" />
-      <span id="portals" className="xp__anchor" aria-hidden="true" />
-      <span id="premium" className="xp__anchor" aria-hidden="true" />
+    <section id="explore" className="section plat" aria-labelledby="plat-title">
+      <span id="modules" className="plat__anchor" aria-hidden="true" />
+      <span id="portals" className="plat__anchor" aria-hidden="true" />
+      <span id="premium" className="plat__anchor" aria-hidden="true" />
 
-      <div className="page">
-        <header className="head head--split" data-reveal>
-          <h2 id="xp-title" className="h2">
+      <div className="page plat__grid">
+        <div className="plat__side">
+          <h2 id="plat-title" className="h2" data-reveal>
             {explore.title} <span className="soft">{explore.titleSoft}</span>
           </h2>
-        </header>
-
-        <div className="xp__packs" role="tablist" aria-label="Packages" data-reveal>
-          {order.map((key, index) => {
-            const copy = explore.packages[key];
-            return (
-              <button key={key} type="button" className="xp__pack" data-pack={key} {...tabProps(index)}>
-                <span className="xp__pack-icon">
-                  <Icon name={packIcons[key]} size={20} />
-                </span>
-                <span className="xp__pack-text">
-                  <span className="xp__pack-name">{copy.tab}</span>
-                  <span className="xp__pack-blurb">{copy.blurb}</span>
-                </span>
-                <span className="xp__pack-count num">
-                  {counts[key]}
-                  <small>{copy.unit}</small>
-                </span>
-              </button>
-            );
-          })}
+          <div className="plat__map" data-reveal>
+            <svg viewBox={`0 0 400 ${VIEW_H}`} aria-hidden="true">
+              <defs>
+                <linearGradient id="plat-brand" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#7a36fb" />
+                  <stop offset=".5" stopColor="#0a48fd" />
+                  <stop offset="1" stopColor="#03c8fd" />
+                </linearGradient>
+                <linearGradient id="plat-top" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#ffffff" />
+                  <stop offset="1" stopColor="#edf0fb" />
+                </linearGradient>
+              </defs>
+              {[...plates].reverse().map((p) => (
+                <g key={p.key} className="intro__plate" data-tier={p.key} data-hot={p.key === pack || undefined}>
+                  <polygon points={left(p.y)} className="intro__side intro__side--l" />
+                  <polygon points={right(p.y)} className="intro__side intro__side--r" />
+                  <polygon points={face(p.y)} fill={p.key === 'data' ? 'url(#plat-brand)' : 'url(#plat-top)'} className="intro__face" />
+                  {p.key !== 'data' &&
+                    tiles(p.y, Math.min(5, items[p.key].length)).map((pts, i) => <polygon key={i} points={pts} className="intro__tile" />)}
+                </g>
+              ))}
+              <line className="plat__lead" x1={CX + W} y1={yOf(pack)} x2={400} y2={yOf(pack)} />
+            </svg>
+            <div className="plat__tabs" role="tablist" aria-label="Packages" aria-orientation="vertical">
+              {order.map((key, i) => (
+                <button key={key} type="button" className="plat__tab" {...tabProps(i)} style={vars({ '--y': `${(yOf(key) / VIEW_H) * 100}%` })}>
+                  <span className="plat__tab-name">
+                    <Icon name={packIcons[key]} size={18} />
+                    {explore.packages[key].tab}
+                  </span>
+                  <span className="plat__tab-count">
+                    <b className="num">{counts[key]}</b> {explore.packages[key].unit}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <div className="xp__body-wrap" data-pack={pack} data-reveal {...panelProps} tabIndex={-1}>
-          <PackageView key={`${pack}-${focus?.n ?? 0}`} pack={pack} initial={initial} />
+        <div className="plat__panel" {...panelProps}>
+          <ul className="plat__cards" key={pack}>
+            {items[pack].map((item, i) => {
+              const page = pageOf(item.id);
+              const inner = (
+                <>
+                  <span className="plat__icon">
+                    <Icon name={item.icon} size={20} />
+                  </span>
+                  <b>
+                    {item.name}
+                    {page && <Icon name="arrow" size={14} className="plat__go" />}
+                  </b>
+                  <span className="plat__body">{item.body}</span>
+                </>
+              );
+              return (
+                <li key={item.id} style={vars({ '--i': i })} data-focus={item.id === focus || undefined}>
+                  {page ? (
+                    <a className="plat__card" href={page}>
+                      {inner}
+                    </a>
+                  ) : (
+                    <div className="plat__card">{inner}</div>
+                  )}
+                </li>
+              );
+            })}
+            {copy.all && (
+              <li style={vars({ '--i': items[pack].length })}>
+                <a className="plat__card plat__card--all" href={hasPage(packs[pack].page) ? packs[pack].page : '/platform'}>
+                  <span className="plat__icon">
+                    <Icon name="layers" size={20} />
+                  </span>
+                  <b>
+                    {copy.all.replace('{n}', String(counts[pack]))}
+                    <Icon name="arrow" size={14} className="plat__go" />
+                  </b>
+                  <span className="plat__body">{copy.blurb}</span>
+                </a>
+              </li>
+            )}
+          </ul>
         </div>
-
       </div>
     </section>
   );
