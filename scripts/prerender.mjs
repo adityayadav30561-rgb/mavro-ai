@@ -20,7 +20,7 @@ const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
 const ssr = path.join(root, 'dist-ssr');
 
-const { llmsTxt, loadAllContent, loadAllPosts, render, renderHead, routes, site } = await import(
+const { clientRoute, llmsTxt, loadAllContent, loadAllPosts, render, renderHead, routes, site } = await import(
   pathToFileURL(path.join(ssr, 'entry-server.js')).href
 );
 // Module content loads per page in the browser; here every page, title and structured data needs it, so load it all.
@@ -75,6 +75,11 @@ function pagePreloads(route) {
 // no trailing slash (a <path>/index.html would be redirected to /<path>/). Otherwise folders with index.html, for the
 // Apache rules in public/.htaccess.
 const pages = process.env.HOSTING === 'pages';
+// The route as the browser needs it (src/entry-client.tsx), so it never loads the whole route table. '<' is escaped so
+// no text in it can close the script element.
+const routeData = (route) =>
+  `\n    <script type="application/json" id="route-data">${JSON.stringify(clientRoute(route)).replace(/</g, '\\u003c')}</script>`;
+
 const outFile = (route) =>
   route.path === '/'
     ? 'index.html'
@@ -92,7 +97,10 @@ for (const route of routes) {
   const lang = (route.locale ?? site.locale).lang;
   const html = template
     .replace('<html lang="en-IN">', () => `<html lang="${lang}">`)
-    .replace(/<!--head:start-->[\s\S]*?<!--head:end-->/, () => renderHead(route) + fontPreload + pagePreloads(route))
+    .replace(
+      /<!--head:start-->[\s\S]*?<!--head:end-->/,
+      () => renderHead(route) + fontPreload + pagePreloads(route) + routeData(route),
+    )
     .replace('<!--app-html-->', () => body);
   if (html === template) throw new Error('prerender: markers not found in dist/index.html');
 

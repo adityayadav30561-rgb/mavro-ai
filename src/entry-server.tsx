@@ -8,7 +8,7 @@ export { loadAllPosts } from './data/posts';
 export { site } from './data/site';
 export { renderHead } from './seo/head';
 export { llmsTxt } from './seo/llms';
-export { notFoundRoute, routes } from './routes';
+export { clientRoute, notFoundRoute, routes } from './routes';
 
 /** Static HTML for one route, injected into its file by scripts/prerender.mjs. */
 export async function render(route: Route) {

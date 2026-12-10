@@ -15,6 +15,8 @@ import { packageContent, platformPage } from './data/packages';
 import { site } from './data/site';
 import type { Crumb } from './routing';
 import { faqPage, moduleSoftware } from './seo/schema';
+import { setPaths } from './links';
+import { loadPageModule } from './page-loader';
 
 /*
  * Every page of the site, in one table. The same entries drive:
@@ -450,21 +452,39 @@ export const routes: Route[] = [
   notFoundRoute,
 ];
 
+setPaths(routes.map((route) => route.path));
+
 /** The route for a browser path ('/x/', '/x/index.html' and '/x' are the same page); unknown paths get the 404. */
 export function findRoute(pathname: string): Route {
   const path = pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/';
   return routes.find((route) => route.path === path) ?? notFoundRoute;
 }
 
-type PageModule = { Page: ComponentType };
-const pages = import.meta.glob<PageModule>('./pages/*.tsx');
-
 /** Loads a route's page module (its own chunk). */
-export function loadPage(route: Route): Promise<PageModule> {
+export function loadPage(route: Pick<Route, 'page'>): Promise<{ Page: ComponentType }> {
   // The library's samples read Order to Cash's content when the module loads, so that content comes first.
   if (import.meta.env.DEV && route.page === 'Library') return loadContent(['order-to-cash']).then(() => import('./library/Library'));
   if (import.meta.env.DEV && route.page === 'Lab') return import('./lab/Lab');
-  const load = pages[`./pages/${route.page}.tsx`];
-  if (!load) throw new Error(`routes: no page module src/pages/${route.page}.tsx for ${route.path}`);
-  return load();
+  return loadPageModule(route.page);
 }
+
+/** What the browser needs of a route, written into each prerendered page (scripts/prerender.mjs) so the browser
+ *  never imports this file: which page module, the breadcrumbs, the content to load first, and every page's path
+ *  (src/links.ts: a link shows its page once that page exists). */
+export interface ClientRoute {
+  path: string;
+  page: string;
+  crumbs: Crumb[];
+  content?: readonly ModuleSlug[];
+  posts?: readonly string[];
+  paths: string[];
+}
+
+export const clientRoute = (route: Route): ClientRoute => ({
+  path: route.path,
+  page: route.page,
+  crumbs: route.crumbs,
+  content: route.content,
+  posts: route.posts,
+  paths: routes.map((r) => r.path),
+});

@@ -1,5 +1,3 @@
-import { routes } from './routes';
-
 /**
  * A link in the navigation (header, menus, drawer, footer). It names the page it belongs to (`page`, a route
  * path from SITE-PLAN.md) and, until that page is built, where to send people instead (`fallback`, usually the
@@ -14,7 +12,13 @@ export interface Link {
   fallback?: string | null;
 }
 
-const paths = new Set(routes.map((route) => route.path));
+// Every page's path. Set by routes.ts on the server and in development, and in the browser from the page's own HTML
+// (entry-client.tsx), so the browser never loads the full route table and every page's content with it.
+const paths = new Set<string>();
+export function setPaths(list: readonly string[]) {
+  paths.clear();
+  for (const path of list) paths.add(path);
+}
 
 /** True once the site has a page at this path. */
 export const hasPage = (path: string) => paths.has(path);
