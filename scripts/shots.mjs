@@ -83,6 +83,9 @@ for (const name of names) {
   const [large, small] = phone ? [1170, 780] : [2880, 1440];
   await sharp(full).resize(large).webp({ quality: 82 }).toFile(`${target}@2x.webp`);
   await sharp(full).resize(small).webp({ quality: 84 }).toFile(`${target}.webp`);
+  // AVIF copies, served first (src/components/Screen.tsx; settings in scripts/screens-avif.mjs)
+  await sharp(full).resize(large).avif({ quality: 50, effort: 2 }).toFile(`${target}@2x.avif`);
+  await sharp(full).resize(small).avif({ quality: 55, effort: 4 }).toFile(`${target}.avif`);
   await sharp(full).resize(small).png().toFile(path.join(work, `${name.replace('/', '__')}-preview.png`));
   console.log(`captured ${name}${phone ? ' (phone)' : ''}`);
 }

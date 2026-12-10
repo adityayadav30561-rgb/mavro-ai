@@ -45,6 +45,15 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-10, **Code speed phases A–E** (user: sections should show without the code, fewer script files, smaller
+  images for phones, and screens loading slowly since a code change). [SPEED-PLAN.md](SPEED-PLAN.md), "Progress".
+  A: published file names have no `@` (Cloudflare redirected `@2x` screens in a loop, so screens on 125%/150% Windows
+  laptops loaded late), and the bleed hero hint is 64vw. B: the reveal script sits at the end of the body; with
+  scripts blocked every page reads complete. C: the main script went from 505 kB to 254 kB, because the browser reads
+  its route from the page's `route-data` JSON. D: every screen has AVIF copies, about 40% smaller, served by
+  `Screen.tsx` in a `<picture>` (`npm run screens:avif`; `npm run shots` writes both). E: `qa/speed.cjs` is the budget
+  check. Hydration on 107 pages: 0 errors.
+
 - 2026-12-10, **mavro.tech moved off Namecheap to Cloudflare Workers** (static files, free plan; `wrangler.jsonc`, Worker `mavro-ai`, built by Cloudflare on every push to main with HOSTING=pages). All 106 sitemap pages checked on the test address: no errors, median load 0.49 s (was about 2 s). DNS: the mavro.tech A record to Namecheap (198.54.121.233, proxied) was deleted for the Worker's custom domain; add it back to return. The temporary Cache Rule was deleted again. The GitHub workflow now only clears Cloudflare's cache on push; the Namecheap FTP upload runs only by hand. Then: redirect rule www to mavro.tech, Always Use HTTPS and TLS 1.2 minimum (all checked). Open: delete the mavro.tech folder and add-on domain on Namecheap after a few quiet days; Step 6 switches (Tiered Cache, Early Hints, HTTP/3, Email Address Obfuscation off); SPEED-PLAN Phases 2–5 in code.
 - 2026-12-10, **Hosting is the bottleneck** (cPanel: CPU and I/O limits hit 163 times in 7 days; sites load in minutes from Kolkata and Noida). Fix under way: Cloudflare serves the pages (SPEED-PLAN Phase 1). CF_API_TOKEN and CF_ZONE_ID saved in GitHub by the user; the deploy now clears Cloudflare's cache after each upload.
 - 2026-12-10, **Speed plan written** (user: other pages still slow; wants every page near 1 s): [SPEED-PLAN.md](SPEED-PLAN.md), Phases 0–5. Measured: HTML not cached by Cloudflare (DYNAMIC), the reveal still waits for the main script (DOMContentLoaded), 22–24 script files per page, the hero screenshot is the slowest item. Next: the user approves the plan; Phase 1 needs their Cloudflare dashboard and an API token.

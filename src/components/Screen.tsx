@@ -6,10 +6,14 @@ import type { ModuleSlug } from '../data/modules/slugs';
  *   desktop  1440 × 960 at two widths, 1440 (name.webp) and 2880 (name@2x.webp)
  *   phone    390 × 844 at two widths, 780 (name.webp) and 1170 (name@2x.webp)
  *
+ * each also as AVIF (name.avif, name@2x.avif), which the browser takes first.
+ *
  * Homepage screens sit in src/assets/screens/; module screens in src/assets/screens/<slug>/ and are named
  * '<slug>/<file>' (prototype/modules/<slug>/<file>.html).
  */
 const files = import.meta.glob<string>('../assets/screens/**/*.webp', { eager: true, import: 'default' });
+// AVIF copies, about 40% smaller (scripts/screens-avif.mjs); offered first, the WebP stays the fallback.
+const avifs = import.meta.glob<string>('../assets/screens/**/*.avif', { eager: true, import: 'default' });
 
 const sizes = {
   desktop: { width: 1440, height: 960, small: 1440, large: 2880 },
@@ -64,7 +68,9 @@ export function Screen({
   const large = files[`../assets/screens/${name}@2x.webp`];
   if (!small) throw new Error(`Screen: no capture for "${name}" (run npm run shots ${name})`);
   const size = sizes[device];
-  const image = (
+  const smallAvif = avifs[`../assets/screens/${name}.avif`];
+  const largeAvif = avifs[`../assets/screens/${name}@2x.avif`];
+  const img = (
     <img
       src={small}
       srcSet={large ? `${small} ${size.small}w, ${large} ${size.large}w` : undefined}
@@ -78,6 +84,18 @@ export function Screen({
       // with it. Lowercase spread: React 18 passes fetchpriority through only as a plain attribute.
       {...(priority ? { fetchpriority: 'high' } : {})}
     />
+  );
+  const image = smallAvif ? (
+    <picture>
+      <source
+        type="image/avif"
+        srcSet={largeAvif ? `${smallAvif} ${size.small}w, ${largeAvif} ${size.large}w` : smallAvif}
+        sizes={hint}
+      />
+      {img}
+    </picture>
+  ) : (
+    img
   );
 
   // A phone screen sits in a drawn device: rim, bezel, the glass with its Dynamic Island, and the side buttons.

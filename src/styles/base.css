@@ -414,6 +414,11 @@ canvas {
   height: auto;
 }
 
+/* The AVIF wrapper (components/Screen.tsx) takes no box: the image lays out as before. */
+.screen picture {
+  display: contents;
+}
+
 /* A phone screen (390 × 844 capture) in a device drawn here, not in the capture: a graphite rim with a light
    edge, a black bezel, the glass with the Dynamic Island and a faint sheen, and the side buttons. Every size is a
    share of the phone's width or height, so the device scales as one piece. */

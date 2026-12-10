@@ -46,6 +46,21 @@ some on 2026-12-03 before mavro.tech was on the hosting. The account is shared w
 the same limits. Between bursts usage is about 5% with 1–2 entry processes, so the slow hours today were the
 shared server itself. Phase 1 started: the deploy now clears Cloudflare's cache once CF_API_TOKEN and CF_ZONE_ID are set.
 
+## Progress (2026-12-10)
+
+| Phase | State | What was done |
+|---|---|---|
+| 0 | Done | `qa/speed.cjs`: ten pages, budget per page, `SLOW=1` adds a throttled phone |
+| 1 | Done, beyond plan | mavro.tech moved off Namecheap to Cloudflare Workers static hosting (wrangler.jsonc); www and http redirect; Namecheap upload by hand only |
+| 2 | Done | Reveal script at the end of the body (runs before the app's script); with all scripts blocked every page reads complete |
+| 3 | Done in part | Main script 505 → 254 kB (135 → 82 kB gzip): the browser reads its route from the page (`route-data`) instead of importing routes.ts and every page's content. Grouping the 15–20 small block files was tried twice and dropped: one shared file pulled homepage and explorer content into every page; Rollup's experimentalMinChunkSize merged posts into other files and broke the prerender's preloads. The small files are preloaded together over one connection, so they cost little. |
+| 4 | Done | Screens: no `@` in published names (Cloudflare redirected `@2x` files in a loop: screens on 125%/150% Windows laptops loaded late); bleed hero hint 64vw, so those laptops take the 1x file (100 kB, not 270 kB); AVIF copies of every screen, about 40% smaller (`npm run screens:avif`; `npm run shots` writes both) |
+| 5 | Done | The check above; run it before and after speed-sensitive changes |
+
+Live, desktop 1366 at 125% (from a US server, 2026-12-10, before AVIF): LCP 0.46–1.56 s on the ten pages, no section blank.
+
+AVIF sizes: the asset-management hero is 60 kB at 1x (WebP 100 kB) and 2x files are 136–155 kB (WebP about 244 kB). A phone at 390 takes the 1x file.
+
 ## Phases
 
 Each phase ends with the same check: `node qa/speed.cjs` (Phase 0) on the ten test pages, before and after, numbers

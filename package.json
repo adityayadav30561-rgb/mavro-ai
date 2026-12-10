@@ -8,6 +8,7 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
+    "screens:avif": "node scripts/screens-avif.mjs",
     "shots": "node scripts/shots.mjs",
     "brand": "node scripts/brand.mjs",
     "clients": "node scripts/clients.mjs",
