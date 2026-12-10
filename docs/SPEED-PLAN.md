@@ -1,0 +1,85 @@
+# Speed plan: every page in about 1 second
+
+User, 2026-12-10: "homepage loading fast, but other pages are still taking a ton of time. I want a phased plan where
+we bring the loading time of any page near 1 second."
+
+**Target.** On a laptop on Indian broadband, every page shows its main content (Largest Contentful Paint, LCP) in
+about 1 s and has finished loading (the tab spinner stops) in under 1.5 s. On a mid-range phone on 4G, LCP is under
+2.5 s (Google's "good"). No section is ever blank while the page loads.
+
+## What the measurements show (2026-12-10, live site)
+
+| Page | HTML wait (TTFB) | First paint | Main content (LCP) | Spinner stops | Files |
+|---|---|---|---|---|---|
+| / | 0.48–0.86 s | 1.1 s | 1.5 s | 1.4–2.0 s | 25 |
+| /industries/printing-packaging | 0.25–0.74 s | 0.5–0.9 s | 1.8 s | 1.8–2.0 s | 30 |
+| /modules/data-analytics | 0.25–0.48 s | 0.5–1.1 s | 1.9 s | 2.0 s | 35 |
+
+Measured from a US server; from India every round trip is longer, which matches the user's screenshots (blank white
+page, empty screen panel, blank sections, spinner still going).
+
+What is slow, in order of size:
+
+1. **Cloudflare does not cache the pages.** HTML is served `cf-cache-status: DYNAMIC`, `max-age=0`: every visit goes
+   to the Namecheap server and back. Images and scripts are cached only after someone in that region has already loaded
+   them (`MISS` on first fetch). This is the blank white page.
+2. **Sections wait for the code.** The reveal script added on 2026-12-10 runs at DOMContentLoaded, but the browser
+   holds DOMContentLoaded until the main script has downloaded and run. So below the fold stays blank until the code
+   arrives (29–35 sections unrevealed at load on a slow CPU).
+3. **Too many script files.** A module or industry page loads 22–24 separate script files (index 135 KB plus
+   about 20 small blocks) before it is interactive.
+4. **The hero screen arrives late.** The product screenshot in each page hero (80–100 KB) is the largest thing on the
+   page and is what LCP waits for; on a slow line the panel is empty first.
+5. **A Cloudflare extra.** Email address obfuscation adds a blocking script (`email-decode.min.js`) to every page.
+
+The pages are not heavy (about 0.4–0.5 MB each): the time is lost in waiting, not in size.
+
+## Phases
+
+Each phase ends with the same check: `node qa/speed.cjs` (Phase 0) on the ten test pages, before and after, numbers
+written into this file; then build, deploy and check the live site.
+
+### Phase 0: a speed check we can repeat
+- `qa/speed.cjs`: ten test pages (home, explore, one industry, one module of each kind, a blog post, contact,
+  pricing/packages, a city page), laptop and phone, normal and slowed CPU and network; reports TTFB, first paint, LCP,
+  spinner stop, files and bytes, sections still blank.
+- One real reading from India (PageSpeed Insights, or WebPageTest from Mumbai) for the same pages.
+- **Done when:** the baseline table above is redone with all ten pages and the India reading.
+
+### Phase 1: serve pages from Cloudflare (largest gain; needs the Cloudflare dashboard)
+- Cache rule: cache every page (HTML too) at Cloudflare's edge, so India is served from an Indian location, not
+  from the server.
+- Clear that cache after every deploy: the deploy workflow calls Cloudflare's purge (needs a Cloudflare API token
+  saved as a GitHub secret; the user creates it).
+- Turn on Tiered Cache, Early Hints, HTTP/3; turn off Email Address Obfuscation (the one email on the site stays a
+  normal link).
+- **Done when:** pages return `cf-cache-status: HIT`; TTFB under 0.15 s from India.
+
+### Phase 2: nothing waits for the code
+- Reveal runs while the page is being read (script at the end of the page body), not at DOMContentLoaded, so
+  sections appear even if the code is slow or fails.
+- Everything in the first screen (header, hero, its screenshot) looks final without code.
+- Hero screenshot of every page loads first: high priority, preload link in the page head, right size for the
+  screen.
+- **Done when:** with the code blocked entirely, every page reads and looks complete; LCP no longer waits on scripts.
+
+### Phase 3: fewer and smaller files
+- Group the 20+ block scripts into a few shared files; check what is inside the 135 KB main file and cut what a page
+  does not need.
+- Static sections do not need React on the visitor's side: send code only for the parts that move or respond
+  (menus, tabs, forms, explorer).
+- **Done when:** a module or industry page loads at most 6 script files and under 100 KB of script.
+
+### Phase 4: images
+- Each screenshot in two or three sizes (phones get the small one), AVIF with WebP fallback.
+- Client logos in one small file; everything below the fold loads only when it nears the screen.
+- **Done when:** a phone downloads under 250 KB for the first screen of any page.
+
+### Phase 5: keep it fast
+- `qa/speed.cjs` with a budget (LCP, script size, file count) runs before every deploy and fails the build if a page
+  gets slower.
+- Real-visitor speed from Cloudflare Web Analytics and Search Console's Core Web Vitals, checked monthly.
+- **Done when:** the budget is in the deploy and the ten pages meet the target.
+
+Phases 1 and 2 bring most of the gain (pages from an Indian edge, no blank sections). Phases 3 and 4 take it from
+about 1.5 s to about 1 s, and Phase 5 holds it.
