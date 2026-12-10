@@ -1,0 +1,14 @@
+// Cloudflare Workers static hosting for mavro.tech (docs/SPEED-PLAN.md). Cloudflare builds this repo on every push to
+// main with the build command `npm run build` and the build variable HOSTING=pages (pages as <path>.html, plus
+// _headers), then runs `npx wrangler deploy`, which uploads dist/. No server code: only static files.
+{
+  "name": "mavro-site",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./dist",
+    // /contact serves contact.html; /contact/ and /contact.html redirect to /contact
+    "html_handling": "drop-trailing-slash",
+    // unknown paths get the site's own 404 page with status 404
+    "not_found_handling": "404-page"
+  }
+}
