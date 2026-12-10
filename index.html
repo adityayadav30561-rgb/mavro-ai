@@ -17,9 +17,16 @@
     <link rel="manifest" href="/site.webmanifest" />
     <script>
       document.documentElement.classList.add('js');
-      // Reveal content as it scrolls into view without waiting for the app bundle (slow devices and networks would
-      // otherwise see blank sections). The app's own useViewportFlags (motion/hooks.ts) covers elements it adds later.
-      document.addEventListener('DOMContentLoaded', function () {
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script>
+      // Reveal content as it scrolls into view while the page is still loading. This runs as soon as the page's HTML
+      // has been read, before the app's script has downloaded or run (DOMContentLoaded would wait for it), so a slow
+      // network or device never leaves sections blank. The app's useViewportFlags (motion/hooks.ts) covers what it
+      // adds later.
+      (function () {
         var els = document.querySelectorAll('[data-reveal]');
         if (!('IntersectionObserver' in window)) {
           els.forEach(function (el) { el.setAttribute('data-in', ''); });
@@ -33,11 +40,8 @@
           });
         }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
         els.forEach(function (el) { io.observe(el); });
-      });
+      })();
     </script>
-  </head>
-  <body>
-    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/entry-client.tsx"></script>
   </body>
 </html>
