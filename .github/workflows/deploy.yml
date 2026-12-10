@@ -1,6 +1,8 @@
-# Deploy the MAVRO site to Namecheap hosting (https://mavro.tech) by FTP.
+# Since 2026-12-10 mavro.tech is served by Cloudflare Workers (wrangler.jsonc): Cloudflare builds and deploys every push
+# to main itself. This workflow, on a push, only clears Cloudflare's cache. The Namecheap upload below is kept for
+# going back to the old hosting and runs only by hand (Actions tab > Deploy to Namecheap > Run workflow).
 #
-# Runs on every push to main, or by hand (Actions tab > Deploy to Namecheap > Run workflow). It builds the site
+# Old hosting: Namecheap (https://mavro.tech) by FTP. It builds the site
 # (npm run build: typecheck, bundle, prerender) and uploads dist/ (with .htaccess) to the hosting. Only changed files
 # are sent: the action keeps a small state file, .ftp-deploy-sync-state.json, on the server.
 #
@@ -37,26 +39,26 @@ jobs:
       CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
     steps:
       - name: Skip until the FTP secrets are set
-        if: env.FTP_SERVER == ''
+        if: env.FTP_SERVER == '' && github.event_name == 'workflow_dispatch'
         run: echo "::notice::FTP_SERVER is not set, so nothing was deployed. See the top of .github/workflows/deploy.yml."
 
       - uses: actions/checkout@v4
-        if: env.FTP_SERVER != ''
+        if: env.FTP_SERVER != '' && github.event_name == 'workflow_dispatch'
 
       - uses: actions/setup-node@v4
-        if: env.FTP_SERVER != ''
+        if: env.FTP_SERVER != '' && github.event_name == 'workflow_dispatch'
         with:
           node-version: 22
           cache: npm
 
       - name: Build
-        if: env.FTP_SERVER != ''
+        if: env.FTP_SERVER != '' && github.event_name == 'workflow_dispatch'
         run: |
           npm ci --no-audit --no-fund
           npm run build
 
       - name: Upload to Namecheap
-        if: env.FTP_SERVER != ''
+        if: env.FTP_SERVER != '' && github.event_name == 'workflow_dispatch'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -67,7 +69,7 @@ jobs:
           server-dir: ${{ secrets.FTP_SERVER_DIR || 'mavro.tech/' }}
 
       - name: Clear Cloudflare's cache
-        if: env.FTP_SERVER != '' && env.CF_API_TOKEN != '' && env.CF_ZONE_ID != ''
+        if: env.CF_API_TOKEN != '' && env.CF_ZONE_ID != ''
         run: |
           curl -sS --fail-with-body -X POST "https://api.cloudflare.com/client/v4/zones/$CF_ZONE_ID/purge_cache" \
             -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: application/json" \
