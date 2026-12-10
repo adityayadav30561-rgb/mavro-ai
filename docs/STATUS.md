@@ -1,6 +1,6 @@
 # Status
 
-_Last updated: 2026-12-07. Update this file at the end of every task and before clearing context._
+_Last updated: 2026-12-10. Update this file at the end of every task and before clearing context._
 
 ## Where we are
 
@@ -45,6 +45,7 @@ land on the homepage section that covers them. Mobile: full-screen drawer with m
 
 ## Most recent work (newest first)
 
+- 2026-12-10, **Speed fix** (user: "website got super slow"; sections stayed blank on slower PCs). Cause: the hero's canvas animation kept a slow CPU about 98% busy, and sections only appeared once the app code had run. Fix: the inline script in index.html now reveals `[data-reveal]` content itself (IntersectionObserver), without waiting for the bundle; the hero animation (HeroPlant.tsx) starts after page load and idle, draws at most 1.5x density, halves its frame rate if a frame costs more than 8 ms, and stops and shows the still picture if it is still slow. At 6x CPU throttle sections now appear 78 ms after scrolling; normal machines keep 30 fps. axe clean; build and link check pass.
 - 2026-12-07, **FAQ redesigned again: Answers first** (user's pick of three new designs). Checked at 1366, 1024, 390; axe clean; build and link check pass.
 - 2026-12-07, **Homepage backgrounds by chapter** (user picked plan 1 of three): Workflow and FAQ to white, Industries to paper, second sections of a chapter start half a gap below. Next: three new FAQ designs for the user to pick.
 - 2026-12-07, **Implementation switched to Calendar** at the user's choice; phase colours violet, blue, navy, deep cyan. Next (user asked): a background plan for the whole homepage (three schemes shown before changing; sections may be recoloured), then three new FAQ designs for the user to pick.
