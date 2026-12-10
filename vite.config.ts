@@ -36,5 +36,17 @@ export default defineConfig({
   preview: { port: 5181, strictPort: true },
   // The main bundle carries the module catalogue and page data (~185 kB gzip); the warning threshold covers it.
   // The manifest tells scripts/prerender.mjs which chunk each page module is in, so every page preloads its own.
-  build: { cssCodeSplit: false, assetsInlineLimit: 2048, chunkSizeWarningLimit: 650, manifest: true },
+  build: {
+    cssCodeSplit: false,
+    assetsInlineLimit: 2048,
+    chunkSizeWarningLimit: 650,
+    manifest: true,
+    rollupOptions: {
+      output: {
+        // No '@' in published names (the 2x screens are name@2x.webp in src/): Cloudflare's static hosting redirects
+        // '@' to '%40' and Chrome asks for '@' again, so those screens loaded only after a chain of redirects.
+        assetFileNames: (asset) => `assets/${path.parse(asset.names?.[0] ?? asset.name ?? 'asset').name.replace(/@/g, '-')}-[hash][extname]`,
+      },
+    },
+  },
 });

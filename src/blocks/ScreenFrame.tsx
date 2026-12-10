@@ -25,7 +25,16 @@ interface ScreenFrameProps {
 export function ScreenFrame({ screen, alt, sizes, eager, variant = 'contained', note = null }: ScreenFrameProps) {
   return (
     <div className="sframe" data-variant={variant}>
-      <Screen name={screen} alt={alt} sizes={sizes} eager={eager} priority={eager} className="sframe__shot" />
+      <Screen
+        name={screen}
+        alt={alt}
+        // A bleeding hero screen shows about 64vw on desktops (measured 1366: 879px, 1920: 1184px), so a 125% or 150%
+        // Windows laptop gets the 1x file (about 100 kB) and only true 2x screens the 2x one (about 270 kB).
+        sizes={sizes ?? (variant === 'bleed' ? '(max-width: 1023px) 94vw, 64vw' : undefined)}
+        eager={eager}
+        priority={eager}
+        className="sframe__shot"
+      />
       {note && (
         <p className="sframe__note" aria-hidden="true">
           {note}
