@@ -34,6 +34,13 @@ What is slow, in order of size:
 
 The pages are not heavy (about 0.4–0.5 MB each): the time is lost in waiting, not in size.
 
+**"It was fast until today" (user, 2026-12-10).** No site code changed between the 2026-12-07 deploys and the
+2026-12-10 fix, and the reveal and script split date from October and November. So the slowdown that started today
+comes from the server or network side. Leads: the Namecheap server answers slowly and unevenly (0.3–1.1 s per
+uncached request, 2026-12-10); the hosting plan is shared with another main domain and can hit cPanel resource
+limits; a Cloudflare setting may have changed (Cloudflare audit log). Phase 1 removes the dependence on the server's
+speed either way.
+
 ## Phases
 
 Each phase ends with the same check: `node qa/speed.cjs` (Phase 0) on the ten test pages, before and after, numbers
