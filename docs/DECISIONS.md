@@ -330,6 +330,12 @@ stories are used since 2026-10-23, with the user's approval (see Customer storie
   index.html under canonical URLs without a trailing slash (public/.htaccess).
 - Updates: an FTP deploy from GitHub on push to main, active once the user adds the FTP secrets; until then, upload
   a zip of dist/ in cPanel.
+- **Superseded 2026-12-10: hosting moved to Cloudflare Workers (free)** (user: "Take Namecheap out completely... we
+  will do this"). The shared Namecheap plan hit its CPU and I/O limits and pages took minutes from India. Now:
+  Worker `mavro-ai` (wrangler.jsonc) serves dist/ built with HOSTING=pages (pages as <path>.html, _headers);
+  Cloudflare builds every push to main. Redirect rule www to mavro.tech, Always Use HTTPS, minimum TLS 1.2. The
+  GitHub workflow only clears Cloudflare's cache; the FTP upload to Namecheap runs only by hand, as a way back (with
+  the DNS A record mavro.tech to 198.54.121.233, proxied). Email and cPanel subdomains still point at Namecheap.
 
 ## Explore the modules (user, 2026-12-05)
 
