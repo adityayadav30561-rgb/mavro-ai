@@ -61,6 +61,24 @@ Live, desktop 1366 at 125% (from a US server, 2026-12-10, before AVIF): LCP 0.46
 
 AVIF sizes: the asset-management hero is 60 kB at 1x (WebP 100 kB) and 2x files are 136–155 kB (WebP about 244 kB). A phone at 390 takes the 1x file.
 
+Live after AVIF (2026-12-10, from a US server, warm cache), main content (LCP) per page:
+
+| Page | Laptop 1366 @125% | Phone 390, 4x slower CPU, 4G |
+|---|---|---|
+| / | 0.90 s | 0.83 s |
+| /explore | 0.50 s | 0.60 s |
+| /platform | 1.10 s | 1.17 s |
+| /industries | 0.46 s | 0.56 s |
+| /industries/printing-packaging | 1.16 s (was 1.56) | 0.65 s |
+| /modules/asset-management | 0.97 s | 1.12 s |
+| /modules/order-to-cash | 1.20 s | 1.24 s |
+| /blog | 0.47 s | 0.51 s |
+| /contact | 0.40 s | 0.60 s |
+| /erp-software/kolkata | 0.45 s | 0.56 s |
+
+Every page within budget, no section blank. The first visit after a deploy is slower (cold Cloudflare cache: / and
+/platform 1.5–1.7 s on the laptop).
+
 ## Phases
 
 Each phase ends with the same check: `node qa/speed.cjs` (Phase 0) on the ten test pages, before and after, numbers
