@@ -12,6 +12,11 @@
 #                   Default mavro.tech/: the hosting plan's main site is another domain (niofl.in, in public_html),
 #                   and mavro.tech is an extra domain in cPanel with its own folder, /home/<cpanel user>/mavro.tech.
 #                   Never public_html/, which is the other site. For an FTP account rooted in that folder, set ./
+#   CF_API_TOKEN    optional: a Cloudflare API token with Zone > Cache Purge > Purge for mavro.tech
+#   CF_ZONE_ID      optional: the zone ID (Cloudflare > mavro.tech > Overview > API)
+#                   With both set, Cloudflare's cached copies are cleared after every upload. This must be in place
+#                   before Cloudflare caches the pages themselves (docs/SPEED-PLAN.md, Phase 1): an old cached page
+#                   would point at script files the upload has removed.
 name: Deploy to Namecheap
 
 on:
@@ -28,6 +33,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
     steps:
       - name: Skip until the FTP secrets are set
         if: env.FTP_SERVER == ''
@@ -58,3 +65,10 @@ jobs:
           protocol: ftps
           local-dir: ./dist/
           server-dir: ${{ secrets.FTP_SERVER_DIR || 'mavro.tech/' }}
+
+      - name: Clear Cloudflare's cache
+        if: env.FTP_SERVER != '' && env.CF_API_TOKEN != '' && env.CF_ZONE_ID != ''
+        run: |
+          curl -sS --fail-with-body -X POST "https://api.cloudflare.com/client/v4/zones/$CF_ZONE_ID/purge_cache" \
+            -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}'

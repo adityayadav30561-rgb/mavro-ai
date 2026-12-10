@@ -41,6 +41,11 @@ uncached request, 2026-12-10); the hosting plan is shared with another main doma
 limits; a Cloudflare setting may have changed (Cloudflare audit log). Phase 1 removes the dependence on the server's
 speed either way.
 
+cPanel Resource Usage, 2026-12-03 to 10 (user's screenshots): 25 CPU and 138 I/O faults in short bursts on every day,
+some on 2026-12-03 before mavro.tech was on the hosting. The account is shared with niofl.in and both count against
+the same limits. Between bursts usage is about 5% with 1–2 entry processes, so the slow hours today were the
+shared server itself. Phase 1 started: the deploy now clears Cloudflare's cache once CF_API_TOKEN and CF_ZONE_ID are set.
+
 ## Phases
 
 Each phase ends with the same check: `node qa/speed.cjs` (Phase 0) on the ten test pages, before and after, numbers
