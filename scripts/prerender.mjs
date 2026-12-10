@@ -71,8 +71,18 @@ function pagePreloads(route) {
     .join('');
 }
 
+// HOSTING=pages (Cloudflare Pages, docs/SPEED-PLAN.md): every page as <path>.html, which Pages serves at /<path> with
+// no trailing slash (a <path>/index.html would be redirected to /<path>/). Otherwise folders with index.html, for the
+// Apache rules in public/.htaccess.
+const pages = process.env.HOSTING === 'pages';
 const outFile = (route) =>
-  route.path === '/' ? 'index.html' : route.page === 'NotFound' ? '404.html' : `${route.path.slice(1)}/index.html`;
+  route.path === '/'
+    ? 'index.html'
+    : route.page === 'NotFound'
+      ? '404.html'
+      : pages
+        ? `${route.path.slice(1)}.html`
+        : `${route.path.slice(1)}/index.html`;
 
 const template = await readFile(path.join(dist, 'index.html'), 'utf8');
 const written = [];
@@ -111,6 +121,16 @@ await writeFile(
   path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap}</urlset>\n`,
 );
+
+if (pages) {
+  // What public/.htaccess does on Apache: security headers, and a year's cache for the hashed scripts and styles.
+  // (https, no www and the 404 page are Cloudflare's and Pages' own.)
+  await rm(path.join(dist, '.htaccess'), { force: true });
+  await writeFile(
+    path.join(dist, '_headers'),
+    `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n`,
+  );
+}
 
 await rm(ssr, { recursive: true, force: true });
 await rm(path.join(dist, '.vite'), { recursive: true, force: true });
