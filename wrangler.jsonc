@@ -2,7 +2,7 @@
 // main with the build command `npm run build` and the build variable HOSTING=pages (pages as <path>.html, plus
 // _headers), then runs `npx wrangler deploy`, which uploads dist/. No server code: only static files.
 {
-  "name": "mavro-site",
+  "name": "mavro-ai",
   "compatibility_date": "2025-06-01",
   "assets": {
     "directory": "./dist",
